@@ -1,0 +1,147 @@
+<h2 id="c2">Clase 2 — Staging, SICR y cómo se arma el cálculo de la provisión</h2>
+
+<h3 id="c2-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c2-que">Qué mide el Stage 2</a></td><td>Cuánto <b>empeoró</b> el riesgo desde que se dio el crédito, no cuán alto es hoy.</td></tr>
+<tr><td><a href="#c2-criterios">Criterios SICR</a></td><td>Cuantitativo (PD), cualitativo (señales) y atraso de más de 30 días. Basta uno.</td></tr>
+<tr><td><a href="#c2-umbral">Umbrales</a></td><td>No los fija la norma. Absolutos para PD baja, relativos para PD alta.</td></tr>
+<tr><td><a href="#c2-cura">Cura</a></td><td>Salir de Stage 2 o 3 exige un periodo de prueba, para evitar el vaivén.</td></tr>
+<tr><td><a href="#c2-sbs">SBS vs NIIF 9</a></td><td>Categorías regulatorias y stages son clasificaciones distintas que conviven.</td></tr>
+<tr><td><a href="#c2-motor">Motor de cálculo</a></td><td>Stage 2 se calcula año por año: PD marginal × LGD × EAD, descontado.</td></tr>
+<tr><td><a href="#c2-ruta">Ruta de modelos</a></td><td>Segmentar → PD 12 meses → forward looking → lifetime → marginal.</td></tr>
+</table></div>
+<p>En la clase 1 quedó la fórmula del ECL y la idea de tres stages: el 1 provisiona 12 meses, el 2 y el 3 toda la vida del crédito. Falta la regla que decide en qué stage está cada cuenta, y luego ver cómo se arma el cálculo en la práctica.</p>
+
+<h3 id="c2-que">1. Qué problema resuelve el Stage 2<small>Deterioro, no nivel</small></h3>
+<p>El banco cobra una tasa que ya incorpora el riesgo que vio al prestar. Un cliente riesgoso desde el origen no es una sorpresa: está en el precio. La pérdida económica nueva aparece cuando el riesgo <b>sube respecto de lo que se esperaba</b>. Eso es el <b>SICR</b> (<i>significant increase in credit risk</i>, incremento significativo del riesgo de crédito).</p>
+<div class="scroll"><table>
+<tr><th>Cliente</th><th class="n">PD al originar</th><th class="n">PD hoy</th><th>Stage</th><th>Por qué</th></tr>
+<tr><td>A</td><td class="n">3%</td><td class="n">3%</td><td>1</td><td>Riesgoso, pero igual que cuando se le prestó.</td></tr>
+<tr><td>B</td><td class="n">1%</td><td class="n">3%</td><td>2</td><td>Triplicó su riesgo.</td></tr>
+</table></div>
+<p>Los dos tienen hoy la misma PD y distinto stage. Pasar a Stage 2 cambia el horizonte de 12 meses a toda la vida, y por eso el salto en provisión es grande. En el ejemplo de Bellini (6.3.1), la misma cuenta tiene un ECL de 5.60 en Stage 1 y de 12.75 en Stage 2: $12.75/5.60-1\approx 128\%$ más, sin que haya caído en default.</p>
+<div class="caja"><b class="t">Para qué sirve el Stage 2</b><p>Es un colchón: la provisión sube <b>antes</b> del default, en lugar de saltar de golpe de 12 meses a la pérdida del incumplimiento. Si los umbrales son muy laxos, las cuentas pasan directo de Stage 1 a Stage 3 y el colchón no existe.</p></div>
+
+<h3 id="c2-criterios">2. Los tres criterios<small>Basta con que se cumpla uno</small></h3>
+<div class="ficha">
+<div><b>Cuantitativo</b>La PD de la vida remanente subió más que un umbral respecto de la que se esperaba al originar.</div>
+<div><b>Cualitativo</b>Modificación por dificultades, lista de vigilancia, caída de calificación, pérdida de valor de la garantía.</div>
+<div><b>Atraso</b>Más de 30 días. Es una <b>presunción refutable</b>: se asume SICR salvo que el banco demuestre lo contrario. Es una red de seguridad, no el criterio principal.</div>
+</div>
+<h4>Qué se compara con qué</h4>
+<p>La comparación cuantitativa debe ser sobre <b>el mismo tramo de tiempo</b>. Para un crédito a 10 años del que ya pasaron 4, quedan 6: se compara la PD de esos 6 años <i>tal como se estimó al originar</i> contra la PD de esos 6 años <i>estimada hoy</i>. Comparar la PD a 10 años del origen con la de 6 años de hoy no tiene sentido, porque un plazo más largo acumula más default aunque nada haya cambiado.</p>
+<p>La norma permite usar la PD a 12 meses como aproximación si los cambios a 12 meses reflejan razonablemente los de toda la vida. En la práctica se compara la PD de comportamiento (hoy, 12 meses) contra la de originación (también 12 meses). En los primeros meses del crédito todavía no hay PD de comportamiento.</p>
+<div class="caja ojo"><b class="t">El cociente comportamiento / originación es un clasificador</b><p>Sirve para decidir el stage. No es una PD ni entra en el ECL: la PD del Stage 2 sale de la curva lifetime (clase 5).</p></div>
+
+<h3 id="c2-umbral">3. Cómo fijar el umbral<small>Absoluto, relativo o ambos</small></h3>
+<p>Un cambio se puede medir en <b>puntos</b> (absoluto) o en <b>veces</b> (relativo), y los dos engañan en algún extremo.</p>
+<div class="scroll"><table>
+<tr><th>Cliente</th><th class="n">PD origen</th><th class="n">PD hoy</th><th class="n">Absoluto</th><th class="n">Relativo</th></tr>
+<tr><td>A</td><td class="n">0.10%</td><td class="n">0.20%</td><td class="n">+10 pb</td><td class="n">2.0×</td></tr>
+<tr><td>B</td><td class="n">1.00%</td><td class="n">1.10%</td><td class="n">+10 pb</td><td class="n">1.1×</td></tr>
+<tr><td>C</td><td class="n">2.00%</td><td class="n">3.50%</td><td class="n">+150 pb</td><td class="n">1.75×</td></tr>
+</table></div>
+<p>(1 pb = punto básico = 0.01%.) A duplica su PD y sigue siendo un cliente muy bueno: un umbral solo relativo lo mandaría a Stage 2 por una diferencia mínima. C sube 1.5 puntos, mucho dinero en juego, y no llega a duplicar. La salida usual: umbral <b>absoluto</b> para PD bajas y <b>relativo</b> (con un piso absoluto) para PD altas.</p>
+<h4>Umbrales segmentados (Bellini, ejemplo 6.3.2)</h4>
+<p>Según la PD actual: si es ≤ 1.50%, pasa a Stage 2 cuando subió más de 30 pb; entre 1.50% y 3.50%, más de 75 pb; sobre 3.50%, cuando se duplicó.</p>
+<div class="scroll"><table>
+<tr><th>Cliente</th><th class="n">Origen</th><th class="n">Hoy</th><th>Regla que aplica</th><th>Stage</th></tr>
+<tr><td>1</td><td class="n">1.00%</td><td class="n">1.40%</td><td>+40 pb &gt; 30 pb</td><td>2</td></tr>
+<tr><td>2</td><td class="n">2.00%</td><td class="n">2.60%</td><td>+60 pb &lt; 75 pb</td><td>1</td></tr>
+<tr><td>3</td><td class="n">3.00%</td><td class="n">5.00%</td><td>1.67× &lt; 2×</td><td>1</td></tr>
+<tr><td>4</td><td class="n">2.00%</td><td class="n">4.50%</td><td>2.25× &gt; 2×</td><td>2</td></tr>
+</table></div>
+<h4>Cuánto pesa el umbral en la provisión</h4>
+<p>Tres escenarios de la clase (Bellini, tabla 1.1; montos en miles de US&#36;):</p>
+<div class="scroll"><table>
+<tr><th>Escenario</th><th class="n">Peso</th><th class="n">PD 12m</th><th class="n">PD vida</th><th class="n">LGD</th><th class="n">EAD</th><th class="n">ECL 12m</th><th class="n">ECL vida</th></tr>
+<tr><td>A</td><td class="n">30%</td><td class="n">1.00%</td><td class="n">2.00%</td><td class="n">40%</td><td class="n">900</td><td class="n">3.60</td><td class="n">7.20</td></tr>
+<tr><td>B</td><td class="n">50%</td><td class="n">4.00%</td><td class="n">5.50%</td><td class="n">50%</td><td class="n">980</td><td class="n">19.60</td><td class="n">26.95</td></tr>
+<tr><td>C</td><td class="n">20%</td><td class="n">7.00%</td><td class="n">11.00%</td><td class="n">60%</td><td class="n">1000</td><td class="n">42.00</td><td class="n">66.00</td></tr>
+<tr><td><b>Ponderado</b></td><td class="n">100%</td><td class="n">3.70%</td><td class="n">5.55%</td><td></td><td></td><td class="n">19.28</td><td class="n">28.84</td></tr>
+</table></div>
+<p>Con un umbral de 6% sobre la PD de vida, la cuenta (5.55%) queda en Stage 1 y provisiona 19.28. Con un umbral de 5% pasa a Stage 2 y provisiona 28.84: <b>50% más</b> por mover el corte un punto. (El ejemplo simplifica: compara un <i>nivel</i> de PD con el umbral; en una regla real se compara contra la PD de origen.)</p>
+<div class="caja"><b class="t">La tensión de la calibración del umbral</b><p>Muy alto (laxo): el deterioro se reconoce tarde. Muy bajo (estricto): las cuentas entran y salen de Stage 2 (<i>ping-pong</i>) y el gasto del banco salta sin razón económica. La norma no da números: cada banco los calibra y los valida. Una validación natural es comprobar que las cuentas que terminan en Stage 3 estuvieron antes en Stage 2, por ejemplo 12 meses antes.</p></div>
+
+<h3 id="c2-cura">4. Cura y periodo de prueba<small>Entrar es rápido, salir es lento</small></h3>
+<p>Si una cuenta volviera a Stage 1 apenas paga, un cliente que paga un mes sí y otro no haría oscilar la provisión. Por eso se exige un <b>periodo de prueba</b> (<i>probation</i>): varios meses de pago regular antes de mejorar de estado.</p>
+<div class="ejemplo"><b class="t">Bellini 2.2.1: cuota mensual de 5 (miles)</b>
+<div class="scroll"><table>
+<tr><th></th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th><th>Ene</th></tr>
+<tr><td>Pago</td><td>5</td><td>0</td><td>0</td><td>5</td><td>0</td><td>5</td><td>20</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+<tr><td>Cuotas atrasadas</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Default, cura inmediata</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Default, prueba de 6 meses</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+</table></div>
+<p>En julio paga 20 y se pone al día, pero con prueba sigue en default hasta diciembre.</p></div>
+<p>La cartera del curso simula 6 meses de prueba. Las guías europeas (EBA) piden 12 meses para créditos reestructurados.</p>
+
+<h3 id="c2-sbs">5. Categorías SBS y stages</h3>
+<p>En Perú la SBS (Res. 11356-2008) clasifica al deudor en cinco categorías por días de atraso y otros criterios. No son stages. Tabla <b>referencial</b> de la clase:</p>
+<div class="scroll"><table>
+<tr><th>Categoría SBS</th><th>Hipotecario (días)</th><th>Stage</th><th>Consumo / pequeña / micro (días)</th><th>Stage</th></tr>
+<tr><td>Normal</td><td>0–30</td><td>1</td><td>0–8</td><td>1</td></tr>
+<tr><td>CPP</td><td>31–60</td><td>2</td><td>9–30</td><td>2 (ver aviso)</td></tr>
+<tr><td>Deficiente</td><td>61–90 / 91–120</td><td>2 / 3</td><td>31–60</td><td>2</td></tr>
+<tr><td>Dudoso</td><td>121–365</td><td>3</td><td>61–90 / 91–120</td><td>2 / 3</td></tr>
+<tr><td>Pérdida</td><td>más de 365</td><td>3</td><td>más de 120</td><td>3</td></tr>
+</table></div>
+<div class="caja ojo"><b class="t">Aviso sobre CPP en consumo</b><p>La tabla asigna Stage 2 a 9–30 días, pero la presunción de NIIF 9 es <i>más de 30</i> días y las notas de la clase dicen que un CPP puede seguir en Stage 1 si no hay otra señal. Un banco puede adoptar un criterio más estricto que la presunción, pero entonces es una política propia, no una exigencia de la norma.</p></div>
+<h4>Refinanciados</h4>
+<p>Para la SBS, un deudor Normal refinanciado pasa al menos a CPP y mejora una categoría por cada dos trimestres de pago puntual. En NIIF 9, la refinanciación por dificultades es una <b>señal cualitativa</b> fuerte: típicamente Stage 2 con periodo de prueba; si ya estaba en default, sigue en Stage 3. La norma no dice literalmente «todo refinanciado es Stage 2 como mínimo»: hay que evaluar la señal, aunque en la práctica esa es la regla usual.</p>
+<p>En la práctica local además existe el <b>alineamiento</b>: una cuenta en mal estado puede arrastrar a las otras del mismo cliente (la PD suele modelarse por cliente y la provisión por cuenta). Es admisible si se justifica, y tiene prioridad sobre la cura: basta un criterio que se cumpla.</p>
+
+<h3 id="c2-motor">6. Cómo se calcula de verdad<small>El motor mensual</small></h3>
+<p>Cada mes, sobre toda la cartera: (1) correr las PD (comportamiento y originación; la de originación no cambia), (2) ajustar por macro, (3) armar PD marginales, LGD y EAD, (4) asignar el stage con reglas (primero se evalúa Stage 3, luego 2, y lo demás es 1), (5) calcular según el stage.</p>
+<div class="formula">$$\text{Stage 1: } PD_{12m}\cdot LGD\cdot EAD \qquad \text{Stage 2: } \sum_{t}\frac{PD^{marg}_t\cdot LGD_t\cdot EAD_t}{(1+r)^t}\qquad \text{Stage 3: } 1\cdot LGD\cdot EAD$$</div>
+<p><b>No</b> se hace «PD de vida × una LGD × una EAD». Se arma <b>una fila por cada año que le queda</b>: la probabilidad de caer justo en ese año, con la LGD y la EAD de ese año. La deuda se amortiza, así que un default en el año 1 cuesta más que uno en el año 3.</p>
+<div class="ejemplo"><b class="t">Tres años remanentes, r = 10%, default a mitad de año (datos ilustrativos)</b>
+<div class="scroll"><table>
+<tr><th>Año</th><th class="n">t</th><th class="n">PD marginal</th><th class="n">EAD</th><th class="n">LGD</th><th class="n">Pérdida esperada</th><th class="n">Descontada</th></tr>
+<tr><td>1</td><td class="n">0.5</td><td class="n">3.0%</td><td class="n">27 000</td><td class="n">40%</td><td class="n">324.00</td><td class="n">308.92</td></tr>
+<tr><td>2</td><td class="n">1.5</td><td class="n">2.5%</td><td class="n">17 000</td><td class="n">40%</td><td class="n">170.00</td><td class="n">147.35</td></tr>
+<tr><td>3</td><td class="n">2.5</td><td class="n">2.0%</td><td class="n">6 000</td><td class="n">40%</td><td class="n">48.00</td><td class="n">37.82</td></tr>
+<tr><td colspan="6"><b>ECL de vida</b></td><td class="n"><b>494.10</b></td></tr>
+</table></div>
+<p>Fila 1: $0.03\times27\,000\times0.40=324$; descontada: $324/1.10^{0.5}=308.92$. La convención de <b>mitad de periodo</b> supone que el default ocurre, en promedio, a la mitad de cada año; por eso en la pizarra de la clase aparecen tiempos como 3.5, 4.5 y 5.5.</p></div>
+<ul>
+<li><b>EAD no es el saldo actual</b> en Stage 1 y 2: es lo que se deberá en el momento del default. En Stage 3 el default ya ocurrió y el saldo es una buena medida.</li>
+<li><b>Gasto positivo</b> significa que hubo que dotar más provisión; negativo, que se liberó. Toda variación debe poder explicarse con hechos de la cartera (migraciones, saldos, macro, cambios de modelo).</li>
+</ul>
+
+<h3 id="c2-ruta">7. La ruta de modelos del curso</h3>
+<svg viewBox="0 0 720 70" role="img" aria-label="Flujo: segmentar, PD 12 meses, forward looking, lifetime, marginal">
+<g fill="none" stroke="currentColor"><rect x="2" y="15" width="120" height="40" rx="6"/><rect x="150" y="15" width="120" height="40" rx="6"/><rect x="298" y="15" width="124" height="40" rx="6"/><rect x="450" y="15" width="120" height="40" rx="6"/><rect x="598" y="15" width="120" height="40" rx="6"/><path d="M122 35H148M270 35H296M422 35H448M570 35H596"/></g>
+<g fill="currentColor" font-size="13" text-anchor="middle"><text x="62" y="40">Segmentar</text><text x="210" y="40">PD 12 meses</text><text x="360" y="40">Forward looking</text><text x="510" y="40">PD lifetime</text><text x="658" y="40">PD marginal</text></g>
+</svg>
+<ul>
+<li><b>Segmentar</b>: separar carteras con riesgos distintos. No confundir con <i>staging</i>: el segmento define qué modelo se usa; el stage, qué horizonte.</li>
+<li><b>PD 12 meses</b>: primero ordenar clientes, luego calibrar el nivel (clases 3 y 4).</li>
+<li><b>Forward looking</b>: conectar con la macro usando <b>proyecciones</b>, no solo el PBI ya observado.</li>
+<li><b>Lifetime y marginal</b>: extender a toda la vida (clase 5).</li>
+</ul>
+<h4>Una alternativa simplificada que se usa en la práctica</h4>
+<p>Usar el score de comportamiento solo para partir la cartera en grupos (por ejemplo PD 0–5% y 5–100%) y medir en cada uno la <b>tasa de default realizada</b> (DR) a 12 meses: digamos 4% y 13%. Luego se relaciona la serie histórica de cada DR con la macro y se aplica a las proyecciones.</p>
+<div class="ejemplo"><b class="t">Idea de la regresión (números ilustrativos)</b><p>DR de 3.0, 3.4, 4.1 y 4.5% con desempleo de 6, 7, 8 y 9%. Mínimos cuadrados da $DR = -0.15 + 0.52\,u$ (en %). Si se proyecta $u=10\%$, $DR=5.05\%$.</p></div>
+<p>Es simple, pero hereda los errores y cambios del modelo de comportamiento, y un ajuste lineal con pocos puntos puede extrapolar mal. Cambiar las variables macro equivale a un modelo nuevo; actualizar las proyecciones (por ejemplo cada trimestre) solo mueve la provisión.</p>
+<p>Los modelos pasan por validación, auditoría interna y auditoría externa; los umbrales y supuestos deben estar documentados.</p>
+
+<h3 id="c2-datos">8. La cartera del curso</h3>
+<p>Cartera hipotecaria <b>sintética</b>, 2003–2019 (incluye la crisis de 2008), con datos mensuales: identificación y fechas (corte, originación, plazo, antigüedad), crédito (monto, saldo, cuota, tasa, LTV de origen y actual, región, tipo de inmueble), buró (score y promedio 6 meses, consultas, sentencias), comportamiento (utilización de tarjeta, meses desde la última mora, cuotas atrasadas, máximo en 12 meses) y eventos (mora, quiebra, vencimiento).</p>
+<p>Dos cuidados que se repiten en la clase 3: excluir a quien <b>ya está en default</b> al corte, y evitar la <b>fuga de información</b>: las variables se miden hasta el corte $t$ y el resultado se observa en $(t, t+12]$.</p>
+
+<h3>Precisiones<small>Sobre las fuentes y lo añadido</small></h3>
+<ul>
+<li>La frase «un refinanciado tiene que ser al menos Stage 2» es una simplificación (ver sección 5).</li>
+<li>La tabla SBS–stages es referencial y tiene la tensión señalada en CPP de consumo; no se verificó contra el texto vigente de la resolución.</li>
+<li>El ejemplo de umbral 5% vs 6% usa un umbral de nivel, no relativo al origen.</li>
+<li>Los ejemplos de ECL por años y de la regresión DR–desempleo son ilustrativos, añadidos para explicar.</li>
+</ul>
+
+<h3>Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Un cliente tiene PD de 8% al originar y 8% hoy. ¿Stage?<p>Stage 1, si no hay atraso de más de 30 días ni señales cualitativas. El riesgo es alto pero no aumentó.</p></summary></details>
+<details class="ejemplo"><summary>¿Por qué no comparar la PD de 10 años del origen con la de los 6 años que quedan?<p>Son horizontes distintos; la de 10 años es mayor solo por acumular más tiempo. Se comparan los mismos 6 años vistos desde dos fechas.</p></summary></details>
+<details class="ejemplo"><summary>PD de 0.10% a 0.20%: ¿por qué un umbral solo relativo es mala idea?<p>Se duplica, pero sube apenas 10 pb y el cliente sigue siendo excelente. Se llenaría el Stage 2 de falsos positivos.</p></summary></details>
+<details class="ejemplo"><summary>¿Qué pasa con la provisión si se quita el periodo de prueba?<p>Sería más volátil: cuentas intermitentes saltarían entre stages con cada pago.</p></summary></details>
+<details class="ejemplo"><summary>¿Por qué el ECL de Stage 2 no es PD de vida × LGD × EAD de hoy?<p>Porque EAD y LGD cambian en el tiempo y las pérdidas lejanas valen menos; se suma año por año con PD marginales.</p></summary></details>

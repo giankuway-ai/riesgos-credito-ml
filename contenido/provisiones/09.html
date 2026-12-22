@@ -1,0 +1,152 @@
+<h2 id="c9">Clase 9 — Staging (SICR) y cálculo de la ECL</h2>
+<h3 id="c9-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c9-criterios">Criterios de stage</a></td><td>Stage 3 = default; stage 2 = aumento significativo del riesgo; stage 1 = el resto.</td></tr>
+<tr><td><a href="#c9-umbral">Umbral k</a></td><td>Stage 2 si PD hoy ≥ k × PD de origen, o más de 30 días.</td></tr>
+<tr><td><a href="#c9-calib">Calibrar k</a></td><td>Política: múltiplo ≥ 5 y anticipación ≥ 35% → k = 2.5.</td></tr>
+<tr><td><a href="#c9-estad">Criterios estadísticos</a></td><td>KS, F1 y F2 piden k distintos; elegir criterio es poner precio a las falsas alarmas.</td></tr>
+<tr><td><a href="#c9-ecl">Motor de ECL</a></td><td>Σ PD marginal × sigue × EAD × LGD × descuento; luego ponderar.</td></tr>
+<tr><td><a href="#c9-cartera">Resultado</a></td><td>S/ 11.07 millones: cobertura 0.21% / 2.07% / 12.76%.</td></tr>
+</table></div>
+
+<h3 id="c9-criterios">1. Los tres stages<small>Qué horizonte le toca a cada cuenta</small></h3>
+<p>Con PD, LGD y EAD (clases 6 a 8) ya se puede calcular la ECL a 12 meses o de por vida de cualquier cuenta. Falta decidir cuál le toca.</p>
+<div class="scroll"><table><tr><th>Stage</th><th>Cuándo</th><th>ECL</th></tr>
+<tr><td>1</td><td>El riesgo no subió significativamente desde el origen</td><td>12 meses</td></tr>
+<tr><td>2</td><td>Aumento significativo del riesgo de crédito (SICR)</td><td>Toda la vida</td></tr>
+<tr><td>3</td><td>Deterioro / default</td><td>Deuda × ELBE</td></tr></table></div>
+<p>Basta <b>un</b> criterio para pasar. Stage 3 suele definirse con los días de atraso de la política de default (60 o 90), señales como pedidos de ayuda del cliente o refinanciación (según se discuta) y alineamiento con la clasificación regulatoria. Stage 2 combina: (a) aumento de la PD respecto al origen —la razón principal en la práctica—, (b) más de 30 días de atraso y (c) señales cualitativas. Stage 1 no tiene criterio: es lo que queda.</p>
+<div class="caja"><b class="t">Lo que NIIF 9 pide</b><p>Comparar el riesgo de default <b>de hoy</b> con el que tenía la cuenta <b>al reconocerse</b> (5.5.9). Es un cambio relativo, no un nivel: una cuenta que nació riesgosa y sigue igual no ha “aumentado”. La norma habla de PD de vida, pero permite usar la de 12 meses si no hay motivo para pensar que cambiaría la conclusión (B5.5.13).</p></div>
+
+<h3 id="c9-umbral">2. La regla cuantitativa<small>Un cociente y un respaldo</small></h3>
+<div class="formula">$$\text{stage 2 si}\quad\frac{PD^{12m}_{hoy}}{PD^{12m}_{origen}}\ge k\quad\text{o}\quad\text{más de 30 días de atraso}$$</div>
+<p>$k$: cuántas veces tiene que multiplicarse la PD. Los 30 días son el respaldo o <i>backstop</i> que la norma presume (5.5.11), es decir, el piso por si el cociente falla. En la base: 2 cuotas impagas = más de 30 días.</p>
+<div class="ejemplo"><b class="t">PD de origen 0.53%</b><p>Con $k=1.5$ el umbral es 0.80%; con $k=2.5$ es 1.33%. La PD mensual sube y baja: cuánto tiempo pasa una cuenta en stage 2 depende mucho de $k$.</p></div>
+<h4>La PD de origen</h4>
+<ul>
+<li>Debe salir del <b>mismo modelo</b> que la PD de hoy. Si no, el cociente mide en parte el desacuerdo entre dos modelos y ya no vale 1 el día uno.</li>
+<li>Para las cuentas <i>legacy</i> (otorgadas antes de que empiece la historia, aquí antes de 2003) se usa la primera PD observada. Esa PD ya es de una cuenta madura, más baja que la verdadera de origen, así que infla el cociente: en diciembre de 2015, 25.6% de las legacy está en stage 2 frente a 14.8% de las vistas nacer.</li>
+</ul>
+
+<h3 id="c9-calib">3. Calibrar k<small>La política decide, los datos dicen qué k cumple</small></h3>
+<p>Para cada $k$ se mide, en la muestra de desarrollo:</p>
+<ul>
+<li><b>% de cartera en stage 2</b>: el costo (provisiona de por vida).</li>
+<li><b>Entradas</b> a stage 2 (de stage 1 un mes a stage 2 el siguiente) y cuántas de ellas <b>llegan a stage 3 en 12 meses</b> (parecido a la precisión).</li>
+<li><b>DR 12m de stage 1</b>: default de las que se quedaron.</li>
+<li><b>Múltiplo</b> = cuántas veces más caen las que entran que las de stage 1: ¿es “significativo”?</li>
+<li><b>Anticipa 6 meses</b>: de las que cayeron, % que ya estaba en stage 2 seis meses antes (parecido al <i>recall</i>).</li>
+<li><b>Vuelven a stage 1</b> sin caer.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th class="n">k</th><th class="n">% stage 2</th><th class="n">Entradas</th><th class="n">Llegan a stage 3</th><th class="n">DR stage 1</th><th class="n">Múltiplo</th><th class="n">Anticipa 6m</th><th class="n">Vuelven</th></tr>
+<tr><td class="n">1.5</td><td class="n">22.0%</td><td class="n">15 462</td><td class="n">7.8%</td><td class="n">1.91%</td><td class="n">4.09</td><td class="n">46.8%</td><td class="n">65.0%</td></tr>
+<tr><td class="n">2.0</td><td class="n">17.3%</td><td class="n">13 399</td><td class="n">9.3%</td><td class="n">2.04%</td><td class="n">4.58</td><td class="n">40.4%</td><td class="n">65.7%</td></tr>
+<tr><td class="n"><b>2.5</b></td><td class="n"><b>13.4%</b></td><td class="n"><b>11 048</b></td><td class="n"><b>11.2%</b></td><td class="n"><b>2.12%</b></td><td class="n"><b>5.28</b></td><td class="n"><b>35.2%</b></td><td class="n"><b>65.1%</b></td></tr>
+<tr><td class="n">3.0</td><td class="n">10.8%</td><td class="n">9 512</td><td class="n">11.8%</td><td class="n">2.22%</td><td class="n">5.32</td><td class="n">30.6%</td><td class="n">64.8%</td></tr>
+<tr><td class="n">4.0</td><td class="n">7.5%</td><td class="n">7 419</td><td class="n">13.0%</td><td class="n">2.38%</td><td class="n">5.45</td><td class="n">22.6%</td><td class="n">63.0%</td></tr>
+<tr><td class="n">5.0</td><td class="n">5.4%</td><td class="n">5 908</td><td class="n">14.9%</td><td class="n">2.47%</td><td class="n">6.03</td><td class="n">18.1%</td><td class="n">60.1%</td></tr>
+</table></div>
+<p>Al subir $k$, las que entran caen más (umbral más certero) pero se anticipan menos defaults y baja la cartera en stage 2. No hay un $k$ “verdadero”. La política del curso: <b>múltiplo ≥ 5</b> (significativo) y <b>anticipación ≥ 35%</b> (a tiempo). La primera empuja $k$ hacia arriba y la segunda hacia abajo; se toma el menor $k$ que cumple ambas: <b>2.5</b>. Con 40% de anticipación ningún $k$ cumple las dos; habría que aceptar un múltiplo de 4.5 y quedaría $k=2$. Esa es la discusión de comité.</p>
+<p>Unas 2 de cada 3 entradas vuelven a stage 1 sin caer: la PD mensual se mueve mucho (una cuota atrasada la sube y al pagarla baja). Por eso muchos bancos exigen un <b>período de prueba</b> (por ejemplo, 3 meses seguidos bajo el umbral) antes de regresar a stage 1.</p>
+
+<h3 id="c9-estad">4. El camino estadístico<small>Stage 2 como clasificador</small></h3>
+<p>Cada cuenta-mes queda en stage 2 o no, y 12 meses después se sabe si cayó:</p>
+<div class="scroll"><table><tr><th></th><th>Cae</th><th>No cae</th></tr><tr><td>En stage 2</td><td>Acierto (TP)</td><td>Falsa alarma (FP)</td></tr><tr><td>En stage 1</td><td>Default perdido (FN)</td><td>Bien (TN)</td></tr></table></div>
+<div class="formula">$$\text{precisión}=\frac{TP}{TP+FP},\quad \text{recall}=\frac{TP}{TP+FN},\quad FPR=\frac{FP}{FP+TN},\quad F_\beta=\frac{(1+\beta^2)PR}{\beta^2P+R}$$</div>
+<p>KS (índice de Youden) = recall − FPR. $F_1$ pesa igual precisión y recall; $F_2$ ($\beta=2$) le da más peso al recall.</p>
+<div class="scroll"><table><tr><th>Criterio</th><th class="n">k óptimo</th><th>Dónde deja la cuenta del borde</th></tr>
+<tr><td>KS</td><td class="n">≈ 1.2</td><td>Riesgo ≈ promedio de la cartera (~3%): acepta unas 31 falsas alarmas por default.</td></tr>
+<tr><td>F2</td><td class="n">≈ 2.45</td><td>Riesgo ≈ 4%: unas 23.</td></tr>
+<tr><td>F1</td><td class="n">≈ 5.8</td><td>Riesgo ≈ 6.6%: unas 14.</td></tr></table></div>
+<p>Mandar la cuenta del borde a stage 2 conviene si</p>
+<div class="formula">$$p\cdot C_{\text{default perdido}} \gt (1-p)\cdot C_{\text{falsa alarma}}$$</div>
+<p>donde $p$ es su probabilidad de caer. Elegir un criterio es fijar, sin decirlo, la razón entre esos costos. Es más honesto decir: “pasa a stage 2 si su riesgo a 12 meses supera ~4%”.</p>
+<p>Estabilidad: con 200 re-muestreos por cuenta (no por fila: las filas de una cuenta no son independientes), el óptimo de F2 queda entre 2.40 y 2.60 en el 90% de los casos. La curva es plana: muchos $k$ cercanos dan casi el mismo F2 pero distinta provisión. En 2016–2018 el óptimo sube a 2.85 y con 2.5 se queda a ~1% de ese máximo.</p>
+<h4>¿Importa qué PD se divide?</h4>
+<p>Comparando siempre con 13.4% de cartera en stage 2: multiplicar la PD de origen por una constante cambia $k$ pero deja pasar <b>las mismas cuentas</b> (el nivel no importa). Usar la PD de otro modelo (admisión) coincide solo en 6 de 10 cuentas y el recall baja de 38% a 29%. Lifetime contra lifetime del <b>mismo plazo</b> es válido (k ≈ 1.1, recall 42%); mezclar plazos (lifetime al origen con plazo completo, o lifetime hoy contra 12 meses al origen) castiga según la antigüedad, no según el riesgo (B5.5.11: el riesgo de vida cae al acortarse el plazo).</p>
+<h4>¿Un k para todos?</h4>
+<p>Exigir 2.5 veces no es igual para todos: una PD de origen de 0.5% cruza al llegar a 1.25%; una de 10% necesita 25%. Con un árbol se cortan tres bandas de PD de origen (0.94% y 4.31%) y se calibra $k$ con F2 en cada una: <b>6.45, 2.45 y 1.0</b>. Con $k$ único, la banda alta casi no llega a stage 2 (2.4% de sus filas, recall 14%). Con $k$ por banda, en validación hay menos cartera en stage 2 (10.4% vs 14.7%) y más recall (46% vs 43%). Un $k=1$ significa “cualquier subida”: en la práctica esas bandas se tratan con un umbral absoluto (p. ej. PD &gt; 20%) o el backstop. Por producto no hace falta (k entre 2.4 y 2.75).</p>
+
+<h3 id="c9-ciclo">5. Stage 2 en el tiempo<small>Prociclicidad</small></h3>
+<p>En una crisis las PD suben a la vez y stage 2 se llena justo cuando aparece la pérdida: en 2008–2009 pasa de 11% a 17% (cuentas vistas nacer). Después baja muy despacio, porque muchas cuentas quedaron con una PD mayor que la de origen. Hay que mirar esta serie antes de aprobar el umbral.</p>
+<h4>Diciembre 2015</h4>
+<div class="scroll"><table><tr><th>Stage</th><th class="n">Cuentas</th><th class="n">% cuentas</th></tr>
+<tr><td>1</td><td class="n">9 958</td><td class="n">78.1%</td></tr>
+<tr><td>2</td><td class="n">2 306</td><td class="n">18.1%</td></tr>
+<tr><td>3</td><td class="n">486</td><td class="n">3.8%</td></tr></table></div>
+<p>Lo sano es ver la gran mayoría en stage 1, una masa menor en stage 2 y la menor en stage 3. Una foto muy distinta obliga a preguntar si refleja la cartera o el criterio.</p>
+
+<h3 id="c9-ecl">6. El motor de ECL<small>Juntar las piezas</small></h3>
+<div class="formula">$$ECL=\sum_{t=1}^{T}PD^{marg}_t\cdot S^{prep}_{t-1}\cdot EAD_t\cdot LGD_t\cdot(1+r/12)^{-t}$$</div>
+<ul>
+<li>Stage 1: $T$ = 12 meses (o menos si vence antes). Stage 2: toda la vida remanente. Stage 3: deuda × ELBE, sin suma ni descuento.</li>
+<li>$PD^{marg}_t$: según su bucket de hoy y el escenario (clase 6).</li>
+<li>$S^{prep}_{t-1}$: probabilidad de no haber prepagado (clase 8).</li>
+<li>$EAD_t=B_{t-3}(1+2r/12)$ (clase 8).</li>
+<li>$LGD_t$: tabla por tramo de LTV en el mes $t$, con LTV = $EAD_t$ / valor de la garantía (clase 7).</li>
+</ul>
+<p>Se calcula la ECL de cada escenario y se pondera: $0.5\,ECL_{base}+0.3\,ECL_{adv}+0.2\,ECL_{opt}$. Solo la PD cambia entre escenarios.</p>
+<svg viewBox="0 0 640 120" role="img" aria-label="Flujo del cálculo" style="max-width:640px;width:100%;height:auto">
+<g fill="none" stroke="currentColor"><rect x="5" y="40" width="100" height="40" rx="6"/><rect x="135" y="40" width="100" height="40" rx="6"/><rect x="265" y="40" width="160" height="40" rx="6"/><rect x="455" y="40" width="100" height="40" rx="6"/><path d="M105,60 H135 M235,60 H265 M425,60 H455 M555,60 H585"/></g>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="55" y="64">Staging</text><text x="185" y="64">Horizonte</text><text x="345" y="64">PD·S·EAD·LGD·desc</text><text x="505" y="64">Ponderar</text><text x="610" y="64">ECL</text></g>
+</svg>
+<div class="ejemplo"><b class="t">Cuenta 6356014: stage 2, 18 meses remanentes</b>
+<p>Saldo S/ 25 895, cuota 1 302, tasa 5.97%, PD 12m 5.76% (bucket B10), cociente 13.6, LTV 5%. Fila del mes 6 (base): 0.731% × 0.9980 × 22 581 × 6.87% × 0.9707 = <b>10.99</b>.</p>
+<p>Suma de los 18 meses: base 130.47; adverso 155.43; optimista 122.23; ponderado <b>136.31</b>. En stage 1 (12 meses) la base sería 108.04.</p></div>
+<h4>Mensual o en tramos de 12 meses</h4>
+<p>Es la misma suma agrupada. La PD del tramo es la suma de (marginal × sigue) de sus meses; EAD, LGD y descuento se toman en el punto medio. El último tramo puede ser incompleto.</p>
+<div class="scroll"><table><tr><th>Tramo</th><th class="n">Punto medio</th><th class="n">PD del tramo</th><th class="n">EAD</th><th class="n">ECL tramo</th><th class="n">ECL mensual</th></tr>
+<tr><td>Meses 1–12</td><td class="n">6.5</td><td class="n">7.60%</td><td class="n">21 980</td><td class="n">111.17</td><td class="n">108.04</td></tr>
+<tr><td>Meses 13–18</td><td class="n">15.5</td><td class="n">3.17%</td><td class="n">10 915</td><td class="n">22.05</td><td class="n">22.43</td></tr></table></div>
+<p>Total 133.22 frente a 130.47 (+2.1%). En una cuenta con 333 meses la diferencia es −0.01%, y en la cartera −0.09%. Los tramos anuales (o semestrales) son lo más común. El punto medio es la convención; ponerlo en otro lugar (un tercio, tres cuartos) es posible pero hay que justificarlo, porque mientras más tarde se ponga, más amortización se supone y menor queda la EAD. NIIF 9 pide un cálculo insesgado.</p>
+<h4>PD por año (escenario base)</h4>
+<div class="scroll"><table><tr><th>Bucket</th><th class="n">Año 1</th><th class="n">Año 2</th><th class="n">Año 3</th><th class="n">Año 5</th><th class="n">5 años</th></tr>
+<tr><td>B1</td><td class="n">0.17%</td><td class="n">0.56%</td><td class="n">1.01%</td><td class="n">1.53%</td><td class="n">4.60%</td></tr>
+<tr><td>B7</td><td class="n">1.20%</td><td class="n">2.19%</td><td class="n">2.14%</td><td class="n">1.82%</td><td class="n">9.29%</td></tr>
+<tr><td>B12</td><td class="n">50.43%</td><td class="n">5.15%</td><td class="n">2.19%</td><td class="n">1.06%</td><td class="n">60.22%</td></tr></table></div>
+
+<h3 id="c9-cartera">7. La cartera completa<small>Resultado, controles y sensibilidades</small></h3>
+<div class="scroll"><table><tr><th>Stage</th><th class="n">Saldo (S/ millones)</th><th class="n">Base</th><th class="n">Adverso</th><th class="n">Optimista</th><th class="n">ECL ponderada</th><th class="n">Cobertura</th></tr>
+<tr><td>1</td><td class="n">887.5</td><td class="n">1.77</td><td class="n">2.11</td><td class="n">1.66</td><td class="n">1.85</td><td class="n">0.21%</td></tr>
+<tr><td>2</td><td class="n">176.7</td><td class="n">3.55</td><td class="n">4.03</td><td class="n">3.40</td><td class="n">3.66</td><td class="n">2.07%</td></tr>
+<tr><td>3</td><td class="n">43.6</td><td class="n">5.56</td><td class="n">5.56</td><td class="n">5.56</td><td class="n">5.56</td><td class="n">12.76%</td></tr>
+<tr><td><b>Total</b></td><td class="n">1 107.8</td><td class="n">10.87</td><td class="n">11.69</td><td class="n">10.61</td><td class="n"><b>11.07</b></td><td class="n">1.00%</td></tr></table></div>
+<p>Si stage 2 se provisionara a 12 meses serían 1.54 millones en vez de 3.66: la vida remanente multiplica por 2.4.</p>
+<h4>Controles</h4>
+<ol>
+<li>Cobertura stage 1 &lt; stage 2 &lt; stage 3. ✔</li>
+<li>Adverso ≥ base ≥ optimista en stages 1 y 2. ✔</li>
+<li>PD a 12 meses: 2.32% (modelo original) vs 2.48% (matriz), correlación 0.91.</li>
+<li>Mensual vs tramos: diferencia menor a 1%. ✔</li>
+<li>Prepago en 2016 (cuentas con más de 12 meses por delante): esperado 3.77%, observado 3.72%. ✔</li>
+<li>Backtest de defaults (macro real): 286 esperados vs 268 observados a 12 meses (1.07); 929.8 vs 998 a 48 meses (0.93). EAD a 36 meses: esperada/observada 0.93.</li>
+</ol>
+<h4>Sensibilidades (cambio contra 11.07 millones)</h4>
+<div class="scroll"><table><tr><th>Decisión</th><th class="n">Cambio</th></tr>
+<tr><td>Todas las legacy a stage 2</td><td class="n">+87.0%</td></tr>
+<tr><td>EAD = saldo de hoy</td><td class="n">+6.0%</td></tr>
+<tr><td>100% adverso / 100% optimista</td><td class="n">+5.7% / −4.1%</td></tr>
+<tr><td>Sin prepago</td><td class="n">+4.5%</td></tr>
+<tr><td>k = 2 / k = 3</td><td class="n">+4.1% / −3.3%</td></tr>
+<tr><td>k por banda</td><td class="n">−3.7%</td></tr>
+<tr><td>Tramos en vez de mensual</td><td class="n">−0.1%</td></tr></table></div>
+<p>Lo que más pesa, de lejos, es cómo se tratan las cuentas sin PD de origen: merece el esfuerzo de reconstruirla.</p>
+
+<h3 id="c9-precisiones">Precisiones</h3>
+<ul>
+<li>Los 30 días <b>no</b> son una presunción irrefutable, como se dijo en clase: es <b>refutable</b> (NIIF 9 5.5.11); se puede rebatir con información razonable y sustentable. Lo mismo la de 90 días para default (B5.5.37).</li>
+<li>El material presenta “todas las legacy a stage 2” como salida de NIIF 9 7.2.20. Ese párrafo es un <b>alivio de transición</b>, para la fecha de primera aplicación de la norma cuando saber el riesgo de origen cuesta un esfuerzo desproporcionado; usarlo como regla permanente debe consultarse con contabilidad y auditoría. Como sensibilidad sirve para ver cuánto pesa el tema.</li>
+<li>La idea de mandar a stage 2 toda cuenta sin información de origen, dicha en clase, tiene la misma salvedad.</li>
+<li>La matriz sobreestima B12 a un año (50% frente a 25% de PD y 24.7% observado); B12 pesa en la ECL de stage 2 y conviene calibrarlo (ver clase 6).</li>
+<li>En la cuenta de ejemplo el 2% de diferencia entre mensual y tramos viene de que la PD y la EAD cambian mucho dentro del año.</li>
+<li>Las cifras de calibración por $k$ vienen del Excel y del archivo de resultados del notebook.</li>
+</ul>
+
+<h3 id="c9-preguntas">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>PD de origen 2%, PD hoy 4.5%, sin atraso, k = 2.5. ¿Stage?</summary><p>Cociente 2.25 &lt; 2.5: stage 1.</p></details>
+<details class="ejemplo"><summary>¿Por qué subir k hace el umbral más “certero” y a la vez peor?</summary><p>Solo pasan deterioros grandes (caen más), pero muchas que terminan en default nunca pasaron por stage 2.</p></details>
+<details class="ejemplo"><summary>¿Qué problema tiene dividir la PD behaviour de hoy entre la PD de admisión?</summary><p>Son modelos distintos: el cociente no vale 1 al origen y mide en parte su desacuerdo. Ningún k lo arregla.</p></details>
+<details class="ejemplo"><summary>En stage 3, ¿por qué no hay factor de descuento?</summary><p>El default ya ocurrió; la ELBE ya está expresada en valor de hoy.</p></details>
+<details class="ejemplo"><summary>¿Por qué ponderar ECL y no PD?</summary><p>La ECL es lo que se registra; ponderar PD solo equivale si todo lo demás es idéntico entre escenarios.</p></details>

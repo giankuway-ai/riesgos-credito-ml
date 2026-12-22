@@ -1,0 +1,141 @@
+<h2 id="c3">Clase 3 — Geografía, familias de variables, regresión logística y categóricas inestables</h2>
+<p>Con las variables ya transformadas a WOE (clase 2), esta clase decide <b>cuáles entran juntas</b> y ajusta el primer modelo.</p>
+
+<h3 id="c3-h3">1. Variables geográficas con H3<small>Convertir coordenadas en una categoría comparable</small></h3>
+<p>Latitud y longitud no sirven directamente: el riesgo no crece "hacia el norte". <b>H3</b> (creado por Uber) divide el planeta en hexágonos jerárquicos. Con (latitud, longitud, resolución) se obtiene el identificador de una celda, y de una celda pequeña se puede obtener su celda "madre" más grande.</p>
+<div class="scroll"><table><tr><th>Resolución</th><th class="n">Área media aproximada</th></tr><tr><td>0</td><td class="n">4.36 millones de km²</td></tr><tr><td>6</td><td class="n">36 km²</td></tr><tr><td>8</td><td class="n">0.74 km²</td></tr></table></div>
+<p>El hexágono tiene una ventaja frente a la cuadrícula: todos sus vecinos están a distancia parecida. La disyuntiva de la resolución es la de siempre: celdas pequeñas son precisas pero tienen poquísimos créditos (tasa muy ruidosa); celdas grandes mezclan barrios distintos. Suele usarse 8 o 9, idealmente con un mínimo de defaults por celda.</p>
+<ul>
+<li>Prioridad de coordenadas sugerida: domicilio → agencia → transacciones (con reglas de hora y día para distinguir casa de trabajo).</li>
+<li>El mapa de tasa de default por hexágono y mes solo puede usar meses maduros. Si luego se usa como variable, aplica la <a href="#c1-fuga">fuga de información</a>: la tasa debe calcularse con el pasado.</li>
+<li>En el proyecto, la geografía se exploró pero <b>no entró</b> a los modelos.</li>
+</ul>
+<div class="caja ojo"><b class="t">Cuidado</b><p>El notebook llama a la columna <code>hexagono_h3_r8</code> pero genera la celda con <code>resolucion=0</code> (salida <code>80b3fff…</code>): todo el país cae en muy pocas celdas gigantes. Para resolución 8 hay que pasar 8.</p></div>
+
+<h3 id="c3-catalogo">2. El catálogo después del primer filtro</h3>
+<p>De 33 variables, <b>22</b> superan Gini ≥ 5% y llenado ≥ 70%. Las más fuertes:</p>
+<div class="scroll"><table><tr><th>Variable (Gini univariado)</th><th class="n">Train</th><th class="n">Test</th><th class="n">OOT</th></tr>
+<tr><td>Tasa efectiva anual</td><td class="n">32.0%</td><td class="n">35.2%</td><td class="n">33.0%</td></tr>
+<tr><td>Cantidad de bancos con deuda</td><td class="n">27.9%</td><td class="n">34.7%</td><td class="n">28.9%</td></tr>
+<tr><td>Máximo atraso en 12 meses</td><td class="n">20.9%</td><td class="n">24.0%</td><td class="n">21.3%</td></tr>
+<tr><td>Cuota total / ingreso tras el desembolso</td><td class="n">19.5%</td><td class="n">21.6%</td><td class="n">21.2%</td></tr>
+<tr><td>Meses con atraso</td><td class="n">14.8%</td><td class="n">13.9%</td><td class="n">13.3%</td></tr>
+<tr><td>Cuota / ingreso</td><td class="n">14.0%</td><td class="n">19.6%</td><td class="n">9.7%</td></tr>
+<tr><td>Volatilidad del ingreso 6m</td><td class="n">13.4%</td><td class="n">5.4%</td><td class="n">9.4%</td></tr>
+<tr><td>Saldo de ahorros 6m</td><td class="n">9.3%</td><td class="n">2.0%</td><td class="n">2.1%</td></tr></table></div>
+<p>Lee las tres columnas juntas: una variable estable (tasa, bancos) es más confiable que una que solo brilla en train (ahorros).</p>
+
+<h3 id="c3-familias">3. Familias de variables: correlación y PCA<small>No poner cinco veces la misma información</small></h3>
+<h4>El problema: multicolinealidad</h4>
+<p>Si dos variables dicen casi lo mismo, la regresión no sabe a cuál atribuir el efecto: los coeficientes se vuelven inestables, con errores estándar grandes y a veces signos contraintuitivos.</p>
+<h4>Correlación de Spearman</h4>
+<p>Es la correlación de Pearson calculada sobre los <b>rangos</b> (la posición al ordenar). Mide relaciones monótonas, no solo lineales, y resiste extremos. El proyecto une dos variables si $|\rho|\ge 0.70$, y una <b>familia</b> es un grupo conectado: si A se une con B y B con C, las tres quedan juntas aunque A y C no lleguen a 0.70.</p>
+<svg viewBox="0 0 360 80" width="100%" style="max-width:380px" role="img" aria-label="Familias como grafo" font-size="13" fill="currentColor">
+<g fill="none" stroke="currentColor"><circle cx="40" cy="40" r="18"/><circle cx="140" cy="40" r="18"/><circle cx="240" cy="40" r="18"/><circle cx="330" cy="40" r="18"/><path d="M58 40h64M158 40h64"/></g>
+<g text-anchor="middle"><text x="40" y="45">A</text><text x="140" y="45">B</text><text x="240" y="45">C</text><text x="330" y="45">D</text><text x="90" y="32">0.8</text><text x="190" y="32">0.75</text><text x="140" y="75">familia 1</text><text x="330" y="75">familia 2</text></g>
+</svg>
+<p>Garantía que sí da: dos variables de familias <b>distintas</b> tienen $|\rho|\lt 0.70$. No garantiza independencia (puede haber relaciones no monótonas, o una variable explicada por varias a la vez).</p>
+<h4>PCA, como mirada complementaria</h4>
+<p>El <b>Análisis de Componentes Principales</b> construye combinaciones lineales de las variables estandarizadas, ortogonales entre sí, ordenadas por cuánta varianza explican. El primer componente es la dirección $w_1$ que maximiza $\text{Var}(Xw)$ con $\|w\|=1$. Para explicar el 85% de la varianza hicieron falta <b>11</b> componentes. Los pesos (<i>loadings</i>) dicen quién domina cada uno: CP1 junta deudas y ratios (deuda total 0.42, cuota total 0.41); CP3 mezcla tasa, atraso máximo, bancos y meses con atraso.</p>
+<p>El PCA aquí <b>solo ayuda a mirar</b>: las familias las forma el grafo de Spearman.</p>
+<h4>Las 14 familias</h4>
+<div class="scroll"><table><tr><th>Familia</th><th>Variables</th></tr>
+<tr><td>F01</td><td>cuota/ingreso, deuda/ingreso anual, deuda total, cuota total, deuda préstamos, deuda tarjetas</td></tr>
+<tr><td>F02</td><td>saldo 6m, ratio ahorro/ingreso, saldo 3m</td></tr>
+<tr><td>F03</td><td>tasa efectiva anual, cantidad de bancos</td></tr>
+<tr><td>F04–F14</td><td>una variable cada una: ciudad, cuota del nuevo crédito, ingreso formal, atraso máximo, meses con atraso, profesión, puntualidad de agua, puntualidad de luz, cuota total tras desembolso, tipo de vivienda, volatilidad</td></tr></table></div>
+<h4>Una alternativa mencionada: Boruta</h4>
+<p>Crea copias barajadas de cada variable ("sombras"), entrena un bosque aleatorio y conserva las variables que superan consistentemente a la mejor sombra. Capta no linealidades e interacciones, pero cuesta más cómputo.</p>
+<h4>Combinar representantes</h4>
+<p>Se arma un modelo base con la mejor variable de cada familia, y variantes que sustituyen una por la segunda mejor de su familia (una a la vez): 4 modelos de 14 variables. Probar todas las combinaciones daría hasta 64.</p>
+
+<h3 id="c3-logit">4. Regresión logística<small>El modelo de referencia</small></h3>
+<h4>El problema</h4>
+<p>Queremos una probabilidad (entre 0 y 1) a partir de una suma ponderada de variables (que puede valer cualquier número). Se hace la suma en la escala de <b>log-odds</b> y se transforma:</p>
+<div class="formula">$$\ln\frac{p_i}{1-p_i}=\beta_0+\sum_{j}\beta_j x_{ij}\quad\Longleftrightarrow\quad p_i=\frac{1}{1+e^{-(\beta_0+\sum_j\beta_jx_{ij})}}$$</div>
+<p>$p_i$: PD del crédito $i$; $x_{ij}$: WOE de la variable $j$; $\beta_0$: constante; $\beta_j$: coeficiente.</p>
+<h4>Cómo se estiman: máxima verosimilitud</h4>
+<p>Se eligen los $\beta$ que hacen más probables los resultados observados. Si cada crédito es un Bernoulli independiente, la probabilidad conjunta es $\prod p_i^{y_i}(1-p_i)^{1-y_i}$; tomando logaritmo:</p>
+<div class="formula">$$\ell(\beta)=\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$$</div>
+<p>Se maximiza numéricamente (no hay fórmula cerrada). Maximizar $\ell$ es minimizar la <i>log-loss</i>.</p>
+<h4>El signo esperado: todos negativos</h4>
+<p>Como WOE alto significa mejor cliente y se modela la probabilidad de <i>default</i>, cada $\beta_j$ debe ser <b>negativo</b>. Un coeficiente positivo sería alarma de colinealidad o de una variable inestable.</p>
+<div class="ejemplo"><b class="t">Leer el modelo</b><p>Constante −2.8869. Con todos los WOE en 0 (cliente "promedio"), $p=1/(1+e^{2.8869})=5.3\%$. Si solo cantidad de bancos y atraso máximo tienen WOE −0.5 (peor), usando −0.8755 y −0.9354: $p=12.1\%$. Con +0.5 en ambos: $p=2.2\%$.</p></div>
+
+<h3 id="c3-campeon">5. Regularización y elección del campeón</h3>
+<p>El notebook ajusta con scikit-learn usando penalización <b>L2</b> (C = 1), que es regularización: se maximiza $\ell(\beta)-\frac{1}{2C}\sum_j\beta_j^2$. Encoge los coeficientes para reducir varianza. Se elige el modelo por Gini en test (Brier como desempate).</p>
+<div class="scroll"><table><tr><th>Modelo</th><th class="n">Gini train</th><th class="n">Gini test</th><th class="n">Gini OOT</th><th class="n">Brier test</th></tr>
+<tr><td><b>F03 con cantidad de bancos</b> (reemplaza a la tasa)</td><td class="n">45.34%</td><td class="n">40.45%</td><td class="n">41.04%</td><td class="n">0.0440</td></tr>
+<tr><td>Base (con tasa)</td><td class="n">43.57%</td><td class="n">37.70%</td><td class="n">39.03%</td><td class="n">0.0443</td></tr>
+<tr><td>F01 segunda opción</td><td class="n">43.54%</td><td class="n">37.46%</td><td class="n">39.06%</td><td class="n">—</td></tr>
+<tr><td>F02 segunda opción</td><td class="n">43.53%</td><td class="n">37.12%</td><td class="n">39.46%</td><td class="n">—</td></tr></table></div>
+<p>Elegir por test hace que ese 40.45% sea algo <b>optimista</b>: el test ya participó de la decisión. El OOT es la lectura más limpia.</p>
+
+<h3 id="c3-infer">6. Inferencia: ¿qué tan seguro estoy de cada coeficiente?</h3>
+<p>Para la tabla de inferencia se reajusta el campeón con statsmodels, <b>sin</b> regularización (por eso los coeficientes difieren un poco).</p>
+<h4>Error estándar, z, p-value e intervalo</h4>
+<p>El <b>error estándar</b> $se_j$ mide cuánto variaría $\hat\beta_j$ con otra muestra. Bajo la hipótesis $H_0:\beta_j=0$, $z=\hat\beta_j/se_j$ es aproximadamente normal estándar. El <b>p-value</b> es la probabilidad de ver un $|z|$ así de grande si $H_0$ fuera cierta (no es la probabilidad de que $H_0$ sea cierta). El intervalo de confianza del 95% es $\hat\beta_j\pm1.96\,se_j$: el conjunto de valores que los datos no rechazarían al 5%.</p>
+<h4>Odds ratio</h4>
+<p>$OR_j=e^{\beta_j}$: factor por el que se multiplican los odds de default si el WOE sube 1. Para cantidad de bancos $e^{-0.8755}=0.42$: los odds caen 58%.</p>
+<div class="scroll"><table><tr><th>Variable</th><th class="n">β</th><th class="n">se</th><th class="n">z</th><th class="n">p-value</th></tr>
+<tr><td>Constante</td><td class="n">−2.887</td><td class="n">0.050</td><td class="n">−58.2</td><td class="n">&lt;0.000001</td></tr>
+<tr><td>Cantidad de bancos</td><td class="n">−0.876</td><td class="n">0.079</td><td class="n">−11.0</td><td class="n">&lt;0.000001</td></tr>
+<tr><td>Atraso máximo 12m</td><td class="n">−0.935</td><td class="n">0.121</td><td class="n">−7.8</td><td class="n">&lt;0.000001</td></tr>
+<tr><td>Volatilidad del ingreso</td><td class="n">−0.883</td><td class="n">0.219</td><td class="n">−4.0</td><td class="n">0.00006</td></tr>
+<tr><td>Saldo 6m</td><td class="n">−0.848</td><td class="n">0.257</td><td class="n">−3.3</td><td class="n">0.001</td></tr>
+<tr><td>Cuota total tras desembolso</td><td class="n">−0.552</td><td class="n">0.181</td><td class="n">−3.1</td><td class="n">0.002</td></tr>
+<tr><td>Cuota del nuevo crédito</td><td class="n">−0.907</td><td class="n">0.328</td><td class="n">−2.8</td><td class="n">0.006</td></tr>
+<tr><td>Ciudad</td><td class="n">−1.168</td><td class="n">0.457</td><td class="n">−2.6</td><td class="n">0.011</td></tr>
+<tr><td>Tipo de vivienda</td><td class="n">−1.089</td><td class="n">—</td><td class="n">—</td><td class="n">0.017</td></tr>
+<tr><td>Profesión</td><td class="n">−0.568</td><td class="n">—</td><td class="n">—</td><td class="n">0.017</td></tr>
+<tr><td>Puntualidad de agua</td><td class="n">−0.485</td><td class="n">—</td><td class="n">—</td><td class="n">0.019</td></tr>
+<tr><td>Cuota / ingreso</td><td class="n">−0.352</td><td class="n">—</td><td class="n">—</td><td class="n">0.119</td></tr>
+<tr><td>Ingreso formal</td><td class="n">−0.632</td><td class="n">—</td><td class="n">—</td><td class="n">0.183</td></tr>
+<tr><td>Puntualidad de luz</td><td class="n">−0.247</td><td class="n">—</td><td class="n">—</td><td class="n">0.236</td></tr>
+<tr><td>Meses con atraso</td><td class="n">−0.040</td><td class="n">—</td><td class="n">—</td><td class="n">0.847</td></tr></table></div>
+<p>Las no significativas (las cuatro últimas) deberían retirarse una a una y reajustar; el notebook no lo hace. Meses con atraso es un buen ejemplo de redundancia: sola tenía 14.8% de Gini, pero junto al atraso máximo ya casi no aporta.</p>
+<h4>Coeficiente grande no es variable importante</h4>
+<p>Ciudad tiene el mayor $|\beta|$ y apenas 5% de Gini. El coeficiente depende de la escala: su WOE varía muy poco. Una mejor medida es $|\beta_j|\cdot\text{sd}(x_j)$, que es la que usa el notebook.</p>
+
+<h3 id="c3-ajuste">7. Bondad de ajuste y multicolinealidad</h3>
+<h4>Modelo nulo y prueba de razón de verosimilitud</h4>
+<p>El modelo nulo solo tiene constante: asigna a todos la tasa base $\bar p=585/11963$. Su log-verosimilitud es $\ell_0=585\ln\bar p+11378\ln(1-\bar p)=-2336.0$. El modelo completo tiene $\ell=-2118.3$.</p>
+<div class="formula">$$LR=2(\ell-\ell_0)=435.3\;\sim\;\chi^2_{14}\ \text{si las 14 variables no aportaran}$$</div>
+<p>El p-value es prácticamente 0: en conjunto aportan.</p>
+<h4>McFadden, AIC y BIC</h4>
+<div class="formula">$$R^2_{McF}=1-\frac{\ell}{\ell_0}=0.093,\qquad AIC=2k-2\ell=4266.6,\qquad BIC=k\ln n-2\ell=4377.4$$</div>
+<p>$k=15$ parámetros, $n=11\,963$. El $R^2$ de McFadden no es "varianza explicada" y en crédito los valores son bajos por naturaleza. AIC y BIC sirven para <b>comparar</b> modelos en los mismos datos (menor es mejor); BIC castiga más los parámetros.</p>
+<h4>VIF</h4>
+<p>El <i>Variance Inflation Factor</i> regresa cada variable contra las demás: $VIF_j=1/(1-R_j^2)$. Indica cuánto se infla la varianza de $\hat\beta_j$ por colinealidad. 1 es ideal; como alarma se usó 5. Aquí el máximo es 2.35 (cuota total tras desembolso) y 2.31 (cuota del nuevo crédito): no hay problema serio.</p>
+
+<h3 id="c3-ciudad">8. Una categórica que se cruza en el tiempo</h3>
+<p>La participación de cada ciudad es estable, pero su <b>tasa de default por mes</b> se cruza: la ciudad más riesgosa de un mes no lo es el siguiente. El análisis univariado agregado no lo ve; hay que mirar la tasa <i>en el tiempo</i>. Se intentó agrupar para estabilizar.</p>
+<h4>Intento 1: K-means y silueta</h4>
+<p>Cada ciudad se describe por su tasa mensual <b>suavizada</b> (se la acerca a la tasa global del mes como si tuviera 50 observaciones extra): $(\text{malos}+50\,\bar p_{mes})/(n+50)$. K-means reparte en $K$ grupos minimizando la distancia al centro del grupo. Para elegir $K$ se usa la <b>silueta</b>: para cada punto, $a$ es la distancia media a su grupo y $b$ al grupo vecino más cercano; $s=(b-a)/\max(a,b)$, entre −1 y 1. Con $K=3$ el promedio fue 0.494 (estructura débil a moderada).</p>
+<div class="scroll"><table><tr><th>Grupo</th><th>Ciudades (tasa en train)</th></tr>
+<tr><td>Riesgo alto</td><td>Cusco 4.60%, Huancayo 4.63%, Arequipa 5.18%, Ica 5.72%</td></tr>
+<tr><td>Medio</td><td>Chiclayo 4.44%, Lima 4.80%, Trujillo 4.99%</td></tr>
+<tr><td>Bajo</td><td>Piura 4.23%, Tacna 4.99%</td></tr></table></div>
+<p>Las etiquetas no son limpias: Cusco ("alto") tiene menos tasa que Lima ("medio") y Tacna ("bajo") iguala a Trujillo. Con diferencias tan chicas y unos 42 a 118 malos por ciudad, buena parte es ruido.</p>
+<h4>Intento 2: árbol de decisión</h4>
+<p>Un árbol parte las categorías buscando grupos homogéneos. Usa la <b>entropía</b> $H(p)=-p\log_2p-(1-p)\log_2(1-p)$ (0 si el grupo es puro) y elige el corte con mayor reducción promedio ponderada. Se limitó a 2 hojas con un mínimo de casos: bajo riesgo 4.67% (9 031 créditos) y medio 5.56% (2 932). La ganancia de información es apenas 0.0002 bits: casi no separa. Los grupos siguen cruzándose, y por eso <b>se descarta la ciudad</b>.</p>
+<div class="caja"><b class="t">Lección</b><p>No todo se arregla agrupando. Si la señal no es estable, lo honesto es sacar la variable.</p></div>
+
+<h3 id="c3-prec">Precisiones</h3>
+<ul>
+<li>Se dijo que las familias usan "al menos 30%" de correlación; el código usa 0.70.</li>
+<li>Se afirmó que el PCA garantiza independencia y evita VIF alto. No: el PCA no forma las familias y tener $|\rho|\lt0.70$ entre familias no es independencia.</li>
+<li>La prueba LR es la <b>diferencia</b> de log-verosimilitudes por 2, no una división.</li>
+<li>"Todos los valores del intervalo son estadísticamente iguales" debe leerse como: ninguno sería rechazado como hipótesis nula.</li>
+<li>K-means aquí <b>sí usa el target</b> (agrupa por tasas de default), aunque se presentó como no supervisado sin target.</li>
+<li>El código usa 2 hojas en el árbol; en el audio se habló de 3.</li>
+<li>Ciudad quedó dentro del modelo campeón pese a haberse decidido descartarla por inestable, igual que variables de la oferta. Ver la <a href="#c5-comparar">comparación de la clase 5</a>.</li>
+<li>Las áreas de las celdas H3 son valores de la biblioteca, no de la clase.</li>
+</ul>
+
+<h3 id="c3-preg">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>A–B tienen ρ=0.8, B–C 0.75 y A–C 0.5. ¿Cuántas familias?</summary><p>Una: la conexión es transitiva.</p></details>
+<details class="ejemplo"><summary>Un coeficiente sale positivo con variables en WOE. ¿Qué sospechas?</summary><p>Colinealidad o una relación inestable: con esa convención todos deberían ser negativos.</p></details>
+<details class="ejemplo"><summary>β = −0.55. ¿Cuál es el odds ratio y qué significa?</summary><p>$e^{-0.55}=0.58$: subir 1 en WOE reduce los odds de default un 42%.</p></details>
+<details class="ejemplo"><summary>¿Por qué p = 0.85 en meses con atraso si sola predecía bien?</summary><p>Su información ya está en el atraso máximo: condicionada a las otras, casi no agrega.</p></details>
+<details class="ejemplo"><summary>¿Qué le falta a un K-means sobre ciudades para confiar en los grupos?</summary><p>Verificar que las tasas de los grupos se mantengan ordenadas en meses y muestras no usadas; una silueta de 0.49 no lo garantiza.</p></details>

@@ -1,0 +1,148 @@
+<h2 id="c4">Clase 4 — Scorecard de PD: WOE, logística, calibración y validación</h2>
+
+<h3 id="c4-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Paso</th><th>Qué hace</th></tr>
+<tr><td><a href="#c4-woe">WOE e IV</a></td><td>Riesgo de cada tramo y fuerza de cada variable.</td></tr>
+<tr><td><a href="#c4-corr">Correlación</a></td><td>Quitar variables redundantes (Spearman ≥ 0.60).</td></tr>
+<tr><td><a href="#c4-logit">Logística</a></td><td>Combinar; signo correcto y p-valor menor que 5%.</td></tr>
+<tr><td><a href="#c4-score">Scorecard</a></td><td>Pasar a puntos: más puntos, menos riesgo.</td></tr>
+<tr><td><a href="#c4-cal">Calibración</a></td><td>Ajustar el nivel (PIT o TTC).</td></tr>
+<tr><td><a href="#c4-gini">Gini y KS</a></td><td>¿Ordena bien?</td></tr>
+<tr><td><a href="#c4-psi">PSI</a></td><td>¿La población sigue siendo la misma?</td></tr>
+<tr><td><a href="#c4-back">Backtest</a></td><td>¿El nivel predicho coincide con lo ocurrido?</td></tr>
+</table></div>
+<p>Con la base de la clase 3 (entrenamiento, prueba y fuera de tiempo) se construye ahora el modelo. La secuencia es: transformar, filtrar, combinar, calibrar y validar.</p>
+
+<h3 id="c4-woe">1. WOE e IV<small>Medir riesgo por tramos</small></h3>
+<p>Cada variable se parte en tramos con un árbol de decisión pequeño (máximo 5 hojas, cada una con al menos 5% de la población), usando <b>solo el entrenamiento</b>. Los datos faltantes forman su propio tramo: «nunca tuvo mora» es información.</p>
+<p>En cada tramo $i$ se cuenta cuántos de todos los buenos y cuántos de todos los malos caen allí:</p>
+<div class="formula">$$WOE_i=\ln\!\left(\frac{(g_i+0.5)/G}{(b_i+0.5)/B}\right)$$</div>
+<p>$g_i, b_i$: buenos y malos del tramo; $G, B$: totales; el 0.5 evita $\ln 0$. Lectura: WOE &gt; 0, tramo más sano que el promedio; WOE &lt; 0, más riesgoso; 0, igual al promedio.</p>
+<div class="formula">$$IV=\sum_i\left(\frac{g_i}{G}-\frac{b_i}{B}\right)\cdot WOE_i$$</div>
+<p>Cada sumando es positivo (la diferencia y el logaritmo tienen el mismo signo). IV crece cuando buenos y malos se reparten de forma muy distinta. Guía usada: &lt; 0.10 débil, 0.10–0.40 media, &gt; 0.40 fuerte.</p>
+<div class="ejemplo"><b class="t">Score de buró, a mano (hoja Excel de la clase)</b>
+<p>Entrenamiento: $G=1\,168\,152$ buenos, $B=28\,491$ malos (DR 2.38%).</p>
+<div class="scroll"><table>
+<tr><th>Tramo</th><th class="n">n</th><th class="n">Malos</th><th class="n">DR</th><th class="n">WOE</th><th class="n">IV</th></tr>
+<tr><td>≤ 414.5</td><td class="n">100 313</td><td class="n">11 703</td><td class="n">11.67%</td><td class="n">−1.689</td><td class="n">0.5657</td></tr>
+<tr><td>414.5–444.5</td><td class="n">101 881</td><td class="n">5 053</td><td class="n">4.96%</td><td class="n">−0.761</td><td class="n">0.0719</td></tr>
+<tr><td>444.5–476.5</td><td class="n">159 064</td><td class="n">4 623</td><td class="n">2.91%</td><td class="n">−0.205</td><td class="n">0.0062</td></tr>
+<tr><td>476.5–510.5</td><td class="n">207 200</td><td class="n">3 216</td><td class="n">1.55%</td><td class="n">0.436</td><td class="n">0.0269</td></tr>
+<tr><td>&gt; 510.5</td><td class="n">628 185</td><td class="n">3 896</td><td class="n">0.62%</td><td class="n">1.363</td><td class="n">0.5420</td></tr>
+<tr><td><b>Total</b></td><td class="n">1 196 643</td><td class="n">28 491</td><td class="n">2.38%</td><td></td><td class="n"><b>1.213</b></td></tr>
+</table></div>
+<p>Primer tramo: buenos $=100\,313-11\,703=88\,610$, el 7.6% de los buenos; malos, el 41.1% de todos los malos. $WOE=\ln(0.0759/0.4108)=-1.689$. IV del tramo: $(0.076-0.411)(-1.689)=0.566$.</p></div>
+<p>Con la utilización de tarjeta ocurre lo que se espera: la DR sube de 1.07% en el tramo de menor uso a 6.45% en el de mayor uso. <b>Más utilización, más riesgo</b>. El LTV, en cambio, no es monótono (3.31%, 1.64%, 2.16%, 2.77%, 5.37%): baja y luego sube.</p>
+<h4>IV de todas las candidatas (datos actuales)</h4>
+<div class="scroll"><table>
+<tr><th>Variable</th><th class="n">IV</th></tr>
+<tr><td>bureau_score</td><td class="n">1.168</td></tr>
+<tr><td>cc_util</td><td class="n">0.267</td></tr>
+<tr><td>months_since_recent_cc_delinq</td><td class="n">0.243</td></tr>
+<tr><td>max_arrears_12m</td><td class="n">0.160</td></tr>
+<tr><td>ltv_utd</td><td class="n">0.098</td></tr>
+<tr><td>remaining_term</td><td class="n">0.082</td></tr>
+<tr><td>months_on_book</td><td class="n">0.057</td></tr>
+<tr><td>annual_income, dti, emp_length, time_at_address, bureau_searches, num_ccj</td><td class="n">0.037 a 0.001</td></tr>
+</table></div>
+<p>Se descartan las de IV menor que 0.05. Por criterio se excluyen además las cuotas atrasadas al corte y el promedio de 6 meses del buró (redundante). Todo corte hecho «a juicio» se documenta.</p>
+<div class="caja ojo"><b class="t">Un IV demasiado alto es motivo de revisión</b><p>Una convención frecuente marca como sospechoso un IV &gt; 0.5 (criterio añadido aquí). El buró supera 1: antes de celebrarlo hay que descartar fuga, revisar los tramos y entender el dato. En esta cartera sintética el score es una observación del riesgo latente, así que es plausible. Alternativas a los tramos: <i>splines</i> (curvas suaves), más flexibles pero más difíciles de explicar.</p></div>
+
+<h3 id="c4-corr">2. Quitar redundancias</h3>
+<p>Dos variables que dicen casi lo mismo hacen inestables los coeficientes (<b>colinealidad</b>). Se calcula la correlación de <b>Spearman</b> (correlación de los rangos, capta relaciones monótonas) entre las variables en WOE. Si un par supera 0.60 (Bellini; otros usan 0.70), se elimina la de menor IV. Aquí ningún par lo supera (el máximo ronda 0.59), así que quedan 7.</p>
+
+<h3 id="c4-logit">3. La regresión logística</h3>
+<p>Una probabilidad vive entre 0 y 1 y una suma lineal no. La logística modela el <b>log-odds</b> (logaritmo de la razón entre probabilidad de caer y de no caer):</p>
+<div class="formula">$$\ln\frac{PD}{1-PD}=\beta_0+\sum_j\beta_j\,WOE_j \quad\Longleftrightarrow\quad PD=\frac{1}{1+e^{-(\beta_0+\sum_j\beta_j WOE_j)}}$$</div>
+<p>$\beta_0$: constante; $\beta_j$: cuánto cambia el log-odds de default por unidad de WOE. Como el WOE es «buenos sobre malos» y el modelo predice default, <b>todos los $\beta_j$ deben ser negativos</b>.</p>
+<details class="ejemplo"><summary>Derivación: con una sola variable en WOE, β ≈ −1<p>La proporción de malos en el tramo cumple $\ln\frac{p_i}{1-p_i}=\ln\frac{b_i}{g_i}$. Reescribiendo, $\ln\frac{b_i}{g_i}=\ln\frac{B}{G}-\ln\frac{g_i/G}{b_i/B}=\ln\frac{B}{G}-WOE_i$. Es exactamente una logística con $\beta_0=\ln(B/G)=\ln(28\,491/1\,168\,152)=-3.714$ y $\beta=-1$ (salvo el 0.5 de suavizado).</p></summary></details>
+<p>Con varias variables los $\beta$ se alejan de −1 porque comparten información: cada una aporta solo lo que no dan las demás.</p>
+<h4>Stepwise hacia atrás</h4>
+<p>Se parte con todas. Primero se elimina cualquier coeficiente de <b>signo invertido</b>; después, la de mayor p-valor si supera 5%. Se repite.</p>
+<div class="scroll"><table>
+<tr><th>Variable</th><th class="n">Modelo completo</th><th class="n">Modelo final</th></tr>
+<tr><td>constante</td><td class="n">−3.709</td><td class="n">−3.708</td></tr>
+<tr><td>bureau_score</td><td class="n">−0.897</td><td class="n">−0.895</td></tr>
+<tr><td>cc_util</td><td class="n">−0.310</td><td class="n">−0.308</td></tr>
+<tr><td>max_arrears_12m</td><td class="n">+0.190</td><td class="n">eliminada</td></tr>
+<tr><td>months_since_recent_cc_delinq</td><td class="n">−0.831</td><td class="n">−0.710</td></tr>
+<tr><td>ltv_utd</td><td class="n">−0.384</td><td class="n">−0.381</td></tr>
+<tr><td>months_on_book</td><td class="n">−0.448</td><td class="n">−0.447</td></tr>
+<tr><td>remaining_term</td><td class="n">−0.664</td><td class="n">−0.666</td></tr>
+</table></div>
+<p>max_arrears_12m sola tiene coeficiente −1.000; junto a las otras sale <b>+0.19</b>: con la mora de tarjeta ya en el modelo, su efecto parcial se invierte. Por eso sale, pese a un IV de 0.16. El pseudo-R² final es 0.152 (mejora de verosimilitud frente a un modelo sin variables; no se lee como el R² de una regresión lineal). Los p-valores están inflados por las ventanas solapadas (clase 3).</p>
+
+<h3 id="c4-score">4. Del log-odds a los puntos</h3>
+<p>El negocio prefiere puntos a probabilidades. Se fija una escala: <b>660 puntos = odds de 72 buenos por cada malo</b>, y <b>PDO = 40</b> (cada 40 puntos se duplican las odds).</p>
+<div class="formula">$$\text{score}=A+\frac{PDO}{\ln 2}\ln\frac{1-p}{p},\qquad A=660-\frac{40}{\ln 2}\ln 72\approx 413.2,\qquad \frac{40}{\ln 2}\approx 57.71$$</div>
+<div class="scroll"><table>
+<tr><th class="n">PD</th><th class="n">Score</th></tr>
+<tr><td class="n">0.62%</td><td class="n">706</td></tr>
+<tr><td class="n">1.37% (= 1/73)</td><td class="n">660</td></tr>
+<tr><td class="n">2.38%</td><td class="n">628</td></tr>
+<tr><td class="n">11.67%</td><td class="n">530</td></tr>
+</table></div>
+<p>Como $\ln\frac{1-p}{p}=-(\beta_0+\sum\beta_j WOE_j)$, el score es una <b>suma de puntos por variable</b>: cada tramo aporta $-57.71\,\beta_j\,WOE_{ij}$. Ejemplo ilustrativo: con $\beta=-0.89$, un tramo de WOE −1.69 resta unos 87 puntos y uno de +1.36 suma unos 70. Esa descomposición es lo que hace explicable al scorecard.</p>
+
+<h3 id="c4-cal">5. Calibración PIT y TTC</h3>
+<p>El modelo ordena bien, pero su nivel refleja la mezcla de años de entrenamiento. Se ajusta una segunda logística con una sola entrada, el log-odds del modelo $z$ (equivale a usar el score):</p>
+<div class="formula">$$\ln\frac{PD_{cal}}{1-PD_{cal}}=a+b\,z$$</div>
+<p>$a$ sube o baja el nivel; $b$ estira o comprime (1 = sin cambio). Si $b\gt0$, el orden no cambia. PIT usa los últimos 12 cierres del desarrollo (2014); TTC, todo el desarrollo.</p>
+<div class="scroll"><table>
+<tr><th></th><th class="n">a</th><th class="n">b</th><th class="n">PD media OOT</th></tr>
+<tr><td>PIT (2014)</td><td class="n">−0.058</td><td class="n">1.009</td><td class="n">2.31%</td></tr>
+<tr><td>TTC</td><td class="n">−0.034</td><td class="n">0.989</td><td class="n">2.49%</td></tr>
+<tr><td>DR observada</td><td></td><td></td><td class="n">2.44%</td></tr>
+</table></div>
+<div class="ejemplo"><b class="t">Aplicar PIT a una cuenta con PD 2.38%</b><p>$z=\ln(0.0238/0.9762)=-3.714$; $a+bz=-0.058+1.009(-3.714)=-3.805$; $PD=1/(1+e^{3.805})=2.18\%$.</p></div>
+<div class="caja ojo"><b class="t">El punto de quiebre</b><p>Para los cierres de 2008: PIT calibrada con 2007 predecía <b>2.14%</b>, TTC 2.24%, y ocurrió <b>4.67%</b>. PIT sigue el presente, no adivina el giro. Para eso está el ajuste forward looking. Parte del pico de una crisis es pérdida <b>no esperada</b>, que cubre el capital (clase 1).</p></div>
+<p>En la clase se señaló que el nivel también puede calibrarse por saldo en lugar de por cuentas; hay que verificar que cuadre con la DR reciente.</p>
+
+<h3 id="c4-gini">6. Gini y KS: ¿ordena?</h3>
+<p>El <b>AUC</b> es la probabilidad de que, tomando un malo y un bueno al azar, el malo tenga más PD. Azar = 0.5; perfecto = 1.</p>
+<div class="formula">$$Gini = 2\,AUC-1$$</div>
+<p>Gini 0 = azar; 1 = separación perfecta. Un Gini de 0.62 equivale a AUC 0.81. El <b>KS</b> es la máxima distancia entre las distribuciones acumuladas de score de buenos y malos.</p>
+<div class="scroll"><table>
+<tr><th>Muestra</th><th class="n">Gini</th></tr>
+<tr><td>Entrenamiento</td><td class="n">0.622</td></tr>
+<tr><td>Prueba (cuentas nuevas)</td><td class="n">0.605</td></tr>
+<tr><td>Fuera de tiempo</td><td class="n">0.620 (KS 0.466)</td></tr>
+</table></div>
+<p>Valores casi iguales: no hay sobreajuste apreciable y el orden se sostiene en el tiempo. Si la prueba cayera mucho, sería sobreajuste; si solo cayera la OOT, cambio de la población o de la relación.</p>
+
+<h3 id="c4-psi">7. PSI: ¿cambió la población?</h3>
+<p>El <b>PSI</b> (<i>population stability index</i>) compara cómo se reparte una variable (o el score) en una base y en una muestra nueva. Se hacen deciles con la base y se ve qué fracción de la nueva cae en cada uno. Este cambio de distribución se conoce como <i>data drift</i>.</p>
+<div class="formula">$$PSI=\sum_{i}(p_i^{new}-p_i^{base})\ln\frac{p_i^{new}}{p_i^{base}}$$</div>
+<p>Guía: &lt; 0.10 estable; 0.10–0.25 vigilar; &gt; 0.25 inestable.</p>
+<div class="ejemplo"><b class="t">LTV: dic-2006 contra dic-2009</b>
+<div class="scroll"><table>
+<tr><th>Decil base</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">9</th><th class="n">10</th></tr>
+<tr><td>% en 2009</td><td class="n">8.7</td><td class="n">7.0</td><td class="n">6.6</td><td class="n">6.3</td><td class="n">6.7</td><td class="n">6.9</td><td class="n">7.3</td><td class="n">8.9</td><td class="n">10.0</td><td class="n">31.7</td></tr>
+</table></div>
+<p>En la base cada decil tiene 10%. El último pasa a 31.7% y solo él aporta $(0.317-0.10)\ln(3.17)=0.250$. Total: <b>PSI 0.329</b>, inestable. La causa es económica: cayeron los precios de las viviendas.</p></div>
+<p>En cambio, entrenamiento contra OOT todo es estable: months_on_book 0.037, ltv_utd 0.031, meses desde mora 0.018, PD 0.002, cc_util y buró cercanos a 0. El PSI no dice si el modelo acierta, solo si la población se parece. Un validador lo pide variable por variable; una inestable se puede tolerar si pesa poco y está explicada.</p>
+
+<h3 id="c4-ml">8. Contraste con machine learning</h3>
+<p>Un random forest (200 árboles, hojas de al menos 200 filas, entrenado con 6 000 cuentas, variables sin transformar, faltantes como −999) logra Gini OOT <b>0.659</b> contra <b>0.620</b> de la logística: unos 4 puntos. La pregunta es si esa ganancia compensa perder los puntos por tramo, los signos controlados y la facilidad de validar. Sirve como <i>techo</i> de referencia: si la brecha fuera grande, habría interacciones o no linealidades que el scorecard no capta.</p>
+
+<h3 id="c4-back">9. Backtest: ¿acierta el nivel?</h3>
+<p>Por cada cierre se comparan la PD media predicha y la DR ocurrida en los 12 meses siguientes. El Gini evalúa el orden; el backtest, el nivel. La banda de tolerancia va <b>alrededor de la PD</b> (la predicción), y se pregunta si la DR cae dentro.</p>
+<div class="ejemplo"><b class="t">Banda binomial (añadida como referencia)</b><p>$PD \pm 1.96\sqrt{PD(1-PD)/N}$, con $N$ cuentas. Con PD 2.4% y $N=12\,000$: ± 0.27 puntos. Supone defaults independientes; como están correlacionados por la economía, la banda real es más ancha. El cuaderno usa una banda ilustrativa de ±0.5 puntos.</p></div>
+<p>Semáforo de la clase: un mes fuera, vigilar; varios seguidos, rojo: primero recalibrar y, si no basta, reconstruir. Involucrar a validación desde el diseño evita rehacer.</p>
+
+<h3>Precisiones<small>Sobre las fuentes</small></h3>
+<ul>
+<li>Los audios dicen en un momento que el WOE es «malos entre buenos»: la fórmula usada es buenos sobre malos.</li>
+<li>Se dijo que más utilización de tarjeta parece menor probabilidad de default: los datos muestran lo contrario (1.07% → 6.45%).</li>
+<li>Un Gini de 50% sí ordena (AUC 0.75); el que no ordena es Gini 0 (AUC 0.5). Donde se oye «PCI» es PSI. La logística da Gini OOT 0.620, no 0.602.</li>
+<li>La tabla del buró y las cifras de cc_util y LTV vienen del Excel de la clase, que usa una versión anterior de los datos (IV 1.213 y 0.318). Con el archivo entregado son 1.168 y 0.267. Los coeficientes, calibración, Gini, PSI auge→crisis y random forest son los del archivo entregado.</li>
+<li>El IV en el código usa las proporciones sin el 0.5, que solo se aplica al WOE; la diferencia es despreciable.</li>
+</ul>
+
+<h3>Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Un tramo tiene 20% de los buenos y 10% de los malos. ¿WOE y lectura?<p>$\ln(0.20/0.10)=0.693$: tramo más sano que el promedio. Aporta al IV $0.10\times0.693=0.069$.</p></summary></details>
+<details class="ejemplo"><summary>¿Por qué eliminar una variable con IV 0.16 si su signo sale positivo?<p>Sola ordena bien, pero junto a las otras da el efecto contrario al esperado: penalizaría al revés y no se puede defender.</p></summary></details>
+<details class="ejemplo"><summary>Si las odds de un cliente pasan de 72:1 a 144:1, ¿cuántos puntos gana?<p>40 (el PDO): de 660 a 700.</p></summary></details>
+<details class="ejemplo"><summary>PSI 0.33 y Gini intacto, ¿contradicción?<p>No. La población cambió (PSI), pero el modelo sigue ordenando (Gini). Hay que revisar el nivel.</p></summary></details>
+<details class="ejemplo"><summary>¿Recalibrar arregla un Gini que cayó?<p>No: la calibración no cambia el orden. Hay que revisar variables o reconstruir.</p></summary></details>

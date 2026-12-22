@@ -1,0 +1,109 @@
+<h2 id="c3">Clase 3 — Construir la base de la PD a 12 meses</h2>
+
+<h3 id="c3-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c3-target">Target</a></td><td>¿Cae en default en los 12 meses siguientes al corte?</td></tr>
+<tr><td><a href="#c3-ttc">TTC y PIT</a></td><td>Ordenar con todo el ciclo, nivelar con lo reciente, luego proyectar.</td></tr>
+<tr><td><a href="#c3-ciclo">Ciclo</a></td><td>La tasa de default se mueve con la macro; las variables, junto con ella o después.</td></tr>
+<tr><td><a href="#c3-part">Partición</a></td><td>Entrenamiento, prueba (cuentas nuevas) y fuera de tiempo, con embargo.</td></tr>
+<tr><td><a href="#c3-woe">WOE e IV</a></td><td>Convertir variables en riesgo por tramos (se desarrolla en la clase 4).</td></tr>
+</table></div>
+<p>La clase 2 dejó la ruta: segmentar y luego estimar la PD a 12 meses. Aquí empieza esa PD, y casi todo el trabajo es armar bien los datos: un error en la base no lo corrige ningún algoritmo.</p>
+
+<h3 id="c3-target">1. Qué se quiere predecir<small>Definir el evento</small></h3>
+<p>Una <b>PD a 12 meses</b> es la probabilidad de que una cuenta hoy vigente caiga en default en algún momento de los próximos 12 meses. Para estimarla se necesita una foto del cliente en una fecha de <b>corte</b> $t$ (las variables) y mirar el futuro ya ocurrido (el resultado).</p>
+<svg viewBox="0 0 640 90" role="img" aria-label="Línea de tiempo: variables hasta t, resultado entre t y t más 12">
+<g stroke="currentColor" fill="none"><path d="M20 50H620"/><path d="M300 30V70M560 30V70"/></g>
+<g fill="currentColor" font-size="13" text-anchor="middle"><text x="160" y="35">Variables: lo que se sabe hasta t</text><text x="430" y="35">Resultado: ¿default en (t, t+12]?</text><text x="300" y="86">corte t</text><text x="560" y="86">t + 12</text></g>
+</svg>
+<p>El default del curso es el <b>máximo</b> de tres eventos en la ventana: (1) llegar a 3 cuotas impagas (cercano a los 90 días), (2) quiebra, (3) vencimiento del crédito con saldo sin pagar. Basta uno. Para la PD no importa cuál disparó: la gravedad de la pérdida es asunto de la LGD.</p>
+<p>En un banco real la definición se alinea con la regulación y la gestión: 60 o 90 días según el producto, refinanciados, alineamiento SBS. Debe ser la <b>misma</b> definición que se usa para el Stage 3.</p>
+<p>Como la PD es «dado que hoy está vivo», se excluyen las cuentas que ya están en default al corte. En los datos se verifica que las cuotas atrasadas al corte sean menores que 3 y que el máximo en 12 meses no supere 12.</p>
+<div class="caja ojo"><b class="t">Fuga de información (<i>leakage</i>)</b><p>Ocurre cuando una variable contiene, sin que se note, información posterior al corte o derivada del resultado. El modelo parece excelente en el papel y falla en producción, donde ese dato todavía no existe.</p></div>
+
+<h3 id="c3-ttc">2. PD TTC, PD PIT y forward looking</h3>
+<div class="ficha">
+<div><b>TTC · through the cycle</b>Nivel promedio a lo largo de un ciclo completo (años buenos y malos). Estable.</div>
+<div><b>PIT · point in time</b>Nivel de las condiciones actuales. Sube y baja con la economía.</div>
+<div><b>Forward looking</b>Ajuste hacia las condiciones <i>esperadas</i>, con proyecciones macro. Lo exige NIIF 9.</div>
+</div>
+<p>El esquema de la clase (y del libro): <b>ordenar</b> con datos de todo el ciclo (TTC) para que el modelo vea clientes buenos y malos en todo tipo de clima; <b>calibrar</b> el nivel con los últimos 12 meses (PIT); luego <b>proyectar</b>. Calibrar es desplazar o reescalar las probabilidades sin cambiar el orden entre clientes, así que no cambia el Gini.</p>
+<div class="ejemplo"><b class="t">Ejemplo</b><p>Si el modelo ordena a tres clientes con PD 1%, 2% y 6% (promedio 3%) y la tasa reciente es 4.5%, una calibración puede llevarlos aproximadamente a 1.5%, 3% y 9%. El orden es el mismo; el nivel no. (Multiplicar es solo una ilustración: en la clase 4 se hace con una logística sobre el score, que mantiene las PD entre 0 y 1.)</p></div>
+<h4>Periodos atípicos, reconstruir y recalibrar</h4>
+<ul>
+<li>En la pandemia las reprogramaciones <b>ocultaron</b> defaults. Opciones: excluir 2020–2021, modelarlos como segmento aparte o ajustar la definición de default. Excluir sin documentarlo esconde un periodo de estrés.</li>
+<li>La ventana de modelado necesita al menos unos 3 años; idealmente un ciclo completo.</li>
+<li><b>Recalibrar</b>: mismo modelo, se reestiman coeficientes o el nivel. <b>Reconstruir</b>: desde cero, revisando segmentación y variables. Suele evaluarse cada año.</li>
+</ul>
+
+<h3 id="c3-stage">3. Recordatorio: cómo conviven score y stage</h3>
+<p>Un atajo común es cortar el score de comportamiento en tramos de riesgo, medir la DR de cada tramo y estresarla con la macro. Es rápido, pero cualquier cambio o error del modelo de comportamiento se traslada a la provisión.</p>
+<p>Para el stage se compara comportamiento contra originación solo como <b>clasificador</b>; la PD del Stage 2 sale de la PD 12 meses extendida a lifetime. Primero se evalúa Stage 3, luego 2, y lo demás es 1. Cobranzas usa cortes más tempranos (por ejemplo desde 8–9 días de atraso) porque su objetivo es gestionar, no contabilizar.</p>
+<p>Como referencia muy gruesa, en la clase se mencionaron coberturas (provisión / saldo) de unos pocos puntos en Stage 1, de 10% a 25% en Stage 2 y sobre 40% en Stage 3. Son órdenes de magnitud de experiencia, dependen mucho del producto (un hipotecario con buena garantía suele estar bastante por debajo) y no sirven como regla.</p>
+
+<h3 id="c3-ciclo">4. Mirar el ciclo antes de modelar</h3>
+<p>Se cruza cada cierre mensual con la macro trimestral. La macro de un trimestre se asigna a sus tres meses por la <b>clave de trimestre</b>; rellenar hacia adelante desde la fecha de fin de trimestre asignaría a cada mes el dato del trimestre anterior.</p>
+<p>Como la DR en $t$ describe lo que pasará en $(t,t+12]$, se compara con el <b>promedio de la macro en esa misma ventana</b> (meses $t+1$ a $t+12$). En 192 cierres:</p>
+<div class="scroll"><table>
+<tr><th>Correlación de la DR con</th><th class="n">valor</th></tr>
+<tr><td>PBI promedio de la ventana</td><td class="n">−0.63</td></tr>
+<tr><td>Desempleo promedio de la ventana</td><td class="n">+0.93</td></tr>
+</table></div>
+<p>La <b>correlación</b> va de −1 a +1 y mide cuánto se mueven juntas dos series en línea recta. Negativa: más crecimiento, menos default. Con series que tienen tendencia y ventanas solapadas, un valor alto no prueba causalidad ni asegura que se sostenga.</p>
+<div class="caja ojo"><b class="t">Usar la macro de la ventana como variable del modelo sería fuga</b><p>En $t$ todavía no se conoce. Aquí solo sirve para <i>describir</i>. Para predecir se usan proyecciones (clase 5).</p></div>
+<h4>¿Las variables se anticipan a la crisis?</h4>
+<p>Comparando diciembre 2006 con diciembre 2009 (11 989 y 12 136 cuentas; 9 632 en ambas):</p>
+<div class="scroll"><table>
+<tr><th>Variable (media)</th><th class="n">2006</th><th class="n">2009</th><th class="n">Cambio cartera</th><th class="n">Mismas cuentas</th></tr>
+<tr><td>bureau_score</td><td class="n">524.8</td><td class="n">517.3</td><td class="n">−7.5</td><td class="n">−12.0</td></tr>
+<tr><td>cc_util</td><td class="n">0.379</td><td class="n">0.381</td><td class="n">+0.002</td><td class="n">+0.004</td></tr>
+<tr><td>ltv_utd (saldo / valor del inmueble)</td><td class="n">0.385</td><td class="n">0.556</td><td class="n">+0.171</td><td class="n">+0.093</td></tr>
+<tr><td>max_arrears_12m</td><td class="n">0.067</td><td class="n">0.088</td><td class="n">+0.022</td><td class="n">+0.027</td></tr>
+<tr><td>months_on_book</td><td class="n">112.7</td><td class="n">122.8</td><td class="n">+10.1</td><td class="n">+36</td></tr>
+</table></div>
+<p>La cartera cambia (salen y entran cuentas) y además cada cuenta cambia. El LTV sube porque el precio de las viviendas cae. La comparación en las mismas cuentas está sesgada hacia sobrevivientes: las que cayeron ya no están en 2009. Importa porque si la variable ya refleja el ciclo y luego se vuelve a aplicar la macro, se puede <b>contar el ciclo dos veces</b>.</p>
+<p>Otra prueba: correlacionar cada serie con el desempleo de $k$ meses después. El $k$ donde la correlación es más fuerte dice si la serie va adelante (k positivo) o atrás.</p>
+<div class="scroll"><table>
+<tr><th>k (meses)</th><th class="n">−6</th><th class="n">0</th><th class="n">6</th><th class="n">9</th><th class="n">12</th><th class="n">18</th></tr>
+<tr><td>bureau_score</td><td class="n">−0.72</td><td class="n">−0.51</td><td class="n">−0.27</td><td class="n">−0.16</td><td class="n">−0.05</td><td class="n">0.12</td></tr>
+<tr><td>cc_util</td><td class="n">0.29</td><td class="n">0.03</td><td class="n">−0.17</td><td class="n">−0.26</td><td class="n">−0.35</td><td class="n">−0.44</td></tr>
+<tr><td>Tasa de default (ventana 12m)</td><td class="n">0.36</td><td class="n">0.66</td><td class="n">0.91</td><td class="n">0.96</td><td class="n">0.94</td><td class="n">0.73</td></tr>
+</table></div>
+<p>El score de buró sigue al desempleo con rezago (máximo en $k=-6$: refleja lo que ya pasó). La DR a 12 meses se alinea con el desempleo de unos 10 meses después, como corresponde a una variable que mira hacia adelante. La utilización de tarjeta casi no responde en la versión actual de los datos. Conclusión de la clase: un score de comportamiento <b>refleja</b> la crisis, no la anticipa.</p>
+
+<h3 id="c3-part">5. Partir la muestra</h3>
+<p>Un modelo debe probarse con datos que no usó. Hay dos preguntas distintas: ¿funciona con <i>otros clientes</i>? y ¿funciona en <i>otro momento</i>?</p>
+<div class="scroll"><table>
+<tr><th>Muestra</th><th>Cortes</th><th class="n">Filas</th><th class="n">Cuentas</th><th class="n">DR</th><th>Responde</th></tr>
+<tr><td>Entrenamiento (70% de cuentas)</td><td>hasta 2014-12</td><td class="n">1 196 643</td><td class="n">15 632</td><td class="n">2.38%</td><td>Con esto se ajusta</td></tr>
+<tr><td>Prueba (30% de cuentas)</td><td>hasta 2014-12</td><td class="n">515 193</td><td class="n">6 700</td><td class="n">2.37%</td><td>¿Generaliza a otros clientes?</td></tr>
+<tr><td>Embargo</td><td>2015</td><td class="n">147 285</td><td class="n">—</td><td class="n">—</td><td>No se usa</td></tr>
+<tr><td>Fuera de tiempo (OOT)</td><td>desde 2016-01</td><td class="n">443 111</td><td class="n">—</td><td class="n">2.44%</td><td>¿Aguanta en el futuro?</td></tr>
+</table></div>
+<p>La base completa tiene 2 302 232 filas, 26 100 cuentas, 192 cierres (2003-01 a 2018-12), DR 2.39% y ningún duplicado de (cuenta, corte).</p>
+<ul>
+<li><b>Partir por cuenta, no por fila.</b> Si la misma cuenta cae en entrenamiento y en prueba, el modelo la «reconoce» y la prueba es optimista. Aquí comparten 0 cuentas.</li>
+<li><b>Embargo.</b> El corte de diciembre 2014 observa resultados hasta diciembre 2015. Los 12 cierres de 2015 se descartan para que ninguna ventana de desarrollo se solape con la validación.</li>
+</ul>
+<h4>Ventanas solapadas</h4>
+<p>Con cortes mensuales, dos cortes seguidos comparten 11 de 12 meses de futuro. Un mismo default aparece en muchas filas: hay 54 972 filas con evento pero solo 4 552 cuentas distintas (12.1 filas por cuenta en promedio). Las filas no son independientes: los coeficientes siguen siendo utilizables, pero los <b>errores estándar salen demasiado pequeños</b> y todo parece significativo. Remedios: errores agrupados por cuenta (cluster), o una muestra con un solo corte por cuenta y año.</p>
+
+<h3 id="c3-woe">6. Adelanto: WOE e IV</h3>
+<p>Las variables vienen en escalas distintas y su relación con el default rara vez es una línea recta. La solución clásica es partirlas en <b>tramos</b> y reemplazar cada tramo por un número que resuma su riesgo: el <b>WOE</b> (<i>weight of evidence</i>). El <b>IV</b> (<i>information value</i>) resume cuánto separa la variable completa. Las fórmulas, los ejemplos y la regresión van en la clase 4.</p>
+
+<h3>Precisiones<small>Sobre las fuentes</small></h3>
+<ul>
+<li>Las versiones del cuaderno de la clase 2 y de la clase 5 guardan salidas distintas. Aquí se usan las que reproducen el archivo de datos entregado. La versión más antigua mostraba, por ejemplo, una caída del buró de 35 puntos (no 7.5) y un alza de la utilización de 0.065.</li>
+<li>El texto del cuaderno que habla de correlaciones «0.77 a 0.97» entre variables y desempleo no se reproduce con los datos entregados.</li>
+<li>El cuaderno dice que una cuenta aparece con evento «máximo 12» filas: es falso. El máximo real es 43 y 416 cuentas superan 12, porque algunas se curan y vuelven a caer (407 cuentas tienen dos o más rachas de evento).</li>
+<li>En el audio se menciona «2013 a 2018»; la base va de 2003 a 2018.</li>
+<li>Las coberturas por stage son una referencia verbal, no un dato verificado.</li>
+</ul>
+
+<h3>Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>¿Por qué se excluyen las cuentas que ya están en default al corte?<p>La PD mide la probabilidad de caer estando vigente. Una cuenta ya caída tiene PD = 1 (Stage 3) y distorsionaría el modelo.</p></summary></details>
+<details class="ejemplo"><summary>¿Calibrar a PIT mejora el Gini?<p>No. El Gini depende solo del orden, y la calibración monótona lo conserva.</p></summary></details>
+<details class="ejemplo"><summary>¿Qué detecta la muestra de prueba que no detecta la OOT, y al revés?<p>La prueba: sobreajuste a clientes particulares. La OOT: cambios de la relación o de la población en el tiempo.</p></summary></details>
+<details class="ejemplo"><summary>¿Por qué 2015 queda fuera de las dos?<p>Sus ventanas y las de desarrollo o validación comparten meses de resultado; el embargo evita ese traslape en la frontera.</p></summary></details>
+<details class="ejemplo"><summary>Con 50 000 filas de evento pero 4 500 cuentas, ¿qué se sobrestima?<p>La cantidad de información, y por tanto la precisión: intervalos demasiado estrechos y p-valores demasiado chicos.</p></summary></details>

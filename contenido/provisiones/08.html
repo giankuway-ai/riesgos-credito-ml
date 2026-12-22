@@ -1,0 +1,124 @@
+<h2 id="c8">Clase 8 — EAD: cronograma, mora, prepago y líneas revolventes</h2>
+<h3 id="c8-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c8-que">EAD</a></td><td>Cuánto se deberá el día en que caiga, no cuánto se debe hoy.</td></tr>
+<tr><td><a href="#c8-cron">Cronograma</a></td><td>En créditos amortizables el saldo futuro es una fórmula.</td></tr>
+<tr><td><a href="#c8-mora">Regla de mora</a></td><td>Antes de caer se dejan de pagar cuotas: la deuda queda congelada unos meses.</td></tr>
+<tr><td><a href="#c8-medio">Punto medio</a></td><td>En tramos anuales, se usa la EAD del mes 6.5, 18.5, …</td></tr>
+<tr><td><a href="#c8-prep">Prepago</a></td><td>Logit mensual (SMM); reduce la exposición esperada.</td></tr>
+<tr><td><a href="#c8-ccf">Revolventes</a></td><td>EAD = usado + k × (línea − usado).</td></tr>
+<tr><td><a href="#c8-s3">Stage 3</a></td><td>La deuda de hoy; sin proyección ni descuento.</td></tr>
+</table></div>
+
+<h3 id="c8-que">1. Qué es la EAD<small>El tercer factor</small></h3>
+<p>Ya tenemos <i>si cae</i> (PD, clase 6) y <i>qué fracción se pierde</i> (LGD, clase 7). Falta <b>sobre cuánto</b>. La EAD (<i>Exposure at Default</i>) es la deuda que habrá en el momento del default. Hay dos mundos:</p>
+<div class="ficha">
+<div><b>Amortizables</b>Hipotecario, vehicular, préstamo en cuotas: el saldo baja según un cronograma. La EAD depende de cuándo caiga.</div>
+<div><b>Revolventes</b>Tarjetas y líneas: el cliente puede seguir usando la línea antes de caer. La EAD suele ser mayor que el saldo de hoy.</div>
+</div>
+<p>NIIF 9 considera principal e intereses contractuales. La garantía <b>no</b> reduce la EAD: va en la LGD.</p>
+
+<h3 id="c8-cron">2. El cronograma<small>El saldo futuro se calcula, no se modela</small></h3>
+<p>Cada mes, el interés es el saldo por la tasa mensual $i$; lo que sobra de la cuota amortiza capital:</p>
+<div class="formula">$$B_{t+1}=B_t(1+i)-C \quad\Longrightarrow\quad B_t=B_0(1+i)^t-C\,\frac{(1+i)^t-1}{i}$$</div>
+<p>$B_0$: saldo de hoy; $C$: cuota; $t$: meses. La segunda expresión sale de aplicar la primera $t$ veces: el saldo inicial capitaliza y cada cuota pagada capitaliza desde que se pagó (suma de una progresión geométrica). La base del curso tiene 2 302 232 filas (26 100 cuentas, 2003–2018) y la fórmula reproduce los 2 228 671 meses revisados sin diferencias mayores a 0.01%.</p>
+<div class="ejemplo"><b class="t">Cuenta 6013193</b>
+<p>Saldo S/ 131 810.61, tasa 5.119% anual, 237 meses, cuota S/ 884.98. Primer mes: interés 562.28, capital 322.70. En el mes 120 quedan S/ 81 381 (62% del saldo de hoy); el promedio de toda la vida es 58%.</p></div>
+<p>Usar el saldo de hoy para toda la vida sobreestima la provisión (en la cartera, +6% aproximadamente, ver clase 9). Los créditos <i>interest-only</i> no amortizan: saldo plano hasta el final; en los mixtos amortiza solo una parte.</p>
+<div class="caja ojo"><b class="t">Tasas en Perú</b><p>Las tasas se publican como efectivas anuales (TEA). La mensual es $(1+TEA)^{1/12}-1$, no TEA/12. Con 5.119%: 0.4169% frente a 0.4266%. La base del curso trata la tasa como nominal anual (divide entre 12), y por eso sus cuentas cuadran así.</p></div>
+
+<h3 id="c8-mora">3. La regla de mora<small>Lo que pasa antes del default</small></h3>
+<p>Nadie cae en default pagando puntual: primero deja de pagar. Mientras no paga, el saldo <b>no baja</b>. Así que la EAD de un default en el mes $t$ es mayor que el saldo de cronograma de ese mes.</p>
+<div class="ejemplo"><b class="t">Cuenta 7111812 (cuota 541.51, tasa 3.92%)</b>
+<div class="scroll"><table><tr><th>Cierre</th><th>Estado</th><th class="n">Saldo de capital</th></tr>
+<tr><td>Set-2014</td><td>Al día</td><td class="n">46 127.36</td></tr>
+<tr><td>Oct</td><td>1 cuota impaga</td><td class="n">congelado</td></tr>
+<tr><td>Nov</td><td>2 cuotas impagas</td><td class="n">congelado</td></tr>
+<tr><td>Dic</td><td>Default</td><td class="n">EAD</td></tr></table></div>
+<p>La deuda real fue S/ 47 210.38 frente a S/ 44 951.38 del cronograma desde dic-2013: factor 1.050.</p></div>
+<p>El factor promedio es 1.025, y es mayor cuando quedan pocos meses (porque el cronograma baja rápido): 1.136 con 2–5 años por delante, 1.056 con 5–10, 1.026 con 10–20 y 1.017 con 20–30.</p>
+<svg viewBox="0 0 600 180" role="img" aria-label="Saldo congelado tres meses antes del default" style="max-width:600px;width:100%;height:auto">
+<g fill="none" stroke="currentColor"><path d="M40,150 H580 M40,20 V150"/><path d="M40,40 Q250,70 320,90" stroke-width="2"/><path d="M320,90 H440" stroke-width="2"/><path d="M320,90 Q380,105 440,115" stroke-dasharray="5 4"/><circle cx="440" cy="90" r="4" fill="currentColor"/></g>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="320" y="167">t − 3</text><text x="440" y="167">t (default)</text><text x="380" y="80">saldo congelado</text><text x="485" y="94">EAD</text><text x="460" y="125">cronograma</text></g>
+</svg>
+<h4>La regla del notebook de esta clase</h4>
+<div class="formula">$$EAD_t = B_{t-3} + 2\,C \qquad (t\le 3:\ B_0+2C)$$</div>
+<h4>La regla corregida (la que usa el cálculo final)</h4>
+<div class="formula">$$EAD_t = B_{t-3}\,(1+2r/12)$$</div>
+<p>El capital de las cuotas impagas <b>ya está</b> dentro del saldo congelado $B_{t-3}$; sumar las dos cuotas completas lo cuenta dos veces. Lo que falta agregar es solo el interés impago. El material de la clase 9 usa esta segunda fórmula.</p>
+<div class="ejemplo"><b class="t">Cuenta 6013193, default en el mes 12</b><p>$B_9$ = 128 856. Con la regla del notebook: 128 856 + 2 × 884.98 = 130 626. Con la corregida: 128 856 × (1 + 2 × 0.05119/12) = 129 956. La diferencia (S/ 670) es el capital contado dos veces.</p></div>
+
+<h3 id="c8-medio">4. Tramos anuales: el punto medio<small>Un número representativo por año</small></h3>
+<p>Si la PD se calcula por tramos de 12 meses, hace falta una EAD por tramo. El default puede ocurrir en cualquier mes del tramo, así que se toma el del medio: año 1 → mes 6.5; año 2 → 18.5. Un tramo incompleto (meses 13 a 18) usa su propio centro, 15.5.</p>
+<div class="scroll"><table>
+<tr><th>Cociente EAD real / aproximada</th><th class="n">Desarrollo año 1</th><th class="n">Desarrollo año 2</th><th class="n">Validación año 1</th><th class="n">Validación año 2</th></tr>
+<tr><td>Saldo de hoy</td><td class="n">1.002</td><td class="n">0.974</td><td class="n">1.001</td><td class="n">0.972</td></tr>
+<tr><td>Regla en el mes exacto</td><td class="n">0.999</td><td class="n">0.999</td><td class="n">0.999</td><td class="n">0.999</td></tr>
+<tr><td>Regla en el punto medio</td><td class="n">0.997</td><td class="n">1.000</td><td class="n">0.996</td><td class="n">1.000</td></tr>
+</table></div>
+<p>(Tamaños: 2 477 y 2 626 casos en desarrollo; 618 y 718 en validación.) El punto medio casi no pierde precisión. El saldo de hoy parece bueno en el año 1 solo porque la mora compensa la amortización.</p>
+
+<h3 id="c8-prep">5. Prepago<small>La deuda que desaparece antes de caer</small></h3>
+<p>Quien paga todo por adelantado ya no puede hacer default. La exposición esperada baja. Se modela la probabilidad mensual de cancelar, SMM (<i>Single Monthly Mortality</i>), y se anualiza:</p>
+<div class="formula">$$CPR = 1-(1-SMM)^{12}$$</div>
+<p>CPR = <i>Conditional Prepayment Rate</i> (tasa anual). En desarrollo (1 842 039 filas, 6 720 prepagos) la SMM media es 0.365%, es decir, CPR 4.29%. En validación hay 441 204 filas y 1 521 prepagos.</p>
+<h4>El modelo: una regresión logística</h4>
+<div class="formula">$$SMM=\frac{1}{1+e^{-z}},\quad z=-5.4683+0.2536\cdot inc-0.0335\cdot a-0.0851\cdot\max(a-5,0)$$</div>
+<ul>
+<li>$inc$ = incentivo = tasa del contrato (en %) − tasa de mercado. Si el cliente paga más caro que el mercado, le conviene refinanciar y cancelar.</li>
+<li>$a$ = antigüedad en años. El término $\max(a-5,0)$ permite que la pendiente cambie a los 5 años (un “quiebre”).</li>
+<li>$e^{0.254}\approx 1.29$: cada punto de incentivo multiplica las <i>odds</i> de prepago por 1.29.</li>
+</ul>
+<h4>Cómo se eligió</h4>
+<p>Con AIC (criterio que premia el ajuste y penaliza parámetros; menor es mejor): incentivo + antigüedad 85 681; con el quiebre 85 615 (elegido); agregando LTV 85 614, una mejora de 1 punto con signo contrario al esperado (−0.14), por lo que se descarta.</p>
+<div class="scroll"><table><tr><th>Antigüedad (años)</th><th class="n">0–2</th><th class="n">2–5</th><th class="n">5–10</th><th class="n">10–15</th><th class="n">15–20</th><th class="n">20+</th></tr>
+<tr><td>CPR observado</td><td class="n">7.18</td><td class="n">7.44</td><td class="n">4.74</td><td class="n">2.57</td><td class="n">1.63</td><td class="n">0.96</td></tr>
+<tr><td>CPR modelo</td><td class="n">7.14</td><td class="n">6.82</td><td class="n">5.11</td><td class="n">2.72</td><td class="n">1.55</td><td class="n">0.86</td></tr></table></div>
+<p>En validación, observado/modelo por año: 2016 3.70/3.70, 2017 3.82/3.94, 2018 4.66/4.60 (correlación mensual 0.83). El pico de 2010 se explica porque bajaron las tasas de mercado. Para proyectar, la tasa de mercado se deja fija en la de diciembre de 2015 (3.48%).</p>
+<h4>Exposición esperada</h4>
+<div class="formula">$$EAD^{esp}_t = EAD^{si\ cae}_t \times \underbrace{\prod_{k=1}^{t-1}(1-SMM_k)}_{\text{sigue en cartera}}$$</div>
+<p>Default y prepago son <b>riesgos competidores</b>: si pasa uno, ya no puede pasar el otro. Por eso la PD marginal de la clase 6 es de default puro y el prepago entra aquí una sola vez.</p>
+<div class="ejemplo"><b class="t">Cuenta 6013193 (regla del notebook)</b>
+<div class="scroll"><table><tr><th class="n">Mes</th><th class="n">Cronograma</th><th class="n">EAD si cae</th><th class="n">SMM</th><th class="n">Sigue</th><th class="n">EAD esperada</th></tr>
+<tr><td class="n">1</td><td class="n">131 488</td><td class="n">133 581</td><td class="n">0.63%</td><td class="n">100%</td><td class="n">133 581</td></tr>
+<tr><td class="n">12</td><td class="n">127 846</td><td class="n">130 626</td><td class="n">0.61%</td><td class="n">93.37%</td><td class="n">121 971</td></tr>
+<tr><td class="n">60</td><td class="n">109 798</td><td class="n">112 808</td><td class="n">0.53%</td><td class="n">70.88%</td><td class="n">79 953</td></tr>
+<tr><td class="n">120</td><td class="n">81 381</td><td class="n">84 751</td><td class="n">0.29%</td><td class="n">55.72%</td><td class="n">47 224</td></tr></table></div>
+<p>A 5 años, el prepago recorta la exposición casi 30%: pesa mucho más que la regla de mora.</p></div>
+<div class="caja"><b class="t">Decisión, no obligación</b><p>Incluir prepago baja la provisión. Se decide mirando el backtest: si la cartera está muy sobreprovisionada puede ayudar a ajustar; si quita cobertura, se revisa. La decisión debe sustentarse con datos, no elegirse por el resultado deseado.</p></div>
+
+<h3 id="c8-ccf">6. Líneas revolventes: CCF y el factor k<small>Lo que todavía no han usado</small></h3>
+<p>En una tarjeta, antes de caer el cliente suele usar más línea. Se modela qué parte de lo <b>disponible</b> se va a usar:</p>
+<div class="formula">$$EAD = U + k\,(L-U),\qquad k=\frac{U_{default}-U}{L-U}$$</div>
+<p>$L$: línea; $U$: usado hoy; $U_{default}$: usado al caer. $k$ se conoce también como CCF (<i>Credit Conversion Factor</i>) o LEQ. Con una base ilustrativa de 2 000 tarjetas, ponderando por disponible y acotando entre 0 y 1:</p>
+<div class="scroll"><table><tr><th>Uso 12 meses antes del default</th><th class="n">Tarjetas</th><th class="n">k ponderado</th><th class="n">k promedio simple</th></tr>
+<tr><td>Hasta 30%</td><td class="n">610</td><td class="n">0.797</td><td class="n">0.775</td></tr>
+<tr><td>30–60%</td><td class="n">610</td><td class="n">0.677</td><td class="n">0.671</td></tr>
+<tr><td>60–90%</td><td class="n">361</td><td class="n">0.547</td><td class="n">0.528</td></tr>
+<tr><td>Más de 90%</td><td class="n">419</td><td class="n">0.477</td><td class="n">0.472</td></tr></table></div>
+<div class="ejemplo"><b class="t">Línea 10 000, usado 2 500</b><p>Uso 25% → $k=0.797$. EAD = 2 500 + 0.797 × 7 500 = 8 478.</p></div>
+<p>Otras medidas del mismo fenómeno: EADF = EAD/L (0.865 en la base) y $U_{default}/U$ (1.683, el “CCF” de algunos textos). Hay que mirar la definición antes de usar un número.</p>
+<p><b>Horizonte:</b> en revolventes, la exposición se considera por el período en que el banco realmente está expuesto, que puede superar el plazo contractual de la línea (NIIF 9, 5.5.20 y B5.5.40).</p>
+
+<h3 id="c8-s3">7. Stage 3 y el descuento<small>Lo que no se proyecta</small></h3>
+<p>Si la cuenta ya está en default, la EAD es la deuda de hoy: no hay nada que proyectar. ECL = deuda × ELBE(meses en default). En diciembre de 2015 hay 486 cuentas en default (458 con deuda en la tabla de flujos; 28 entraron ese mes).</p>
+<div class="scroll"><table><tr><th>Meses en default</th><th class="n">0–5</th><th class="n">6–11</th><th class="n">12–17</th><th class="n">18–23</th><th class="n">24+</th></tr>
+<tr><td>Cuentas</td><td class="n">145</td><td class="n">142</td><td class="n">91</td><td class="n">70</td><td class="n">10</td></tr>
+<tr><td>Deuda (S/ millones)</td><td class="n">12.93</td><td class="n">12.55</td><td class="n">7.69</td><td class="n">6.98</td><td class="n">0.84</td></tr></table></div>
+<div class="caja"><b class="t">No se descuenta dos veces</b><p>La LGD descuenta los recuperos hasta la <b>fecha del default</b>. El factor $(1+r)^{-t}$ del ECL trae esa pérdida desde el default futuro hasta <b>hoy</b> (stage 1 y 2). En stage 3 el default ya ocurrió y la ELBE ya está en valor de hoy.</p></div>
+
+<h3 id="c8-precisiones">Precisiones</h3>
+<ul>
+<li>La regla “cronograma de t−3 + 2 cuotas” del notebook de esta clase cuenta dos veces el capital impago; la versión posterior del material suma solo 2 meses de interés.</li>
+<li>El CCF puede salir mayor que 1 o negativo en datos reales (el cliente excede la línea o paga antes de caer); acotarlo entre 0 y 1 es una decisión de modelado que conviene documentar (comentario mío).</li>
+<li>La base de tarjetas es ilustrativa.</li>
+<li>El prepago se estimó con cancelaciones totales; los pagos anticipados parciales no están modelados.</li>
+</ul>
+
+<h3 id="c8-preguntas">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Saldo 1 000, tasa mensual 1%, cuota 200. ¿Saldo en 2 meses?</summary><p>Mes 1: 1 000 × 1.01 − 200 = 810. Mes 2: 810 × 1.01 − 200 = 618.10.</p></details>
+<details class="ejemplo"><summary>¿Por qué en mora la EAD supera al cronograma?</summary><p>Porque las cuotas no pagadas no amortizan capital y además se acumula interés.</p></details>
+<details class="ejemplo"><summary>SMM = 1%. ¿CPR?</summary><p>$1-0.99^{12}=11.36\%$, no 12%.</p></details>
+<details class="ejemplo"><summary>Línea 5 000, usado 4 000, k = 0.5. ¿EAD?</summary><p>4 000 + 0.5 × 1 000 = 4 500.</p></details>
+<details class="ejemplo"><summary>¿Por qué no multiplicar por el prepago si la matriz ya trató a los cancelados como salida?</summary><p>Porque la PD marginal se definió como default puro (el hazard se calcula sobre los que siguen vivos y la supervivencia solo descuenta defaults). El prepago todavía no se ha restado.</p></details>

@@ -1,0 +1,150 @@
+<h2 id="c2">Clase 2 — Exploración, definición del default y transformación de variables</h2>
+<p>La clase 1 fijó las decisiones de diseño. Ahora se aplican a la base del proyecto: <b>76 108 créditos</b> originados entre enero de 2025 y julio de 2026, una fila por cliente y crédito, con 64 columnas.</p>
+
+<h3 id="c2-catalogo">1. Antes de tocar nada: clasificar las columnas<small>No todo lo que está en la tabla puede entrar</small></h3>
+<div class="scroll"><table>
+<tr><th>Grupo</th><th>Ejemplos</th><th>¿Puede ser predictor?</th></tr>
+<tr><td>Identificadores</td><td>id de cliente y de crédito</td><td>No</td></tr>
+<tr><td>Temporales</td><td>mes de originación, fin de desempeño</td><td>No (sirven para partir muestras)</td></tr>
+<tr><td>Posteriores a la originación</td><td>mes del primer atraso, marcas de atraso, pérdida a 12 meses</td><td><b>Nunca</b>: son el futuro</td></tr>
+<tr><td>Sin sentido (puestas a propósito)</td><td>color preferido, signo zodiacal, último dígito del celular, número aleatorio</td><td>No; sirven de <b>control</b>: un buen método de selección debe rechazarlas</td></tr>
+<tr><td>Candidatas</td><td>ingresos, deudas, historial de atraso, puntualidad de servicios, etc.</td><td>Sí</td></tr>
+</table></div>
+<div class="caja"><b class="t">Número guardado no significa variable numérica</b><p>Un código de categoría escrito como 1, 2, 3 no tiene orden ni distancia. Se trata como categórico. Del mismo modo, valores especiales como −999999 o −999998 representan <b>tipos de dato faltante</b>: se excluyen de las estadísticas y del cálculo de la transformación, pero la fila no se borra de la base.</p></div>
+
+<h3 id="c2-desc">2. Análisis descriptivo<small>Mirar antes de modelar, y mirar en el tiempo</small></h3>
+<ul>
+<li>Cantidad de solicitudes por mes (aquí entre unas 3 800 y 4 100): un hueco o una caída suele ser un cambio de proceso o un problema de datos.</li>
+<li>Por variable: distribución (boxplot), porcentaje de faltantes, media y mediana (la edad promedia 39 años y empieza en 20).</li>
+<li>Siempre <b>por mes</b>, no solo agregado.</li>
+<li>Para describir variables de originación se usan <b>todos</b> los créditos hasta julio de 2026: no hace falta que estén maduros, porque no se mira el resultado.</li>
+<li>Se piensa en los "porqués": zona, profesión, tipo de vivienda (se esperaría menos default en casa propia), estabilidad, choques como El Niño.</li>
+</ul>
+
+<h3 id="c2-target">3. Construir el target<small>Madurez primero, definición después</small></h3>
+<p>El target es <code>marca_default_60_12m</code>: 60 o más días de atraso dentro de 12 meses. Solo se conservan los créditos con 12 meses de desempeño completos: <b>28 081</b>.</p>
+<div class="scroll"><table>
+<tr><th>Marca (maduros)</th><th class="n">Créditos</th><th class="n">% del total</th></tr>
+<tr><td>8+ días de atraso</td><td class="n">6 667</td><td class="n">23.74%</td></tr>
+<tr><td>30+ días</td><td class="n">2 637</td><td class="n">9.39%</td></tr>
+<tr><td><b>60+ días (default)</b></td><td class="n"><b>1 361</b></td><td class="n"><b>4.85%</b></td></tr>
+<tr><td>Llegó a 30 pero no a 60</td><td class="n">1 276</td><td class="n">4.54%</td></tr>
+</table></div>
+<p>Las marcas están <b>anidadas</b> (todo el que llegó a 60 pasó por 30). Por eso el cociente entre dos filas es un roll rate:</p>
+<div class="formula">$$\text{roll}_{8\to30}=\frac{2637}{6667}=39.6\%\qquad \text{roll}_{30\to60}=\frac{1361}{2637}=51.6\%$$</div>
+<p>De cada 100 que llegan a 30 días, unos 52 siguen hasta 60. La fila "llegó a 30 y no a 60" se rotuló como "cura", pero en rigor significa <i>no avanzó</i> dentro del horizonte: no prueba que se haya puesto al día.</p>
+
+<h4>¿Y los inmaduros que ya cayeron?</h4>
+<p>Se planteó incluirlos (ya se sabe que son malos). No se hizo, y es correcto: de los inmaduros solo entrarían <b>malos</b>, porque ningún "bueno" inmaduro está confirmado. La tasa de default de la muestra subiría artificialmente.</p>
+<p>Los créditos <b>prepagados</b> cuentan como buenos. Es una simplificación: quien cancela antes deja de estar expuesto (en estadística, un <i>riesgo competidor</i>). Este matiz es un agregado.</p>
+
+<h3 id="c2-splits">4. Partir en train, test y OOT</h3>
+<div class="scroll"><table>
+<tr><th>Muestra</th><th>Originaciones</th><th class="n">Créditos</th><th class="n">Defaults</th><th class="n">Tasa</th></tr>
+<tr><td>Train</td><td>ene–mar 2025</td><td class="n">11 963</td><td class="n">585</td><td class="n">4.89%</td></tr>
+<tr><td>Test</td><td>abr–may 2025</td><td class="n">8 052</td><td class="n">390</td><td class="n">4.84%</td></tr>
+<tr><td>OOT</td><td>jun–jul 2025</td><td class="n">8 066</td><td class="n">386</td><td class="n">4.79%</td></tr>
+</table></div>
+<ul>
+<li>Un OOT de 2 meses es corto (lo ideal serían 4 a 6). El costo de alargarlo es desarrollar con datos más viejos.</li>
+<li>Partir por tiempo da peso a lo reciente; partir al azar dentro de una ventana también es común. En un corte temporal no se exige que las tasas sean iguales.</li>
+<li><b>Clientes repetidos</b>: en admisión no hay (se verificó: ningún cliente se repite). En comportamiento, con una fila por cliente y mes, un mismo default aparece hasta 11 o 12 veces con distintas $X$: se viola la independencia. Quedarse con una fila por cliente dio un mal modelo en la experiencia comentada, así que suele aceptarse el supuesto. Alternativas (agregadas aquí): errores estándar agrupados por cliente y partición por grupos.</li>
+</ul>
+
+<h3 id="c2-woe">5. Weight of Evidence (WOE)<small>Poner todas las variables en la misma escala</small></h3>
+<h4>El problema</h4>
+<p>Las variables vienen en soles, años, conteos o categorías. Además, su relación con el default rara vez es una recta. Queremos una transformación que (a) tenga la misma unidad para todas, (b) sea directamente interpretable en una regresión logística.</p>
+<h4>La definición</h4>
+<p>Se corta la variable en tramos (aquí deciles de train) y en cada tramo $i$ se compara la proporción de <i>todos los buenos</i> que caen ahí con la proporción de <i>todos los malos</i>:</p>
+<div class="formula">$$\text{WOE}_i=\ln\frac{g_i/G}{b_i/B}$$</div>
+<p>$g_i,b_i$: buenos y malos del tramo; $G,B$: totales. Con esta convención <b>WOE alto = mejor cliente</b>; WOE 0 = riesgo promedio; negativo = peor que el promedio.</p>
+<h4>De dónde sale: conexión con los log-odds</h4>
+<p>Reordenando:</p>
+<div class="formula">$$\text{WOE}_i=\ln\frac{g_i}{b_i}-\ln\frac{G}{B}=\text{log-odds de ser bueno en el tramo}-\text{log-odds de la cartera}$$</div>
+<p>La logística modela justamente log-odds de forma lineal. Si una variable ya está expresada en log-odds relativos, su coeficiente ideal en solitario es −1 (cuando se modela $P(\text{default})$): la transformación hizo el trabajo no lineal.</p>
+<h4>Suavizado y ejemplo</h4>
+<p>Si un tramo tuviera 0 malos, el logaritmo explotaría. El notebook suma 0.5 a cada conteo ($k=10$ tramos):</p>
+<div class="formula">$$p^{g}_i=\frac{g_i+0.5}{G+0.5k},\qquad p^{b}_i=\frac{b_i+0.5}{B+0.5k}$$</div>
+<div class="ejemplo"><b class="t">Tramo de edad hasta 25 años</b><p>1 289 créditos, 56 malos. $G=11\,378$, $B=585$.</p><div class="formula">$$p^g=\frac{1233.5}{11383}=0.1084,\quad p^b=\frac{56.5}{590}=0.0958,\quad \text{WOE}=\ln\frac{0.1084}{0.0958}=0.124$$</div><p>Ligeramente mejor que el promedio: tiene 4.3% de malos contra 4.9% de la cartera.</p></div>
+
+<h3 id="c2-mono">6. Devolver la continuidad: isotónica y PCHIP<small>De 10 escalones a una curva</small></h3>
+<p>El WOE por tramos tiene un costo: miles de valores distintos colapsan en 10, y en los bordes hay saltos (un año más y el puntaje cambia de golpe). Además el WOE crudo sube y baja por ruido. La solución del proyecto tiene dos pasos.</p>
+<h4>Paso 1: regresión isotónica (forzar monotonía)</h4>
+<p>Busca los valores más cercanos a los WOE observados que solo suban (o solo bajen):</p>
+<div class="formula">$$\min_{\hat y_1\le\hat y_2\le\dots\le\hat y_k}\;\sum_{i=1}^{k} w_i\,(y_i-\hat y_i)^2$$</div>
+<p>$y_i$ es el WOE crudo del tramo, $\hat y_i$ el ajustado, $w_i$ un peso (en el notebook todos iguales; con deciles es razonable). La restricción aquí está escrita para el caso creciente. Se resuelve con el algoritmo PAVA (<i>pool adjacent violators</i>): mientras dos vecinos violen el orden, se reemplazan por su promedio. La dirección (subir o bajar) sale del signo de la correlación entre el centro de los tramos y el WOE crudo.</p>
+<div class="ejemplo"><b class="t">La edad en train (dirección decreciente)</b>
+<div class="scroll"><table><tr><th>Tramo</th><th class="n">Créditos</th><th class="n">Malos</th><th class="n">WOE crudo</th><th class="n">WOE monótono</th></tr>
+<tr><td>≤25</td><td class="n">1289</td><td class="n">56</td><td class="n">0.124</td><td class="n">0.124</td></tr>
+<tr><td>25–30</td><td class="n">1361</td><td class="n">64</td><td class="n">0.042</td><td class="n">0.042</td></tr>
+<tr><td>30–33</td><td class="n">1047</td><td class="n">57</td><td class="n">−0.113</td><td class="n">0.015</td></tr>
+<tr><td>33–36</td><td class="n">1201</td><td class="n">53</td><td class="n">0.107</td><td class="n">0.015</td></tr>
+<tr><td>36–39</td><td class="n">1247</td><td class="n">58</td><td class="n">0.053</td><td class="n">0.015</td></tr>
+<tr><td>39–42</td><td class="n">1310</td><td class="n">71</td><td class="n">−0.107</td><td class="n">−0.019</td></tr>
+<tr><td>42–45</td><td class="n">1199</td><td class="n">68</td><td class="n">−0.155</td><td class="n">−0.019</td></tr>
+<tr><td>45–48</td><td class="n">1022</td><td class="n">43</td><td class="n">0.155</td><td class="n">−0.019</td></tr>
+<tr><td>48–53</td><td class="n">1159</td><td class="n">55</td><td class="n">0.031</td><td class="n">−0.019</td></tr>
+<tr><td>&gt;53</td><td class="n">1128</td><td class="n">60</td><td class="n">−0.088</td><td class="n">−0.088</td></tr></table></div>
+<p>30–39 se agrupa: $(-0.113+0.107+0.053)/3=0.016$. 39–53: $(-0.107-0.155+0.155+0.031)/4=-0.019$.</p></div>
+<h4>Paso 2: interpolación PCHIP</h4>
+<p>PCHIP (<i>Piecewise Cubic Hermite Interpolating Polynomial</i>) une los puntos (centro del tramo, WOE monótono) con cúbicas que pasan exactamente por ellos, tienen primera derivada continua y <b>no crean oscilaciones</b>: si los datos son monótonos, la curva también. Un spline cúbico común podría subir y bajar entre puntos. Fuera del primer y último centro la curva se deja <b>constante</b> (por ejemplo, toda edad menor a 22 recibe el mismo WOE que 22): se evita extrapolar.</p>
+<h4>Lo que dicen las direcciones</h4>
+<p>Correlación entre centros y WOE crudo: edad −0.30 (curva decreciente), ingreso mensual +0.23, cantidad de bancos −0.99, meses con atraso −1.00, pago de luz promedio +0.008 (su dirección es prácticamente ruido), ratio ahorro/ingreso +0.84. Una correlación cercana a ±1 indica una relación limpia; cercana a 0, que forzar monotonía es arbitrario.</p>
+<p>Que las densidades del WOE de train, test y OOT coincidan no está garantizado por la construcción: se verifica con el PSI (sección 10).</p>
+
+<h3 id="c2-miss">7. Imputar faltantes<small>Darles el valor que "se comporta igual"</small></h3>
+<p>En vez de inventar la media, el notebook: (1) calcula el WOE del grupo sin dato, (2) recorre la curva en una rejilla de 4 001 puntos y elige el valor cuyo WOE sea más parecido, (3) usa ese mismo valor en test y OOT. Así el faltante recibe el riesgo que realmente mostró.</p>
+<div class="caja ojo"><b class="t">Error encontrado en el notebook</b><p>Si en train una variable <b>no tiene ningún faltante</b>, el suavizado igual calcula un WOE con 0 buenos y 0 malos:</p><div class="formula">$$\ln\frac{0.5/(11378+5.5)}{0.5/(585+5.5)}\approx-2.96$$</div><p>Ese número no mide nada (es el cociente entre los totales), pero se toma como evidencia de un riesgo altísimo. El valor imputado termina siendo el <b>peor punto de la curva</b> (por ejemplo, 41 días de atraso máximo, o 5 bancos). Si en producción aparece un faltante nuevo, el cliente es castigado sin evidencia. Ocurre en las variables con llenado de 100%. Corrección: sin faltantes en train, asignar WOE 0 (riesgo promedio) o una regla explícita.</p></div>
+
+<h3 id="c2-out">8. Valores extremos<small>Recortar, y elegir cuánto</small></h3>
+<p><b>Recortar</b> (<i>clipping</i>) reemplaza lo que excede un percentil por ese percentil. El proyecto prueba P01–P99, P05–P95 y P10–P80, y se queda con la opción de mayor <b>Gini univariado en train</b>, usando −WOE como puntaje de riesgo.</p>
+<p><b>Gini</b> $=2\cdot\text{AUC}-1$. El AUC es la probabilidad de que un malo tomado al azar tenga más puntaje de riesgo que un bueno al azar (empates valen ½). Gini 0 es azar; 1 es orden perfecto (se desarrolla en la clase 5).</p>
+<p>Ejemplos elegidos: tasa efectiva anual P01–P99, puntualidad de luz P05–P95, puntualidad de agua P10–P80. Dos reservas: el mejor recorte <i>individual</i> no tiene por qué ser el mejor conjunto (probar todas las combinaciones es inviable), y elegir por Gini de train lo hace optimista.</p>
+
+<h3 id="c2-cat">9. Variables categóricas</h3>
+<p>Cada categoría es un "tramo". Reglas: las raras (menos de máx(50, 1% de train) = 120 casos) van a <code>__OTROS_O_NUEVO__</code>; el faltante es su propia categoría; una categoría no vista en test cae en "otros". La regla evita que un WOE calculado con 10 personas gobierne el puntaje.</p>
+<div class="scroll"><table><tr><th>Profesión</th><th class="n">Créditos</th><th class="n">Malos</th><th class="n">WOE</th></tr>
+<tr><td>Dependiente</td><td class="n">3439</td><td class="n">135</td><td class="n">0.234</td></tr>
+<tr><td>Docente</td><td class="n">946</td><td class="n">40</td><td class="n">0.149</td></tr>
+<tr><td>Técnico</td><td class="n">1213</td><td class="n">52</td><td class="n">0.137</td></tr>
+<tr><td>Profesional independiente</td><td class="n">1204</td><td class="n">54</td><td class="n">0.090</td></tr>
+<tr><td>Jubilado</td><td class="n">611</td><td class="n">32</td><td class="n">−0.079</td></tr>
+<tr><td>Independiente</td><td class="n">1974</td><td class="n">105</td><td class="n">−0.085</td></tr>
+<tr><td>Transportista</td><td class="n">953</td><td class="n">58</td><td class="n">−0.231</td></tr>
+<tr><td>Comerciante</td><td class="n">1623</td><td class="n">109</td><td class="n">−0.333</td></tr></table></div>
+<div class="scroll"><table><tr><th>Gini univariado</th><th class="n">Train</th><th class="n">Test</th><th class="n">OOT</th></tr>
+<tr><td>Profesión</td><td class="n">11.4%</td><td class="n">5.5%</td><td class="n">5.4%</td></tr>
+<tr><td>Ciudad de residencia</td><td class="n">5.3%</td><td class="n">−4.3%</td><td class="n">−0.5%</td></tr>
+<tr><td>Tipo de vivienda</td><td class="n">5.2%</td><td class="n">2.1%</td><td class="n">4.7%</td></tr>
+<tr><td>Zona</td><td class="n">2.3%</td><td class="n">−1.4%</td><td class="n">−0.9%</td></tr>
+<tr><td>Etiqueta del mes</td><td class="n">1.5%</td><td class="n">0%</td><td class="n">0%</td></tr></table></div>
+<p>Un Gini negativo fuera de train significa que el orden aprendido <b>se invirtió</b>: era ruido. La "etiqueta del mes" es una variable de tiempo que se coló entre las candidatas y debió excluirse (en test y OOT toma valores nunca vistos, de ahí el 0).</p>
+
+<h3 id="c2-filtro">10. Primer filtro: poder, llenado y estabilidad</h3>
+<h4>Gini y llenado</h4>
+<p>Se conservan las variables con <b>Gini de train ≥ 5%</b> y <b>llenado ≥ 70%</b>. Los umbrales son ajustables y se pueden usar varios cuadrantes. El criterio económicamente razonable es exigir <b>más</b> poder a una variable con poco llenado (se apoya en menos gente y es más frágil).</p>
+<h4>Information Value (IV)</h4>
+<p>Otra medida de poder, mencionada en clase (umbral 0.02); la fórmula se agrega aquí:</p>
+<div class="formula">$$IV=\sum_i\left(\frac{g_i}{G}-\frac{b_i}{B}\right)\text{WOE}_i$$</div>
+<p>Cada término es ≥ 0 porque la diferencia y el logaritmo tienen el mismo signo. Con tres tramos donde los buenos se reparten 50/30/20% y los malos 20/30/50%: $IV=0.275+0+0.275=0.55$.</p>
+<h4>PSI: estabilidad de la distribución</h4>
+<p>El <i>Population Stability Index</i> compara cómo se reparte la población entre los tramos en train ($p^{tr}$) y en otra muestra ($p^{te}$):</p>
+<div class="formula">$$PSI=\sum_i\left(p^{te}_i-p^{tr}_i\right)\ln\frac{p^{te}_i}{p^{tr}_i}$$</div>
+<div class="ejemplo"><b class="t">Ejemplo</b><p>Tres tramos pasan de 30/40/30% a 25/40/35%. Términos: 0.0091 + 0 + 0.0077 = <b>0.017</b> (estable).</p></div>
+<p>Regla usual: menor que 0.10 estable; 0.10–0.25 cambio moderado; mayor que 0.25 cambio fuerte. El PSI <b>no usa el target</b>. No conviene usarlo como eliminador automático: una variable puede moverse por razones legítimas (una tendencia real) y seguir ordenando bien.</p>
+
+<h3 id="c2-prec">Precisiones</h3>
+<ul>
+<li>El audio dice que la dirección monótona se decide por la correlación con el target; el código usa la correlación entre centros de tramo y WOE.</li>
+<li>Donde el audio habla de que la curva es "extrapolable", el comportamiento real es que se mantiene <b>constante</b> fuera del rango.</li>
+<li>El recorte "P10–P80" es asimétrico; el complemento natural de P10 es P90. Parece un error de código.</li>
+<li>La explicación oral del filtro de Gini y llenado fue inconsistente (exigir más con llenado alto o bajo); arriba está la versión económicamente coherente.</li>
+<li>Error del WOE de faltantes (sección 7) e inclusión de la etiqueta del mes (sección 9): detectados al revisar el notebook.</li>
+</ul>
+
+<h3 id="c2-preg">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Un tramo tiene WOE −0.33. ¿Qué dice?</summary><p>Sus odds de ser bueno son $e^{-0.33}\approx 0.72$ veces los de la cartera: es más riesgoso que el promedio.</p></details>
+<details class="ejemplo"><summary>¿Por qué no usar el WOE escalonado y ya?</summary><p>Pierde la continuidad (saltos en los bordes) y arrastra el ruido no monótono.</p></details>
+<details class="ejemplo"><summary>¿Por qué no sumar los inmaduros que ya cayeron?</summary><p>Solo entrarían malos, así que la tasa de default quedaría sobrestimada.</p></details>
+<details class="ejemplo"><summary>Una variable tiene 100% de llenado en train y en producción llega vacía. ¿Qué hace el notebook?</summary><p>La imputa con el valor de peor riesgo de la curva, porque el WOE del faltante quedó en −2.96 sin ningún dato. Es un error.</p></details>
+<details class="ejemplo"><summary>PSI de 0.30 en una variable con buen Gini en OOT: ¿se elimina?</summary><p>No automáticamente. Primero se entiende por qué cambió la distribución (proceso, política, datos o cambio real) y si la relación con el default se mantiene.</p></details>

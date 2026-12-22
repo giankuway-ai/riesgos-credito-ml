@@ -1,0 +1,102 @@
+<h2 id="c4">Clase 4 — Elasticidad y modelos de aceptación (WTP)</h2>
+
+<h3 id="c4-por">1. Lo que el PLV no sabe<small>cuántos aceptan</small></h3>
+<p>El PLV dice cuánto se gana <b>si el cliente toma el crédito</b>. No dice si lo tomará. Subir la tasa deja más margen por crédito pero vende menos; bajarla vende más con menos margen. Para decidir falta una curva: la probabilidad de aceptar según la tasa.</p>
+<p><b>WTP</b> (<i>willingness to pay</i>, disposición a pagar) es, en estricto, la tasa máxima que un cliente aceptaría. Eso no se observa; lo que se estima es la <b>probabilidad de aceptación de una oferta a una tasa dada</b>, para el mismo perfil. Se usa como aproximación a la disposición a pagar.</p>
+<div class="scroll"><table><tr><th>Método</th><th>Datos</th><th>Cuándo</th></tr>
+<tr><td>Regresión logística</td><td>Ofertas históricas y si compraron</td><td>El que se construye en la clase.</td></tr>
+<tr><td>Conjoint</td><td>Encuesta: elegir entre ofertas hipotéticas</td><td>Cuando no hay historia.</td></tr>
+<tr><td>Siembra de precios</td><td>Tasas distintas a grupos comparables, registrando la respuesta</td><td>Para <i>crear</i> historia de buena calidad.</td></tr></table></div>
+
+<h3 id="c4-base">2. Paso 1: la base de datos<small>una fila por oferta</small></h3>
+<div class="scroll"><table><tr><th>Fuente</th><th>Campos</th><th>Para qué</th></tr>
+<tr><td>Leads y ofertas (aprobados por la política de crédito, por producto)</td><td>Cliente, fecha, TEA, monto, plazo, canal</td><td>Describir la oferta.</td></tr>
+<tr><td>Ventas del banco</td><td>Desembolsó 1/0, fecha, condiciones</td><td>Es la variable a predecir.</td></tr>
+<tr><td>RCC (reporte de deudas de la SBS)</td><td>Saldo por DNI, entidad, producto y mes</td><td>Saber si tomó crédito en la competencia y a qué tasa.</td></tr>
+<tr><td>Cliente</td><td>Ingreso, PD, antigüedad, uso de productos</td><td>Segmentar.</td></tr></table></div>
+<p>Una venta propia ausente vale 0 solo si la <b>ventana de seguimiento ya terminó</b>. La PD es riesgo, no probabilidad de compra.</p>
+<p><b>Detectar ventas en la RCC:</b> la RCC no registra «operaciones», solo saldos. Hay venta cuando aparece un saldo que no existía (de nada a S/ 25 000) o cuando uno existente sube (de 10 000 a 30 000). La fecha es la de detección, y el incremento no es exactamente el monto desembolsado.</p>
+
+<h3 id="c4-inferir">3. Inferir la tasa de la competencia<small>con tres saldos</small></h3>
+<p>La RCC no informa la tasa. Con tres saldos consecutivos se puede deducir, si la cuota y la tasa son fijas y no hay prepagos ni nuevas disposiciones. Cada cuota es interés más capital:</p>
+<div class="formula">$$C=i\,S_1+(S_1-S_2)\qquad C=i\,S_2+(S_2-S_3)$$</div>
+<p>Se llama $d_1=S_1-S_2$ y $d_2=S_2-S_3$ (las caídas). Como $C$ es la misma, se igualan:</p>
+<div class="formula">$$i\,S_1+d_1=i\,S_2+d_2\;\Rightarrow\; i\,(S_1-S_2)=d_2-d_1\;\Rightarrow\; i\,d_1=d_2-d_1\;\Rightarrow\; i=\frac{d_2}{d_1}-1$$</div>
+<p>Tiene sentido: en cuota fija, el capital amortizado crece cada mes en el factor $(1+i)$.</p>
+<div class="ejemplo"><b class="t">Ejemplo</b><p>Saldos 25 000, 24 000 y 22 980: $d_1=1\,000$, $d_2=1\,020$, $i=2\%$ mensual, TEA $=1{,}02^{12}-1=26{,}82\%$.</p></div>
+<div class="caja ojo"><b class="t">Es frágil</b><p>Un error de S/ 10 en la segunda caída (1 030 en vez de 1 020) convierte la tasa mensual de 2 % en 3 % (TEA 42,6 %). Seguros incluidos en el saldo, pagos en fechas distintas o un prepago la rompen. En el ejemplo de la clase solo 360 de 800 desembolsos externos (45 %) permiten inferirla; los demás quedan «sin información», <b>nunca cero</b>.</p></div>
+<p>De ahí salen tres variables: la tasa externa, la <b>brecha</b> (nuestra tasa menos la externa) y el <b>indicador de menor tasa</b> (1 si desembolsó fuera a una tasa menor).</p>
+<div class="caja ojo"><b class="t">Cuidado con la fuga de información</b><p>La tasa externa se conoce <i>después</i> de que el cliente contrató. No puede usarse para predecir esa misma oferta: en producción el indicador debe venir de un evento <b>anterior</b> (en el caso, el antecedente es de febrero y la oferta de junio).</p></div>
+
+<h3 id="c4-segmentos">4. Paso 2: segmentar<small>una sola curva esconde diferencias</small></h3>
+<p>Si todos comparten una curva, se hacen descuentos a quien no reacciona. El árbol del caso (datos simulados):</p>
+<svg viewBox="0 0 560 180" role="img" aria-label="Árbol de segmentos" style="max-width:100%;height:auto">
+<g fill="none" stroke="currentColor"><rect x="170" y="8" width="220" height="30" rx="6"/><rect x="60" y="70" width="170" height="30" rx="6"/><rect x="330" y="70" width="170" height="30" rx="6"/><rect x="10" y="135" width="120" height="36" rx="6"/><rect x="145" y="135" width="120" height="36" rx="6"/><rect x="295" y="135" width="120" height="36" rx="6"/><rect x="430" y="135" width="120" height="36" rx="6"/><path d="M280 38 L145 70 M280 38 L415 70 M145 100 L70 135 M145 100 L205 135 M415 100 L355 135 M415 100 L490 135"/></g>
+<g font-size="11" fill="currentColor" text-anchor="middle"><text x="280" y="27">¿Tomó crédito en la competencia?</text><text x="145" y="89">Sí · ¿ingreso ≥ S/ 4 500?</text><text x="415" y="89">No · ¿ingreso ≥ S/ 4 500?</text><text x="70" y="150">S1 alto</text><text x="70" y="164">elástico</text><text x="205" y="150">S2 bajo</text><text x="205" y="164">elástico</text><text x="355" y="150">S3 alto</text><text x="355" y="164">inelástico</text><text x="490" y="150">S4 bajo</text><text x="490" y="164">inelástico</text></g>
+</svg>
+<p>La hipótesis: quien ya usó la competencia conoce alternativas y es más sensible al precio. Conversión observada (ventas propias / ofertas) por rango de TEA:</p>
+<div class="scroll"><table><tr><th>TEA</th><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th><th class="n">S4</th></tr>
+<tr><td>14–19,5 %</td><td class="n">74,0 %</td><td class="n">83,6 %</td><td class="n">76,3 %</td><td class="n">96,1 %</td></tr>
+<tr><td>19,5–25 %</td><td class="n">40,0 %</td><td class="n">55,9 %</td><td class="n">63,2 %</td><td class="n">88,2 %</td></tr>
+<tr><td>25–30,5 %</td><td class="n">13,4 %</td><td class="n">21,5 %</td><td class="n">63,5 %</td><td class="n">78,9 %</td></tr>
+<tr><td>30,5–36 %</td><td class="n">7,1 %</td><td class="n">11,6 %</td><td class="n">64,3 %</td><td class="n">83,3 %</td></tr></table></div>
+<p>S1 y S2 se desploman; S3 y S4 casi no se mueven (los pequeños repuntes son ruido de muestra).</p>
+
+<h3 id="c4-logit">5. Paso 3: la ecuación logística</h3>
+<p><b>Problema:</b> la respuesta es sí/no y la probabilidad debe quedar entre 0 y 1. Una recta se saldría. La logística construye primero un puntaje $z$ lineal y luego lo convierte:</p>
+<div class="formula">$$z=\beta_0+\beta_1x_1+\dots+\beta_kx_k\qquad p=\frac{1}{1+e^{-z}}$$</div>
+<p>Equivale a modelar el logaritmo de las <i>odds</i> (probabilidad de sí entre probabilidad de no): $\ln\frac{p}{1-p}=z$. $z=0$ da $p=50\%$; $z$ grande da $p$ cercana a 1.</p>
+<p>Variables transformadas: $x_{Tasa}=100(TEA-25\%)$ (puntos sobre 25 %), $x_{Monto}=(monto-25\,000)/1\,000$, $x_{Plazo}=(plazo-24)/12$ e $I$ = indicador de menor tasa. Así, para un crédito de S/ 25 000 a 24 meses al 25 %, todo vale cero y $z$ es la constante.</p>
+<div class="scroll"><table><tr><th>Segmento</th><th class="n">Constante</th><th class="n">Tasa</th><th class="n">Monto</th><th class="n">Plazo</th><th class="n">Indicador</th></tr>
+<tr><td>S1</td><td class="n">−1,104</td><td class="n">−0,275</td><td class="n">0,030</td><td class="n">0,787</td><td class="n">−0,704</td></tr>
+<tr><td>S2</td><td class="n">−0,460</td><td class="n">−0,287</td><td class="n">0,048</td><td class="n">0,658</td><td class="n">−0,673</td></tr>
+<tr><td>S3</td><td class="n">0,603</td><td class="n">−0,033</td><td class="n">0,062</td><td class="n">0,626</td><td class="n">—</td></tr>
+<tr><td>S4</td><td class="n">1,939</td><td class="n">−0,079</td><td class="n">0,035</td><td class="n">0,572</td><td class="n">—</td></tr></table></div>
+<p><b>Signos esperados</b> (una variable se conserva si predice y tiene sentido de negocio): tasa negativa; monto positivo (cubre mejor la necesidad); plazo positivo (baja la cuota); indicador negativo. Cada modelo usa 300 ofertas de entrenamiento (1 200 en total, 400 de prueba); las variables se eligen solo con el entrenamiento.</p>
+<div class="ejemplo"><b class="t">Calculadora: S1, TEA 20 %, S/ 70 000, 20 meses, I = 1</b>
+<p>$x=(-5;\ 45;\ -0{,}333)$. $z=-1{,}104+1{,}373+1{,}361-0{,}262-0{,}704=0{,}664$; $p=1/(1+e^{-0{,}664})=$ <b>66,0 %</b>.</p></div>
+<svg viewBox="0 0 560 262" role="img" aria-label="Curvas de aceptación por segmento" style="max-width:100%;height:auto"><line x1="50" y1="220" x2="520" y2="220" stroke="currentColor"/><line x1="50" y1="15" x2="50" y2="220" stroke="currentColor"/><text x="50" y="236" font-size="11" text-anchor="middle" fill="currentColor">14%</text><text x="128" y="236" font-size="11" text-anchor="middle" fill="currentColor">18%</text><text x="206" y="236" font-size="11" text-anchor="middle" fill="currentColor">22%</text><text x="285" y="236" font-size="11" text-anchor="middle" fill="currentColor">26%</text><text x="363" y="236" font-size="11" text-anchor="middle" fill="currentColor">30%</text><text x="441" y="236" font-size="11" text-anchor="middle" fill="currentColor">34%</text><text x="44" y="224" font-size="11" text-anchor="end" fill="currentColor">0%</text><text x="44" y="174" font-size="11" text-anchor="end" fill="currentColor">25%</text><text x="44" y="124" font-size="11" text-anchor="end" fill="currentColor">50%</text><text x="44" y="74" font-size="11" text-anchor="end" fill="currentColor">75%</text><text x="44" y="24" font-size="11" text-anchor="end" fill="currentColor">100%</text><text x="285" y="254" font-size="11" text-anchor="middle" fill="currentColor">TEA ofrecida</text><text x="55" y="13" font-size="11" fill="currentColor">prob. de aceptar</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="" points="50.0,65.8 59.8,70.9 69.5,76.2 79.3,82.0 89.1,88.0 98.9,94.3 108.6,100.8 118.4,107.5 128.2,114.3 138.0,121.1 147.7,128.0 157.5,134.8 167.3,141.4 177.0,147.8 186.8,154.0 196.6,160.0 206.4,165.6 216.1,170.8 225.9,175.8 235.7,180.3 245.5,184.5 255.2,188.3 265.0,191.8 274.8,195.0 284.5,197.8 294.3,200.4 304.1,202.7 313.9,204.7 323.6,206.6 333.4,208.2 343.2,209.6 353.0,210.9 362.7,212.0 372.5,213.0 382.3,213.9 392.0,214.6 401.8,215.3 411.6,215.9 421.4,216.4 431.1,216.9 440.9,217.3 450.7,217.6 460.5,217.9 470.2,218.2 480.0,218.4"/><text x="484" y="224" font-size="11" fill="currentColor">S1</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 4" points="50.0,43.3 59.8,46.4 69.5,49.8 79.3,53.7 89.1,57.9 98.9,62.5 108.6,67.5 118.4,72.9 128.2,78.7 138.0,84.8 147.7,91.3 157.5,98.0 167.3,104.9 177.0,112.0 186.8,119.2 196.6,126.3 206.4,133.4 216.1,140.4 225.9,147.2 235.7,153.7 245.5,159.9 255.2,165.8 265.0,171.3 274.8,176.4 284.5,181.1 294.3,185.4 304.1,189.3 313.9,192.9 323.6,196.0 333.4,198.9 343.2,201.5 353.0,203.8 362.7,205.8 372.5,207.6 382.3,209.1 392.0,210.5 401.8,211.7 411.6,212.8 421.4,213.7 431.1,214.6 440.9,215.3 450.7,215.9 460.5,216.4 470.2,216.9 480.0,217.3"/><text x="484" y="209" font-size="11" fill="currentColor">S2</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3" points="50.0,75.0 59.8,75.7 69.5,76.4 79.3,77.0 89.1,77.7 98.9,78.4 108.6,79.1 118.4,79.8 128.2,80.5 138.0,81.2 147.7,81.9 157.5,82.6 167.3,83.3 177.0,84.1 186.8,84.8 196.6,85.5 206.4,86.3 216.1,87.0 225.9,87.7 235.7,88.5 245.5,89.2 255.2,90.0 265.0,90.8 274.8,91.5 284.5,92.3 294.3,93.1 304.1,93.8 313.9,94.6 323.6,95.4 333.4,96.2 343.2,97.0 353.0,97.8 362.7,98.5 372.5,99.3 382.3,100.1 392.0,100.9 401.8,101.7 411.6,102.6 421.4,103.4 431.1,104.2 440.9,105.0 450.7,105.8 460.5,106.6 470.2,107.4 480.0,108.3"/><text x="484" y="112" font-size="11" fill="currentColor">S3</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 3 2 3" points="50.0,31.4 59.8,31.8 69.5,32.2 79.3,32.7 89.1,33.2 98.9,33.7 108.6,34.2 118.4,34.7 128.2,35.3 138.0,35.8 147.7,36.4 157.5,37.0 167.3,37.7 177.0,38.3 186.8,39.0 196.6,39.7 206.4,40.4 216.1,41.1 225.9,41.9 235.7,42.7 245.5,43.5 255.2,44.3 265.0,45.2 274.8,46.0 284.5,47.0 294.3,47.9 304.1,48.9 313.9,49.8 323.6,50.9 333.4,51.9 343.2,53.0 353.0,54.1 362.7,55.2 372.5,56.4 382.3,57.6 392.0,58.8 401.8,60.1 411.6,61.3 421.4,62.7 431.1,64.0 440.9,65.4 450.7,66.8 460.5,68.2 470.2,69.7 480.0,71.2"/><text x="484" y="75" font-size="11" fill="currentColor">S4</text></svg>
+<p>Curvas para S/ 25 000 a 24 meses (S1 y S2 con $I=1$).</p>
+
+<h3 id="c4-elast">6. Elasticidad<small>cuánto reacciona el cliente</small></h3>
+<p>La <b>elasticidad</b> es el cambio porcentual de la cantidad ante un cambio porcentual del precio. Si $|\varepsilon|\gt1$ la demanda es <b>elástica</b> (reacciona más que proporcionalmente); si $|\varepsilon|\lt1$, <b>inelástica</b>.</p>
+<div class="formula">$$\varepsilon=\frac{dp}{dr}\cdot\frac{r}{p}=\beta_r\,(1-p)\,r$$</div>
+<p>$r$ = tasa en puntos (25), $\beta_r$ = coeficiente de la tasa. <b>Derivación:</b> con $p=(1+e^{-z})^{-1}$, se cumple $\frac{dp}{dz}=p(1-p)$; como $\frac{dz}{dr}=\beta_r$, $\frac{dp}{dr}=\beta_r\,p(1-p)$. Multiplicando por $r/p$ queda la fórmula. Para S1: $-0{,}2746\times25\times(1-0{,}141)=-5{,}90$.</p>
+<div class="scroll"><table><tr><th>Segmento</th><th class="n">p a 25 %</th><th class="n">p a 27 %</th><th class="n">Elasticidad a 25 %</th></tr>
+<tr><td>S1</td><td class="n">14,1 %</td><td class="n">8,7 %</td><td class="n">−5,90</td></tr><tr><td>S2</td><td class="n">24,4 %</td><td class="n">15,3 %</td><td class="n">−5,43</td></tr><tr><td>S3</td><td class="n">64,6 %</td><td class="n">63,1 %</td><td class="n">−0,29</td></tr><tr><td>S4</td><td class="n">87,4 %</td><td class="n">85,6 %</td><td class="n">−0,25</td></tr></table></div>
+<p>La elasticidad de la tabla es <b>puntual</b> (en el punto 25 %). Calculada entre 25 % y 27 % (arco) para S1 sería $(8{,}7/14{,}1-1)/(27/25-1)\approx-4{,}8$. La elasticidad cambia a lo largo de la curva: decir «el segmento tiene elasticidad −5,9» sin decir a qué tasa es incompleto.</p>
+
+<h3 id="c4-uso">7. Paso 4: decidir el precio<small>utilidad esperada</small></h3>
+<div class="formula">$$E[U]=UN(r)\times p(r)$$</div>
+<p>$UN(r)$ = utilidad neta de vida (del PLV) si contrata a tasa $r$; $p(r)$ = aceptación (del WTP). Es el «P × Q» por lead. Dos usos sobre una pizarra: <b>subir</b> a los inelásticos y <b>bajar</b> a los elásticos, respetando el mínimo. Ejemplo: S/ 25 000 a 24 meses, pizarra 25 % (utilidad S/ 2 000; S/ 1 600 a 23 %; S/ 2 400 a 27 %; supuestos del PLV).</p>
+<div class="scroll"><table><tr><th>Decisión</th><th class="n">p antes → después</th><th class="n">E[U] antes → después</th><th class="n">Por 1 000 leads</th></tr>
+<tr><td>S2: 25 → 23 %</td><td class="n">24,4 → 36,4 %</td><td class="n">487 → 582</td><td class="n">+S/ 95 097</td></tr>
+<tr><td>S4: 25 → 27 %</td><td class="n">87,4 → 85,6 %</td><td class="n">1 748 → 2 054</td><td class="n">+S/ 305 358</td></tr>
+<tr><td>S4: 25 → 23 %</td><td class="n">87,4 → 88,4 %</td><td class="n">1 748 → 1 414</td><td class="n">−S/ 334 000</td></tr></table></div>
+<p><b>Regla del umbral:</b> un cambio conviene solo si $p_{nueva}\gt p_{actual}\cdot\dfrac{U_{actual}}{U_{nueva}}$ (sale de pedir $p_nU_n\gt p_aU_a$). Para descontar en S4 haría falta $87{,}4\%\times2\,000/1\,600=109\%$: imposible. Para subirle basta retener más de 72,8 %; para descontar a S2, superar 30,5 %.</p>
+
+<h3 id="c4-validar">8. Validar, operar y organizar</h3>
+<ul>
+<li><b>Prueba A/B:</b> grupo control (precio actual) y piloto (precio nuevo), asignados al azar, con tamaño de muestra calculado, y esperando que los créditos maduren antes de juzgar la rentabilidad.</li>
+<li><b>Monitoreo</b> del modelo y la conversión (clase 5).</li>
+<li><b>Tarifario o precio 1 a 1</b> según lo que el canal pueda ejecutar.</li>
+<li>Alternativa en dos etapas: modelo de propensión (quién quiere un crédito) y luego modelo de cotización. Se pueden usar modelos de <i>machine learning</i>, cuidando el sentido del efecto de la tasa.</li>
+<li>Un equipo de pricing suele tener cuatro frentes: modelos; estrategia y asesoría; datos y tecnología; monitoreo y BI.</li>
+</ul>
+
+<h3 id="c4-prec">Precisiones<small>lo que el modelo no garantiza</small></h3>
+<div class="caja ojo"><b class="t">Matices</b><ul>
+<li><b>Causalidad:</b> en datos históricos el banco fija la tasa según el riesgo, así que la tasa está mezclada con el perfil (confusión). La curva describe lo observado; para saber qué pasa <i>si</i> cambio la tasa se necesita variación aleatoria (siembra o A/B).</li>
+<li>El indicador de competencia y la tasa inferida solo pueden usarse si eran conocidos <b>antes</b> de la oferta. Lo mismo vale para segmentar por «desembolso en competencia»: debe ser un antecedente.</li>
+<li>Todo el caso usa datos simulados; las cifras no describen un mercado real.</li>
+<li>La cobertura de la inferencia del ejemplo (45 %) es ilustrativa; en clase se mencionó que en la práctica puede estar entre 30 y 40 %, dato que no verifiqué.</li>
+<li>Las elasticidades publicadas son puntuales, no de arco.</li>
+</ul></div>
+
+<h3 id="c4-preg">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>1. Saldos 10 000, 9 500 y 8 990. ¿Tasa mensual?</summary><p>$d_1=500$, $d_2=510$: $i=510/500-1=2\%$.</p></details>
+<details class="ejemplo"><summary>2. ¿Por qué no usar regresión lineal para aceptar sí/no?</summary><p>Puede predecir probabilidades fuera de 0–1 y supone un efecto constante; la logística se acota sola.</p></details>
+<details class="ejemplo"><summary>3. $p=20\%$, $\beta_r=-0{,}2$, tasa 30. ¿Elasticidad?</summary><p>$-0{,}2\times30\times0{,}8=-4{,}8$: elástica.</p></details>
+<details class="ejemplo"><summary>4. Un descuento sube la conversión. ¿Conviene?</summary><p>Solo si $UN\times p$ sube; la conversión por sí sola no basta.</p></details>
+<details class="ejemplo"><summary>5. ¿Por qué la tasa de la competencia puede ser una fuga de información?</summary><p>Se deduce de saldos posteriores a la contratación; al momento de ofertar no se conoce.</p></details>
+<details class="ejemplo"><summary>6. ¿Qué haces si nunca variaste precios?</summary><p>Sembrar precios en grupos comparables, o usar conjoint.</p></details>

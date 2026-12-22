@@ -1,0 +1,105 @@
+<h2 id="c4">Clase 4 — LightGBM, optimización de hiperparámetros y SHAP</h2>
+<p>La logística (clase 3) es la referencia: simple e interpretable, pero solo suma efectos. Ahora entra un <b>retador</b> que capta no linealidades e interacciones por sí mismo.</p>
+
+<h3 id="c4-boosting">1. De un árbol al boosting<small>Muchos modelos débiles en secuencia</small></h3>
+<p>Un <b>árbol de decisión</b> hace preguntas ("¿bancos &gt; 2?") y en cada hoja predice una constante. Un solo árbol es inestable y burdo. El <b>gradient boosting</b> suma muchos árboles pequeños, cada uno corrigiendo lo que aún falta:</p>
+<div class="formula">$$F_m(x)=F_{m-1}(x)+\eta\,f_m(x)$$</div>
+<p>$F_m$: puntaje (en log-odds) tras $m$ árboles; $f_m$: el árbol nuevo; $\eta$: <b>learning rate</b>, cuánto se le hace caso (pasos chicos = más árboles, menos sobreajuste). Se parte de $F_0=\ln\frac{\bar p}{1-\bar p}=-2.97$ (la tasa base 4.89%).</p>
+<h4>Qué significa "gradient"</h4>
+<p>Para la log-loss, la derivada respecto de $F$ es $p_i-y_i$. El árbol nuevo se ajusta a ese error con signo cambiado, $y_i-p_i$: un malo al que se le daba 5% aporta un residuo de +0.95 ("súbele"), un bueno aporta −0.05. Es descenso de gradiente, pero en el espacio de funciones. LightGBM usa además la segunda derivada $p_i(1-p_i)$ para calcular el valor de cada hoja: $-\sum g/(\sum h+\lambda)$.</p>
+<p><b>LightGBM</b> es una implementación rápida: agrupa los valores en histogramas y hace crecer el árbol por la hoja que más mejora (<i>leaf-wise</i>), no nivel por nivel.</p>
+
+<h3 id="c4-datos">2. Qué recibe el retador<small>Variables crudas, sin WOE</small></h3>
+<p>Los árboles no necesitan WOE: cortan por orden, así que son indiferentes a la escala, y LightGBM maneja los faltantes de forma nativa (decide hacia qué rama van). Se usan 18 variables: 16 numéricas y 2 categóricas (profesión, tipo de vivienda), con categorías <code>__MISSING__</code> y <code>__OTROS_O_NUEVO__</code>.</p>
+<p>Se <b>excluyen</b>: las posteriores a la originación, las sin sentido, la ciudad (inestable) y las <b>variables de la oferta</b> (monto, tasa, cuota del nuevo crédito, cuota total tras el desembolso). Un score de admisión no proforma no debe depender de las condiciones que se deciden con él (<a href="#c1-tipos">endogeneidad</a>).</p>
+
+<h3 id="c4-cv">3. Validación cruzada<small>Elegir sin gastar el test</small></h3>
+<p>Para elegir la configuración se necesita medir, pero si se mide en test repetidas veces, el test deja de ser nuevo. La <b>validación cruzada estratificada de 5 particiones</b> divide <i>solo el train</i> en 5 partes con la misma tasa de default; se entrena en 4 y se evalúa en la quinta, rotando. El puntaje es el promedio.</p>
+<svg viewBox="0 0 400 130" width="100%" style="max-width:420px" role="img" aria-label="Validación cruzada de 5 particiones" font-size="11" fill="currentColor">
+<g stroke="currentColor" fill="none"><path d="M60 10h300v18H60zM60 34h300v18H60zM60 58h300v18H60zM60 82h300v18H60zM60 106h300v18H60z"/><path d="M120 10v114M180 10v114M240 10v114M300 10v114"/></g>
+<g fill="currentColor" opacity=".45"><path d="M60 10h60v18H60zM120 34h60v18h-60zM180 58h60v18h-60zM240 82h60v18h-60zM300 106h60v18h-60z"/></g>
+<g><text x="5" y="23">vuelta 1</text><text x="5" y="47">vuelta 2</text><text x="5" y="71">vuelta 3</text><text x="5" y="95">vuelta 4</text><text x="5" y="119">vuelta 5</text></g>
+</svg>
+<p>Si un mismo cliente tuviera varias filas se usaría <i>StratifiedGroupKFold</i> para que no quede a ambos lados (aquí no hay duplicados dentro del train; no se revisó entre train, test y OOT en esa celda, aunque la base completa no tiene clientes repetidos).</p>
+
+<h3 id="c4-hiper">4. Parámetros e hiperparámetros</h3>
+<p><b>Parámetros</b>: se aprenden de los datos (cortes, valores de hoja). <b>Hiperparámetros</b>: se fijan antes de entrenar y controlan cómo se aprende.</p>
+<div class="scroll"><table><tr><th>Hiperparámetro</th><th>Qué controla</th><th>Rango probado</th><th class="n">Elegido</th></tr>
+<tr><td>learning_rate</td><td>Tamaño del paso</td><td>0.01–0.08 (log)</td><td class="n">0.0297</td></tr>
+<tr><td>num_leaves</td><td>Hojas máximas</td><td>7–31</td><td class="n">25</td></tr>
+<tr><td>max_depth</td><td>Profundidad máxima</td><td>3–6</td><td class="n">3</td></tr>
+<tr><td>min_child_samples</td><td>Casos mínimos por hoja</td><td>80–300</td><td class="n">208</td></tr>
+<tr><td>subsample</td><td>Fracción de filas por árbol</td><td>0.7–1.0</td><td class="n">0.753</td></tr>
+<tr><td>colsample_bytree</td><td>Fracción de variables por árbol</td><td>0.6–0.9</td><td class="n">0.619</td></tr>
+<tr><td>reg_alpha (L1)</td><td>Lleva valores de hoja a 0</td><td>1e-4–5 (log)</td><td class="n">2.05</td></tr>
+<tr><td>reg_lambda (L2)</td><td>Encoge valores de hoja</td><td>1e-4–10 (log)</td><td class="n">4.73</td></tr>
+<tr><td>min_split_gain</td><td>Mejora mínima para cortar</td><td>0–0.2</td><td class="n">0.135</td></tr></table></div>
+<div class="caja ojo"><b class="t">Ojo con num_leaves</b><p>Con profundidad 3 un árbol tiene como máximo $2^3=8$ hojas. El límite de 25 hojas <b>nunca actúa</b>: cualquier "importancia" atribuida a num_leaves no puede venir de un efecto real en esta zona.</p></div>
+<h4>Early stopping</h4>
+<p>Se permiten hasta 4 000 árboles, pero se detiene si la validación no mejora en 200 seguidos. El modelo final usa la mediana del número óptimo entre particiones: <b>39 árboles</b>. Matiz (agregado): al usar la misma partición para detener y para puntuar, el puntaje de validación cruzada queda algo optimista.</p>
+
+<h3 id="c4-busqueda">5. Cómo buscar: grilla, azar y bayesiana</h3>
+<ul>
+<li><b>Grilla</b>: todas las combinaciones de unos valores fijos. Crece exponencialmente (9 hiperparámetros × 5 valores = casi 2 millones).</li>
+<li><b>Azar</b>: combinaciones aleatorias. Suele rendir más porque no malgasta intentos repitiendo el mismo valor de un hiperparámetro que importa.</li>
+<li><b>Bayesiana</b>: usa los resultados anteriores para decidir qué probar. Se desarrolla en la <a href="#c5-bayes">clase 5</a>.</li>
+</ul>
+<h4>Optuna</h4>
+<p>Es la <i>librería</i> que organiza la búsqueda; no es en sí un algoritmo.</p>
+<div class="ficha">
+<div><b>Study</b>El experimento completo</div>
+<div><b>Trial</b>Un intento con una configuración</div>
+<div><b>Objective</b>La función que se maximiza (aquí AUC medio de CV; podría ser pérdida esperada o ROA)</div>
+<div><b>Sampler</b>Propone valores (TPE, semilla 42)</div>
+<div><b>Pruner</b>Corta temprano los intentos malos</div>
+<div><b>Storage</b>Dónde se guardan los trials</div>
+</div>
+<p>Aquí: 60 trials. El <b>MedianPruner</b> (desde el trial 10, tras 2 particiones) detiene un intento si su resultado parcial queda por debajo de la <b>mediana</b> de los intentos previos en el mismo paso.</p>
+<p>Gráficos para leer la búsqueda: historial (¿sigue mejorando?), importancia de hiperparámetros, <i>slice</i> (puntaje contra cada uno), coordenadas paralelas y contorno (pares).</p>
+
+<h3 id="c4-res">6. Resultados</h3>
+<p>Mejor validación cruzada: AUC 0.6955 (Gini 39.1%), desviación 0.0195 entre particiones.</p>
+<div class="scroll"><table><tr><th>Muestra</th><th class="n">AUC</th><th class="n">Gini</th><th class="n">KS</th><th class="n">Brier</th><th class="n">PD media</th><th class="n">Default observado</th></tr>
+<tr><td>Train</td><td class="n">0.7325</td><td class="n">46.49%</td><td class="n">33.29%</td><td class="n">0.0449</td><td class="n">4.84%</td><td class="n">4.89%</td></tr>
+<tr><td>Test</td><td class="n">0.6877</td><td class="n">37.54%</td><td class="n">25.63%</td><td class="n">0.0449</td><td class="n">4.83%</td><td class="n">4.84%</td></tr>
+<tr><td>OOT</td><td class="n">0.6672</td><td class="n">33.44%</td><td class="n">25.74%</td><td class="n">0.0444</td><td class="n">4.81%</td><td class="n">4.79%</td></tr></table></div>
+<p><b>Retención</b> del Gini respecto a train: 81% en test y 72% en OOT. Esa caída es sobreajuste más el paso del tiempo. La desviación entre particiones (±0.02 en AUC, unos ±4 puntos de Gini) recuerda que con unos cientos de malos las diferencias pequeñas entre modelos pueden ser ruido.</p>
+
+<h3 id="c4-imp">7. Importancia interna: gain y split</h3>
+<p><b>Split</b>: cuántas veces se usó la variable para cortar. <b>Gain</b>: cuánta mejora de la función objetivo aportaron esos cortes. Split favorece variables con muchos valores posibles; gain es más informativo.</p>
+<div class="scroll"><table><tr><th>Variable</th><th class="n">Gain</th><th class="n">Split</th></tr>
+<tr><td>Atraso máximo 12m</td><td class="n">1648</td><td class="n">31</td></tr><tr><td>Cantidad de bancos</td><td class="n">1288</td><td class="n">41</td></tr><tr><td>Volatilidad del ingreso</td><td class="n">197</td><td class="n">20</td></tr><tr><td>Puntualidad de agua</td><td class="n">136</td><td class="n">15</td></tr><tr><td>Deuda / ingreso</td><td class="n">125</td><td class="n">17</td></tr><tr><td>Saldo 6m</td><td class="n">110</td><td class="n">14</td></tr><tr><td>…</td><td class="n"></td><td class="n"></td></tr><tr><td>Tipo de vivienda</td><td class="n">0</td><td class="n">0</td></tr></table></div>
+<p>Dos variables concentran casi toda la ganancia, las mismas que dominaban la logística.</p>
+
+<h3 id="c4-shap">8. SHAP<small>Repartir la predicción entre las variables</small></h3>
+<h4>El problema</h4>
+<p>La importancia interna dice qué se usó, no <i>en qué dirección</i> ni <i>cuánto</i> para un cliente concreto. SHAP reparte la diferencia entre la predicción de ese cliente y la predicción promedio.</p>
+<h4>La idea de Shapley</h4>
+<p>Viene de la teoría de juegos: varios jugadores (variables) generan una ganancia; a cada uno se le paga su contribución marginal promedio en todos los órdenes de entrada posibles.</p>
+<div class="formula">$$\phi_j=\sum_{S\subseteq N\setminus\{j\}}\frac{|S|!\,(|N|-|S|-1)!}{|N|!}\,\big[v(S\cup\{j\})-v(S)\big]$$</div>
+<p>$N$: todas las variables; $S$: un grupo sin $j$; $v(S)$: predicción esperada conociendo solo las de $S$; el factor es la proporción de órdenes en que $S$ entra antes que $j$. Propiedad clave (aditividad):</p>
+<div class="formula">$$F(x)=\phi_0+\sum_j\phi_j$$</div>
+<p>$\phi_0$ es la predicción promedio (la referencia).</p>
+<div class="ejemplo"><b class="t">Ejemplo con dos variables (ilustrativo)</b><p>Referencia $v(\emptyset)=-3.0$. Solo A: −2.4. Solo B: −2.8. Ambas: −2.0. $\phi_A=\tfrac12[(0.6)+(0.8)]=0.7$; $\phi_B=\tfrac12[(0.2)+(0.4)]=0.3$. Suma: $-3.0+0.7+0.3=-2.0$ ✓. La interacción se reparte entre ambas.</p></div>
+<h4>En el proyecto</h4>
+<p>TreeExplainer calcula esto de forma eficiente para árboles, sobre 2 000 casos de test, en la escala de <b>log-odds</b> (un SHAP de +0.5 multiplica los odds por $e^{0.5}=1.65$; no son puntos de probabilidad). Gráficos:</p>
+<ul>
+<li><b>Barras</b>: promedio de $|\phi_j|$: importancia global.</li>
+<li><b>Beeswarm</b>: un punto por cliente; posición = efecto, color = valor de la variable. Muestra la dirección.</li>
+<li><b>Dependencia</b>: $\phi_j$ contra el valor de $x_j$: la forma del efecto (umbrales, saturación).</li>
+</ul>
+<p>SHAP explica <b>al modelo</b>, no a la realidad: no es causalidad, y con variables correlacionadas el reparto entre ellas es delicado.</p>
+
+<h3 id="c4-prec">Precisiones</h3>
+<ul>
+<li>La importancia "gain" no es solo "pureza": en boosting es la mejora de la función de pérdida de cada corte.</li>
+<li>El MedianPruner compara con la mediana, no con la media.</li>
+<li>La explicación matemática del boosting y el ejemplo de Shapley son desarrollos agregados.</li>
+</ul>
+
+<h3 id="c4-preg">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>¿Por qué LightGBM no necesita WOE?</summary><p>Los árboles cortan por orden y capturan la no linealidad solos; además manejan faltantes.</p></details>
+<details class="ejemplo"><summary>¿Por qué no elegir hiperparámetros mirando el test?</summary><p>Con 60 intentos se terminaría eligiendo el que tuvo suerte en test, y ese número ya no estimaría el desempeño futuro.</p></details>
+<details class="ejemplo"><summary>learning_rate muy chico, ¿qué más hay que cambiar?</summary><p>Permitir más árboles; el early stopping decide cuántos.</p></details>
+<details class="ejemplo"><summary>Un cliente tiene SHAP +0.9 en atraso máximo. ¿Qué significa?</summary><p>Esa variable sube su log-odds en 0.9 respecto de la referencia: multiplica los odds por 2.5.</p></details>
+<details class="ejemplo"><summary>Train 46% y OOT 33% de Gini: ¿qué dice?</summary><p>Pérdida de 13 puntos (retiene 72%): sobreajuste y/o cambio en el tiempo. Hay que revisar estabilidad de variables.</p></details>

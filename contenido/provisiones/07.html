@@ -1,0 +1,148 @@
+<h2 id="c7">Clase 7 — LGD: workout, cura, severidad y ELBE</h2>
+<h3 id="c7-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c7-que">Qué es la LGD</a></td><td>Fracción de la EAD que no se recupera, en valor presente.</td></tr>
+<tr><td><a href="#c7-datos">Workout</a></td><td>Se sigue cada episodio de default hasta que se cierra.</td></tr>
+<tr><td><a href="#c7-tasa">Descuento</a></td><td>A la tasa del contrato; la tasa cambia mucho el número.</td></tr>
+<tr><td><a href="#c7-micro">Micro-estructura</a></td><td>LGD = P(cura)·LGD de cura + (1 − P(cura))·severidad.</td></tr>
+<tr><td><a href="#c7-abiertos">Procesos abiertos</a></td><td>Usar solo cerrados sesga; tratar los abiertos como cerrados, mucho más.</td></tr>
+<tr><td><a href="#c7-elbe">ELBE</a></td><td>LGD para quien ya está en default: depende de cuántos meses lleva.</td></tr>
+<tr><td><a href="#c7-bt">Backtest</a></td><td>Se valida pieza por pieza, donde se observa completa.</td></tr>
+</table></div>
+
+<h3 id="c7-que">1. Qué pregunta responde la LGD<small>Cuánto se pierde si cae</small></h3>
+<p>La clase 6 dijo <i>cuándo</i> puede caer una cuenta. La LGD (<i>Loss Given Default</i>) responde: <b>si cae, ¿qué fracción de lo que debe se pierde?</b> Es condicional a la caída, así que también la necesitan las cuentas sanas de stage 1 y 2.</p>
+<div class="formula">$$LGD = 1-\frac{\displaystyle\sum_t \frac{\text{pagos}_t+\text{recuperos}_t-\text{costos}_t}{(1+r/12)^t}}{EAD}$$</div>
+<p>$EAD$: lo que se debía al caer. $t$: meses desde el default. $r$: tasa anual del contrato. El numerador es el <b>valor presente</b> de todo lo que se logró cobrar, neto de lo que costó cobrarlo.</p>
+<ul>
+<li>Se usan <b>todos</b> los episodios de default, incluso reincidencias (la PD mira solo el primero).</li>
+<li>Estar en default no detiene la cobranza: se sigue recibiendo dinero sin salir del default.</li>
+<li>La <b>garantía</b> entra en la LGD, no en la EAD (NIIF 9 B5.5.55: los flujos de la garantía forman parte de lo que se espera cobrar).</li>
+<li>La LGD puede salir <b>mayor que 100%</b> (los costos superan lo cobrado). En la práctica suele acotarse.</li>
+</ul>
+<h4>Cómo termina un proceso</h4>
+<div class="ficha">
+<div><b>Cura</b>El cliente paga todo lo atrasado y sale del default.</div>
+<div><b>Castigo</b>La deuda se retira del balance. No corta la cobranza: después puede venderse la garantía o la cartera castigada.</div>
+<div><b>Abierto</b>Sigue en default a la fecha de corte; aún no se sabe cómo acaba.</div>
+</div>
+<p>En la construcción del curso, cura = salir del estado de default, sin período de prueba; al aplicar políticas suele exigirse una prueba de 3 a 6 meses. Los reestructurados o refinanciados a menudo se segmentan aparte porque pierden más.</p>
+
+<h3 id="c7-datos">2. Los datos del workout<small>Una tabla de episodios y otra de flujos</small></h3>
+<p>Hay dos tablas: <b>episodios</b> (fecha de default, EAD, garantía indexada por precios de vivienda, LTV, tasa, desenlace, meses en default, fecha y descuento de venta) y <b>flujos</b> mes a mes (pago parcial, recupero por cura o venta, costo, marca de castigo, deuda pendiente). En la cartera del curso: 4 818 episodios, 130 976 filas de flujos, 4 369 cuentas; 2 352 curas, 2 177 castigos y 289 abiertos.</p>
+<div class="caja ojo"><b class="t">Datos simulados</b><p>Los flujos de recuperación de esta cartera son generados (venta del remate alrededor del mes 30, descuento medio de 35% más el efecto de la caída de precios, costos mensuales de 0.1% de la EAD en curas y 0.2% en castigos). Sirven para aprender el método, no como referencia de mercado.</p></div>
+<div class="ejemplo"><b class="t">Un episodio completo (cuenta 7687273)</b>
+<p>Default en marzo de 2009 con EAD = S/ 88 737.73, garantía S/ 116 468 (LTV 76%), tasa 5.65%.</p>
+<div class="scroll"><table>
+<tr><th>Mes</th><th>Qué pasa</th><th class="n">Flujo neto</th><th class="n">Descontado</th></tr>
+<tr><td>1</td><td>Costo de cobranza</td><td class="n">−177.48</td><td class="n">−176.65</td></tr>
+<tr><td>3</td><td>Pago parcial de 146.42 y costo</td><td class="n">−31.06</td><td class="n">−30.63</td></tr>
+<tr><td>24</td><td>Se castiga</td><td class="n">−177.48</td><td class="n">−158.56</td></tr>
+<tr><td>30</td><td>Venta de la garantía 76 935.53 (36.7% de descuento) y costo</td><td class="n">76 758.05</td><td class="n">66 667.32</td></tr>
+</table></div>
+<p>Sin descontar, la LGD es 19.1%. Descontada, <b>30.1%</b>: esa diferencia es puro valor del dinero en el tiempo. Sin la venta, la LGD sería 105%: los costos se comen el pago parcial. Y si se mira desde el mes 24, después del castigo pero antes de la venta, lo que falta por perder es 25.6% de la deuda de ese momento: <b>el castigo no corta los recuperos</b>.</p></div>
+
+<h3 id="c7-tasa">3. La tasa de descuento<small>La decisión que más mueve el número</small></h3>
+<p>Un sol recuperado dentro de 30 meses vale menos que un sol de hoy. NIIF 9 pide descontar a la tasa de interés efectiva (B5.5.44). Sobre 1 959 castigos cerrados (tasa media del contrato 5.26%):</p>
+<div class="scroll"><table>
+<tr><th>Tasa de descuento</th><th class="n">LGD media</th></tr>
+<tr><td>Sin descontar</td><td class="n">3.0%</td></tr>
+<tr><td>3% anual</td><td class="n">12.3%</td></tr>
+<tr><td>Tasa del contrato</td><td class="n">18.5%</td></tr>
+<tr><td>10% anual</td><td class="n">30.4%</td></tr>
+</table></div>
+
+<h3 id="c7-forma">4. La forma de la LGD<small>Dos jorobas</small></h3>
+<p>Entre los procesos cerrados: las curas pierden en promedio 5.2% (mediana 3.4%); los castigos, 18.5% (mediana 9.0%). El promedio de todos es 11.3% (12.7% ponderado por EAD). La distribución es <b>bimodal</b>: muchos casi no pierden nada y un grupo pierde mucho. Por eso un promedio o una regresión lineal sobre la LGD describen mal los casos individuales, y conviene partir el problema en dos.</p>
+
+<h3 id="c7-micro">5. La micro-estructura<small>Primero ¿cura?, luego ¿cuánto?</small></h3>
+<div class="formula">$$LGD = P_{cura}\cdot LGD_{cura} + (1-P_{cura})\cdot \text{severidad}$$</div>
+<svg viewBox="0 0 600 170" role="img" aria-label="Árbol: default, cura o castigo" style="max-width:600px;width:100%;height:auto">
+<g fill="none" stroke="currentColor"><rect x="10" y="65" width="110" height="36" rx="6"/><rect x="260" y="15" width="150" height="36" rx="6"/><rect x="260" y="115" width="150" height="36" rx="6"/><path d="M120,83 L260,33 M120,83 L260,133"/></g>
+<g font-size="13" fill="currentColor" text-anchor="middle"><text x="65" y="88">Default</text><text x="335" y="38">Cura</text><text x="335" y="138">Castigo / venta</text><text x="170" y="42">51.7%</text><text x="170" y="134">48.3%</text><text x="500" y="38">pierde 5.19%</text><text x="500" y="138">pierde según LTV</text></g>
+</svg>
+<h4>¿Qué variables explican la cura?</h4>
+<p>La probabilidad global de cura es 51.9%. Se compara cuánto cambia entre los grupos de cada variable (en puntos porcentuales): LTV 2.2, tipo de repago 4.6, región 5.5, tipo de propiedad 4.1, plazo remanente 1.3, default previo 1.7. Son diferencias chicas: no se segmenta. Lo que sí la mueve mucho es el <b>tiempo en default</b>:</p>
+<div class="scroll"><table>
+<tr><th>Meses ya en default</th><th class="n">0</th><th class="n">6</th><th class="n">9</th><th class="n">12</th><th class="n">15</th><th class="n">18</th><th class="n">21</th></tr>
+<tr><td>P(cura)</td><td class="n">51.9%</td><td class="n">50.5%</td><td class="n">45.5%</td><td class="n">40.5%</td><td class="n">35.0%</td><td class="n">28.5%</td><td class="n">21.6%</td></tr>
+</table></div>
+<h4>La severidad depende del LTV</h4>
+<p>LTV (<i>loan to value</i>) = deuda ÷ valor de la garantía. Cuanto más alto, menos colchón deja la venta. El tipo de repago (18.4% a 19.5%) y la región (17.4% a 19.3%) casi no cambian; el LTV sí:</p>
+<div class="scroll"><table>
+<tr><th>LTV al default</th><th class="n">Castigos cerrados</th><th class="n">Severidad observada</th><th class="n">Severidad del modelo*</th><th class="n">LGD stage 1 y 2</th></tr>
+<tr><td>Menor a 50%</td><td class="n">982</td><td class="n">8.4%</td><td class="n">8.67%</td><td class="n">6.87%</td></tr>
+<tr><td>50–70%</td><td class="n">451</td><td class="n">17.7%</td><td class="n">18.03%</td><td class="n">11.40%</td></tr>
+<tr><td>70–85%</td><td class="n">256</td><td class="n">30.7%</td><td class="n">28.87%</td><td class="n">16.64%</td></tr>
+<tr><td>Más de 85%</td><td class="n">270</td><td class="n">44.7%</td><td class="n">43.46%</td><td class="n">23.68%</td></tr>
+</table></div>
+<p>* Estimada con lo observado hasta diciembre de 2015. La última columna sale de la fórmula con P(cura) = 51.67% y LGD de cura = 5.19%.</p>
+<div class="ejemplo"><b class="t">Tramo 70–85%</b><p>$0.5167\times 5.19\% + 0.4833\times 28.87\% = 2.68\% + 13.95\% = 16.64\%$ (la suma de los redondeos da 16.63; la tabla usa valores sin redondear).</p></div>
+<h4>Alternativa: regresión</h4>
+<div class="formula">$$\text{severidad}=a+b\cdot\max(0,\,LTV-k),\qquad a=0.0756,\; b=0.5668,\; k=39\%$$</div>
+<p>Es una recta que arranca plana y sube a partir de LTV 39% ($R^2=0.508$, 1 400 castigos con venta). Por tramos se parece a la tabla (observado 8.7 / 18.0 / 28.9 / 43.5 frente a regresión 8.4 / 19.1 / 29.1 / 42.5), pero cuenta a cuenta difiere porque la tabla es escalonada: con LTV 0.69 la LGD por tabla es 11.4% y con regresión 14.6%; con 0.86, 23.7% frente a 19.2%.</p>
+<div class="caja"><b class="t">Cuándo usar cada una</b><p>Las regresiones de LGD suelen tener R² bajo (10% a 40% es común). Una tabla por tramos es más fácil de explicar y de auditar y está permitida. La regresión evita saltos bruscos en los bordes de los tramos.</p></div>
+
+<h3 id="c7-abiertos">6. El problema de los procesos abiertos<small>El sesgo por censura</small></h3>
+<p>Los defaults recientes todavía no han terminado. Las curas se resuelven antes que los castigos, así que entre los “ya cerrados” de una cohorte reciente hay demasiadas curas. Sobre los defaults hasta diciembre de 2015:</p>
+<div class="scroll"><table>
+<tr><th>Método</th><th class="n">LGD</th></tr>
+<tr><td>Solo cerrados</td><td class="n">11.34%</td></tr>
+<tr><td>Tratar los abiertos como cerrados (con lo cobrado hasta hoy)</td><td class="n">27.41%</td></tr>
+<tr><td>Micro-estructura</td><td class="n">11.42%</td></tr>
+<tr><td>“La verdad” (con lo observado hasta 2019)</td><td class="n">11.72%</td></tr>
+</table></div>
+<p>El total oculta lo que pasa por cohorte (año de default):</p>
+<div class="scroll"><table>
+<tr><th>Cohorte</th><th class="n">% cerrado</th><th class="n">Solo cerrados</th><th class="n">Micro-estructura</th><th class="n">Verdad</th></tr>
+<tr><td>2009</td><td class="n">99.3</td><td class="n">11.8%</td><td class="n">13.5%</td><td class="n">12.0%</td></tr>
+<tr><td>2012</td><td class="n">82.5</td><td class="n">8.4%</td><td class="n">10.3%</td><td class="n">10.3%</td></tr>
+<tr><td>2013</td><td class="n">58.8</td><td class="n">6.5%</td><td class="n">10.0%</td><td class="n">11.2%</td></tr>
+<tr><td>2014</td><td class="n">30.3</td><td class="n">5.8%</td><td class="n">10.2%</td><td class="n">10.2%</td></tr>
+<tr><td>2015</td><td class="n">7.1</td><td class="n">8.2%</td><td class="n">10.5%</td><td class="n">9.5%</td></tr>
+</table></div>
+<p>En las cohortes jóvenes, “solo cerrados” subestima bastante. La micro-estructura estima cada pieza donde se observa y queda cerca. Contar los abiertos como terminados es el peor error: ignora todo lo que aún se va a cobrar.</p>
+
+<h3 id="c7-elbe">7. ELBE: la LGD de stage 3<small>Ya cayó, ¿qué falta perder?</small></h3>
+<p>ELBE (<i>Expected Loss Best Estimate</i>, término que viene del marco de Basilea) es la pérdida esperada de una cuenta que <b>ya está en default</b>, mirada desde hoy. La PD es 1, así que el ECL de stage 3 es <b>deuda pendiente × ELBE</b>. Para cada mes $t_0$ se toman los episodios que seguían en default al cumplir $t_0$ meses y se calcula:</p>
+<div class="formula">$$ELBE_{t_0}=\frac{\sum (\text{pérdida desde } t_0,\ \text{en valor de } t_0)}{\sum \text{deuda pendiente en } t_0}$$</div>
+<p>Es cociente de sumas: pesa más a las deudas grandes.</p>
+<div class="scroll"><table>
+<tr><th class="n">Meses en default</th><th class="n">Episodios abiertos</th><th class="n">P(cura) de esos</th><th class="n">ELBE estimada</th><th class="n">Verdadera</th></tr>
+<tr><td class="n">0</td><td class="n">3 113</td><td class="n">55.0%</td><td class="n">12.7%</td><td class="n">13.2%</td></tr>
+<tr><td class="n">6</td><td class="n">3 014</td><td class="n">53.6%</td><td class="n">12.1%</td><td class="n">12.6%</td></tr>
+<tr><td class="n">12</td><td class="n">2 465</td><td class="n">43.2%</td><td class="n">12.8%</td><td class="n">13.2%</td></tr>
+<tr><td class="n">18</td><td class="n">2 043</td><td class="n">31.5%</td><td class="n">13.7%</td><td class="n">13.9%</td></tr>
+<tr><td class="n">24</td><td class="n">1 614</td><td class="n">16.7%</td><td class="n">15.0%</td><td class="n">15.1%</td></tr>
+<tr><td class="n">30</td><td class="n">1 041</td><td class="n">3.3%</td><td class="n">17.7%</td><td class="n">17.5%</td></tr>
+<tr><td class="n">36</td><td class="n">700</td><td class="n">4.9%</td><td class="n">19.1%</td><td class="n">18.1%</td></tr>
+</table></div>
+<p>Con el paso de los meses la esperanza de cura se apaga y la ELBE sube hacia la severidad.</p>
+
+<h3 id="c7-bt">8. Backtest de la LGD<small>Pieza por pieza</small></h3>
+<p>Defaults de 2016 y 2017: 621; cerrados a 2019, 426 (69%), de los cuales 69% son curas. Comparar la LGD observada de esos cerrados (8.4%) con la del modelo (11.1%) engaña: la muestra observada está cargada de curas. Lo correcto es validar cada pieza:</p>
+<ul>
+<li><b>P(cura)</b>: observada 48.4% frente a 51.7% (612 casos).</li>
+<li><b>Severidad</b> observada / modelo por tramo de LTV: 5.9/8.7 (64 casos), 11.8/18.0 (29), 29.4/28.9 (21), 45.5/43.5 (15). Con tan pocos casos, las diferencias son ruidosas.</li>
+<li><b>Stage 3</b> (657 abiertos en diciembre de 2015 que cerraron antes de 2020): observado / ELBE = 0.75, 0.83, 0.92, 0.97, 0.85, 1.15, 0.93 por tramo de meses; total 0.90 (S/ 8.26 millones observados frente a 9.21 millones esperados).</li>
+</ul>
+<h4>La LGD también es cíclica</h4>
+<p>Por año de default: 2003 8.6%, 2006 16.7%, 2007 20.9%, 2010 10.7%, 2019 6.8%. Sube con la caída de precios de la vivienda. Una LGD forward-looking proyectaría el valor de la garantía con el índice de precios; aquí no se hizo.</p>
+
+<h3 id="c7-precisiones">Precisiones</h3>
+<ul>
+<li>El total de episodios abiertos en $t_0=0$ de la tabla ELBE es 3 113; en la explicación oral se dijo “3103”.</li>
+<li>La ELBE se estima con episodios ya cerrados a la fecha de corte, es decir, con el mismo sesgo de selección que se advirtió antes. En esta cartera queda cerca de la verdad, pero no está garantizado (comentario mío). Lo mismo aplica, en menor grado, a P(cura).</li>
+<li>La ELBE en $t_0=0$ (12.7%) no es igual a la LGD de stage 1 y 2: la primera es un cociente de sumas ponderado por deuda y la segunda se arma por tramos de LTV con otro estimador.</li>
+<li>La tabla de stage 1 y 2 usa el LTV <b>al default</b>. Al aplicarla hay que proyectar el LTV en cada mes futuro (EAD proyectada ÷ garantía), como se hace en la clase 9.</li>
+<li>Un R² fuera de muestra sí puede ser negativo (el modelo predice peor que el promedio). Es señal de rechazo, no un error de cálculo.</li>
+<li>No pude confirmar en la norma de la SBS los plazos de castigo ni que el castigo deba tratarse como cierre de la cobranza. En esta base el castigo no la cierra.</li>
+</ul>
+
+<h3 id="c7-preguntas">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>EAD 100, se cobran 10 al mes 1 y 80 al mes 12, costos 3 en cada uno; tasa 12% anual. ¿LGD?</summary><p>Flujos netos 7 y 77. Descontados a 1% mensual: $7/1.01 + 77/1.01^{12} = 6.93 + 68.33 = 75.26$. LGD = 24.7%. Sin descontar sería 16%.</p></details>
+<details class="ejemplo"><summary>¿Por qué el promedio de LGD de los casos cerrados de 2014 subestima?</summary><p>Porque en una cohorte joven los que ya cerraron son sobre todo curas, que pierden poco; los castigos tardan y aún no aparecen.</p></details>
+<details class="ejemplo"><summary>¿Castigar un crédito significa que ya no se recupera nada?</summary><p>No. Es un movimiento contable. La venta de la garantía o de la cartera puede llegar después (en el ejemplo, seis meses después).</p></details>
+<details class="ejemplo"><summary>¿Por qué la ELBE crece con los meses en default?</summary><p>Porque quien lleva mucho tiempo en default rara vez se cura; la expectativa se acerca a la severidad del castigo.</p></details>
+<details class="ejemplo"><summary>¿Qué harías si la severidad de un tramo en el backtest se basa en 15 casos?</summary><p>Tratarla como indicio, no como prueba: ampliar la ventana, agrupar tramos o poner intervalos antes de recalibrar.</p></details>

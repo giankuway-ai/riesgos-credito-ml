@@ -1,0 +1,166 @@
+<h2 id="c10">Clase 10 — Backtesting del flujo, seguimiento, gasto y overlays</h2>
+<h3 id="c10-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c10-bt">Backtest del flujo</a></td><td>¿La provisión de hace 12 meses cubrió la pérdida que ocurrió?</td></tr>
+<tr><td><a href="#c10-lectura">Tres ratios</a></td><td>Conteo, ácido (sin LGD) y contable: separan PD de severidad.</td></tr>
+<tr><td><a href="#c10-seg">Seguimiento</a></td><td>Ventanas móviles con banda; tramos de mora y cosechas.</td></tr>
+<tr><td><a href="#c10-gasto">Gasto</a></td><td>ΔPE + castigos − recuperos + condonaciones, abierto por causa.</td></tr>
+<tr><td><a href="#c10-overlay">Overlay</a></td><td>Ajuste fuera del modelo: con evidencia, número, dueño y vencimiento.</td></tr>
+</table></div>
+<p>Hasta aquí se construyó la ECL. Ahora el modelo ya está en producción y la pregunta es si sirve. La clase usa otra base: una cartera <b>PYME sintética</b> (micro y pequeña empresa, cuota mensual, 12 a 60 meses), con fotos mensuales de 2021 a 2026. Reglas: stage 3 más de 90 días; stage 2 con PD ≥ 2.5 × origen o más de 30 días; castigo a los 180 días; LGD 80% sin garantía y 45% con garantía; PE de stage 3 = saldo × ELBE (arranca en la LGD y sube 3 puntos por mes); escenarios 50/30/20 revisados en los meses 6 y 18. A propósito, el modelo no sabe tres cosas: una desaceleración en 2025, una cosecha laxa y un evento climático en 2026.</p>
+
+<h3 id="c10-bt">1. Backtest del flujo<small>Lo que creí contra lo que pasó</small></h3>
+<p>El backtest de PD o LGD por separado (clases 6 y 7) prueba piezas. Al banco le importa la línea de dinero: me paro 12 meses atrás, miro cuánto dije que iba a perder y cuánto perdí. Se usan 12 meses (a veces 6): con ventanas largas la respuesta llega cuando la cartera ya es otra, y muy cortas casi no hay eventos.</p>
+<svg viewBox="0 0 560 90" role="img" aria-label="Línea de tiempo del backtest" style="max-width:560px;width:100%;height:auto">
+<g stroke="currentColor" fill="none"><path d="M40,45 H520"/><path d="M80,35 V55 M480,35 V55"/></g>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="80" y="75">dic-2024: PE esperada</text><text x="280" y="30">12 meses</text><text x="480" y="75">dic-2025: pérdida observada</text></g>
+</svg>
+<h4>Qué es “pérdida observada”</h4>
+<p>La pérdida definitiva solo se conoce al terminar la recuperación, que puede tardar años. Para medir a 12 meses hay que fijar una definición (decisión de gobierno):</p>
+<ul>
+<li>Lo <b>castigado</b> dentro de la ventana (se suma mes a mes; un castigo no se cura).</li>
+<li>Lo que <b>sigue en stage 3 al cierre</b> de la ventana (no cuenta lo que entró y salió por cura).</li>
+<li>Una cuenta castigada ya no puede estar en stage 3 al cierre: los dos grupos no se solapan.</li>
+</ul>
+<div class="scroll"><table><tr><th>Medida</th><th>Observado</th><th>Esperado</th><th>Responde</th></tr>
+<tr><td>Conteo</td><td>Operaciones que cayeron, netas de curas</td><td>Suma de sus PD</td><td>¿Cayeron las que esperaba?</td></tr>
+<tr><td>Ácida</td><td>Saldo castigado (con garantía ejecutada) + saldo en stage 3</td><td>PD × EAD de 12 meses, sin LGD</td><td>¿Cayeron los soles que esperaba?</td></tr>
+<tr><td>Contable</td><td>Castigo − recuperos + condonaciones + PE de stage 3</td><td>PE de 12 meses</td><td>¿Alcanzó la provisión?</td></tr></table></div>
+<p><b>Sumar PD es contar:</b> 200 clientes con PD 1 dan 200 defaults esperados; con PD distintas, la suma es el número esperado (puede ser decimal). Stage 2 se compara con su porción de 12 meses (su PE de vida no tiene contra qué compararse en un año).</p>
+<p>El saldo “sin LGD” supone perder todo: cobranza no recupera nada. Por eso la ácida no se compara contra la PE (que ya trae la LGD).</p>
+
+<h3 id="c10-lectura">2. Leer los ratios<small>Primero la convención</small></h3>
+<div class="formula">$$\text{ratio}=\frac{\text{pérdida observada}}{\text{pérdida esperada}}$$</div>
+<p>Con esta definición, <b>menor que 1 es cobertura</b> (se esperaba más de lo que pasó) y mayor que 1 es insuficiencia. Muchos bancos usan el inverso (esperado / observado), donde bueno es mayor que 1: es lo mismo volteado; lo que hay que preguntar siempre es qué está arriba. Se tolera una banda (la clase: 0.8 a 1.2, verde; hasta 0.7–1.3, ámbar; fuera, rojo), que normalmente define finanzas, porque mueve el gasto. La preferencia suele ser sobreprovisionar levemente.</p>
+<div class="scroll"><table><tr><th>Cartera dic-2024</th><th class="n">Esperados</th><th class="n">Observados</th><th class="n">Ratio conteo</th><th class="n">Ratio ácido</th><th class="n">Ratio contable</th></tr>
+<tr><td>Stage 1</td><td class="n">201.7</td><td class="n">272</td><td class="n">1.35</td><td class="n">1.45</td><td class="n">2.01</td></tr>
+<tr><td>Stage 2</td><td class="n">149.2</td><td class="n">141</td><td class="n">0.94</td><td class="n">1.03</td><td class="n">1.25</td></tr>
+<tr><td>Stage 3</td><td class="n">—</td><td class="n">103</td><td class="n">—</td><td class="n">0.85</td><td class="n">0.91</td></tr>
+<tr><td>Stage 1 + 2</td><td class="n">350.9</td><td class="n">413</td><td class="n">1.18</td><td class="n">1.25</td><td class="n">1.63</td></tr></table></div>
+<h4>El diagnóstico</h4>
+<div class="scroll"><table><tr><th>Ácido</th><th>Contable</th><th>Dónde está el problema</th></tr>
+<tr><td>≈ 1</td><td>≈ 1</td><td>En ningún lado</td></tr>
+<tr><td>≈ 1</td><td>&gt; 1</td><td>Severidad: LGD baja, o recuperos que llegan después de la ventana</td></tr>
+<tr><td>&gt; 1</td><td>&gt; 1</td><td>PD (o EAD): cayeron más de los esperados</td></tr></table></div>
+<p>Aquí stage 1 falla en PD (desaceleración y cosecha laxa); stage 2 acierta en PD pero no en severidad; stage 3 está bien (algunas se curaron). Si el ácido está por encima del conteo, cayeron operaciones más grandes que el promedio.</p>
+<h4>¿Severidad o timing?</h4>
+<p>Castigos de 2025 (306 sin garantía, 83 con garantía). Severidad sobre la deuda al castigar:</p>
+<div class="scroll"><table><tr><th></th><th class="n">LGD del modelo</th><th class="n">Al castigar</th><th class="n">Con recuperos hasta dic-2025</th><th class="n">Con recuperos hasta dic-2026</th></tr>
+<tr><td>Sin garantía</td><td class="n">80%</td><td class="n">100.0%</td><td class="n">94.3%</td><td class="n">88.6%</td></tr>
+<tr><td>Con garantía</td><td class="n">45%</td><td class="n">52.9%</td><td class="n">51.8%</td><td class="n">50.7%</td></tr></table></div>
+<p>Parte de la brecha es tiempo (los recuperos llegan después) pero la severidad sigue por encima del modelo: <b>la LGD está baja</b> y hay que recalibrar. Para sostener que es solo timing hay que demostrar con datos que hay recuperos relevantes después de los 12 meses.</p>
+<div class="caja"><b class="t">Antes de producción</b><p>No hace falta esperar un año para saber si el modelo sirve: se corre hacia atrás (se calcula la provisión que habría dado en fechas pasadas) y se backtestea el flujo. Un modelo con métricas de PD bonitas puede fallar aquí, y entonces se vuelve a los parámetros.</p></div>
+
+<h3 id="c10-seg">3. Seguimiento<small>Mes a mes, tramos y cosechas</small></h3>
+<h4>Ventanas móviles</h4>
+<div class="scroll"><table><tr><th>Cierre de inicio</th><th class="n">Conteo</th><th class="n">Ácido</th><th class="n">Contable</th><th>Semáforo (contable)</th></tr>
+<tr><td>dic-2024</td><td class="n">1.18</td><td class="n">1.25</td><td class="n">1.63</td><td>rojo</td></tr>
+<tr><td>mar-2025</td><td class="n">1.24</td><td class="n">1.30</td><td class="n">1.71</td><td>rojo</td></tr>
+<tr><td>jun-2025 (revisión de escenarios)</td><td class="n">0.96</td><td class="n">1.05</td><td class="n">1.36</td><td>rojo</td></tr>
+<tr><td>set-2025</td><td class="n">0.86</td><td class="n">0.93</td><td class="n">1.23</td><td>ámbar</td></tr>
+<tr><td>dic-2025</td><td class="n">0.83</td><td class="n">0.95</td><td class="n">1.21</td><td>ámbar</td></tr></table></div>
+<p>Los escenarios no se cambian cada mes (típicamente cada 3 o 6). Cuando se revisan, la PE de la <b>misma</b> cartera salta. Aquí la revisión de junio devolvió el ácido a la banda, pero el contable quedó 25–35% por encima del ácido en todas las ventanas: eso no es PD, es severidad.</p>
+<h4>Tramos de mora</h4>
+<p>Al cierre de dic-2025: cartera total S/ 339.5 millones, PE S/ 12.3 millones (3.6%).</p>
+<div class="scroll"><table><tr><th>Días de atraso</th><th>Categoría SBS (minorista)</th><th class="n">Saldo (millones)</th><th class="n">Cobertura</th><th>Stage</th></tr>
+<tr><td>0</td><td>Normal</td><td class="n">314.1</td><td class="n">1.2%</td><td>1</td></tr>
+<tr><td>1–8</td><td>Normal</td><td class="n">7.0</td><td class="n">11.7%</td><td>2</td></tr>
+<tr><td>9–30</td><td>CPP</td><td class="n">5.5</td><td class="n">12.4%</td><td>2</td></tr>
+<tr><td>31–60</td><td>Deficiente</td><td class="n">4.5</td><td class="n">29.7%</td><td>2</td></tr>
+<tr><td>61–90</td><td>Dudoso</td><td class="n">3.1</td><td class="n">56.2%</td><td>2</td></tr>
+<tr><td>91–120</td><td>Dudoso</td><td class="n">2.0</td><td class="n">75.9%</td><td>3</td></tr>
+<tr><td>121–180</td><td>Pérdida</td><td class="n">3.3</td><td class="n">74–77%</td><td>3</td></tr></table></div>
+<p>Con un día de atraso casi todo ya es stage 2 (el modelo de comportamiento sube mucho la PD), así que el backstop de 30 días casi no actúa. Los dos saltos grandes: de 0 a 1–8 (pasa a vida completa) y de 61–90 a 91–120 (pasa a saldo × ELBE).</p>
+<h4>Cosechas</h4>
+<p>Una <b>cosecha</b> (<i>vintage</i>) es el grupo desembolsado en un mismo periodo. Se comparan a la misma edad (MOB, meses desde el desembolso).</p>
+<div class="scroll"><table><tr><th>Cosecha</th><th class="n">Mora 30+ a 12 meses</th><th class="n">Mora 30+ a 24</th><th class="n">Pérdida acumulada a 24</th></tr>
+<tr><td>2022T4</td><td class="n">3.1%</td><td class="n">3.2%</td><td class="n">1.81%</td></tr>
+<tr><td>2023T2</td><td class="n">2.6%</td><td class="n">4.9%</td><td class="n">1.69%</td></tr>
+<tr><td>2023T4</td><td class="n">8.5%</td><td class="n">9.1%</td><td class="n">4.70%</td></tr>
+<tr><td>2024T1</td><td class="n">7.6%</td><td class="n">12.1%</td><td class="n">5.39%</td></tr>
+<tr><td>2024T2</td><td class="n">3.1%</td><td class="n">3.9%</td><td class="n">2.01%</td></tr></table></div>
+<p>En la foto de la cartera las cosechas malas se diluyen; solo saltan al compararlas a la misma edad. Disparan revisar la política de admisión y, mientras no se recalibre, discutir un overlay. La política de desembolso cambia seguido, y por eso los modelos se reajustan a menudo.</p>
+
+<h3 id="c10-gasto">4. El gasto de provisiones<small>Explicar la variación</small></h3>
+<p>El <b>stock</b> es la PE de un cierre; el <b>gasto</b> es lo que pega en el estado de resultados:</p>
+<div class="formula">$$\text{gasto bruto}=PE_t-PE_{t-1}+\text{castigos}_t,\qquad \text{gasto neto}=\text{gasto bruto}-\text{recuperos}+\text{condonaciones}$$</div>
+<p><b>Por qué se suman los castigos.</b> Al castigar, la operación sale de la cartera y su provisión desaparece, lo que parecería un ingreso. Pero el castigo consume la provisión; el gasto es solo lo que <b>faltaba</b> para el 100%.</p>
+<div class="ejemplo"><b class="t">Cancelado vs castigado</b>
+<p>Dos créditos, cada uno con provisión 1 000. El cancelado paga todo: gasto = −1 000 (se <b>libera</b>). El castigado debe 1 500: gasto = (0 − 1 000) + 1 500 = <b>+500</b>. Cancelado y castigado salen igual de la cartera, pero uno es buena noticia y el otro no.</p></div>
+<p>El gasto no lo generan solo las cuentas vivas hoy, sino la <b>unión</b> de las vivas el mes anterior y este:</p>
+<svg viewBox="0 0 520 150" role="img" aria-label="Diagrama de cartera en t menos 1 y t" style="max-width:520px;width:100%;height:auto">
+<g fill="none" stroke="currentColor"><circle cx="200" cy="75" r="65"/><circle cx="310" cy="75" r="65"/></g>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="165" y="70">cancelados</text><text x="165" y="86">castigados</text><text x="255" y="79">siguen</text><text x="345" y="79">desembolsos</text><text x="120" y="145">cartera en t−1</text><text x="390" y="145">cartera en t</text></g>
+</svg>
+<h4>La apertura por causa</h4>
+<p>Cada operación se clasifica en un solo orden: desembolsos; cancelaciones; castigos (uso de la provisión); en el mismo stage, amortización y cambio de riesgo (en stage 3, “sigue en S3, sube la ELBE”); migraciones 1→2 y 2→3; curas; efecto macro; overlay. La suma cuadra exactamente con ΔPE.</p>
+<div class="scroll"><table><tr><th>Miles de soles</th><th class="n">2025</th><th class="n">2026</th></tr>
+<tr><td>PE inicial</td><td class="n">9 334</td><td class="n">12 849</td></tr>
+<tr><td>Desembolsos</td><td class="n">2 836</td><td class="n">2 650</td></tr>
+<tr><td>Cancelaciones</td><td class="n">−493</td><td class="n">−558</td></tr>
+<tr><td>Castigos (uso)</td><td class="n">−10 647</td><td class="n">−10 823</td></tr>
+<tr><td>Amortización</td><td class="n">−2 164</td><td class="n">−2 288</td></tr>
+<tr><td>Cambio de riesgo S1 / S2</td><td class="n">−532 / 11 777</td><td class="n">−561 / 10 365</td></tr>
+<tr><td>Sigue en S3</td><td class="n">1 335</td><td class="n">1 322</td></tr>
+<tr><td>Migración 1→2 / 2→3</td><td class="n">11 083 / 3 896</td><td class="n">9 259 / 3 340</td></tr>
+<tr><td>Curas 2→1 / 3→1 o 2</td><td class="n">−12 852 / −2 246</td><td class="n">−12 999 / −1 906</td></tr>
+<tr><td>Macro</td><td class="n">1 018</td><td class="n">−845</td></tr>
+<tr><td>Overlay</td><td class="n">503</td><td class="n">−503</td></tr>
+<tr><td>PE final</td><td class="n">12 849</td><td class="n">9 303</td></tr>
+<tr><td>Castigos</td><td class="n">11 259</td><td class="n">11 379</td></tr>
+<tr><td>Gasto bruto</td><td class="n">14 774</td><td class="n">7 833</td></tr>
+<tr><td>Recuperos / condonaciones</td><td class="n">892 / 270</td><td class="n">1 250 / 215</td></tr>
+<tr><td><b>Gasto neto</b></td><td class="n"><b>14 152</b></td><td class="n"><b>6 799</b></td></tr></table></div>
+<ul>
+<li><b>Costo de riesgo</b> = gasto neto ÷ saldo promedio: 4.23% en 2025, 2.01% en 2026.</li>
+<li>Migraciones y curas son lo más grande y casi se compensan: en PYME muchas operaciones se atrasan y vuelven (ruido que un período de prueba reduce).</li>
+<li>La macro solo aparece en los meses en que cambian los escenarios.</li>
+<li>“La cartera creció” no es una explicación: hay que abrirlo por causa. Si la cartera crece 20%, un gasto que crece más que eso se pregunta.</li>
+<li>En stage 3, lo único que se mueve es la ELBE (PD = 1 y saldo quieto). Explicar ese renglón exige entender la ELBE (clase 7).</li>
+</ul>
+
+<h3 id="c10-overlay">5. Overlays y gobernanza<small>Lo que el modelo no ve</small></h3>
+<div class="scroll"><table><tr><th></th><th>Provisión voluntaria</th><th>Overlay</th></tr>
+<tr><td>Marco</td><td>Regulatorio (genéricas voluntarias SBS)</td><td>NIIF 9: parte de la ECL</td></tr>
+<tr><td>Motivo</td><td>Prudencia, apetito de riesgo, capital</td><td>Corrige una limitación del modelo</td></tr>
+<tr><td>Exige</td><td>Decisión de gerencia</td><td>Evidencia, cuantificación y vigencia</td></tr></table></div>
+<p>NIIF 9 pide una estimación insesgada, ponderada por probabilidad y con información razonable y sustentable (5.5.17). Provisionar “por si acaso” es sesgo (reservas ocultas que luego se liberan para mejorar resultados).</p>
+<div class="ficha">
+<div><b>IMA (in-model adjustment)</b>Se cambia un insumo o parámetro dentro del modelo. Ej.: la revisión de escenarios de junio.</div>
+<div><b>PMA (post-model adjustment)</b>Ajuste sobre el resultado; término paraguas. Ej.: subir la LGD sin garantía hasta recalibrar.</div>
+<div><b>Overlay</b>Casi sinónimo de PMA; a veces reservado a ajustes de cartera de arriba hacia abajo. Ej.: el evento climático.</div>
+</div>
+<p>Lo que un modelo no ve: eventos sin precedente, riesgos concentrados que las variables agregadas diluyen (PBI nacional frente a un choque regional), cambios aún fuera de los datos (nueva política, producto, reprogramaciones) y limitaciones conocidas sin recalibrar. Para justificar un ajuste hay que demostrar tres cosas: <b>que el riesgo existe, que el modelo no lo captura y cuánto vale</b>.</p>
+<h4>El overlay del curso, paso a paso</h4>
+<p>En dic-2025 se alerta un evento climático en el norte para marzo–agosto 2026.</p>
+<ol>
+<li>Segmento: agro y pesca del norte en stage 1 y 2 (707 operaciones, 43 ya en stage 2, saldo S/ 25.6 millones).</li>
+<li>Todo el segmento pasa a stage 2 (evaluación colectiva, B5.5.1–B5.5.6): la PE va de 620 564 a 886 968 de toda la vida.</li>
+<li>Escenarios del evento: débil 40% (PD × 1.5), moderado 40% (× 2.5), fuerte 20% (× 4.0); multiplicador ponderado 2.4.</li>
+<li>Se estresa solo la parte de la PE de las que están al día que cae antes de que termine el evento (168 762).</li>
+</ol>
+<div class="formula">$$PE_{estrés}=886\,968+(2.4-1)\times168\,762 = 1\,123\,235\qquad \text{Overlay}=1\,123\,235-620\,564=502\,671$$</div>
+<p>De los 502 671: 266 404 por pasar a stage 2 y 236 267 por el estrés de PD. Se <b>recalcula cada cierre</b> (baja porque quienes caen ya entran al modelo como stage 3 o castigo y porque queda menos evento) y vence en ago-2026. Liberarlo también lo decide el comité, con la misma documentación.</p>
+<p><b>Backtest del overlay:</b> sin él el segmento sale cerca de 2; con él cerca de 1. Pero la referencia no es 1 sino el ratio del resto de la cartera en la misma ventana (que también sale arriba de 1 por la LGD): el exceso atribuible al evento es la diferencia.</p>
+<h4>Metodología típica para un evento</h4>
+<p>Mapear la cartera expuesta → buscar análogos históricos (por ejemplo, eventos de El Niño de 2017 y 2023) comparando expuestos contra un grupo de control → escenarios ponderados de magnitud → aplicar (PD, paso colectivo a stage 2, o recorte de garantía en la LGD) → tratar las reprogramaciones (aunque el regulador permita no reclasificar, en NIIF 9 siguen siendo indicio de aumento de riesgo) → consumir el overlay a medida que el deterioro entra al modelo.</p>
+<h4>Gobernanza</h4>
+<p>Quien propone no aprueba: <b>riesgos/modelos</b> cuantifica → <b>validación</b> revisa método y número → <b>comité de provisiones</b> aprueba y pone vigencia → <b>contabilidad</b> registra → <b>auditoría</b> revisa evidencia y trazabilidad. El memo debe tener: el riesgo y su evidencia; por qué el modelo no lo captura; segmento; cuantificación con escenarios y rangos; vigencia y disparador para revertirlo; cómo entra en la próxima recalibración; backtest contra lo realizado; quién aprobó y cuándo.</p>
+<div class="caja ojo"><b class="t">Señales de alerta</b><p>(1) El overlay que no se va: si se repite cada año, el modelo está mal. (2) Usar como sustento mantener un cociente entre la provisión regulatoria y la NIIF 9: es manejo de resultados. (3) El “por si acaso” disfrazado. Un colchón por encima de la ECL, si se quiere, va a patrimonio, no al gasto.</p></div>
+
+<h3 id="c10-precisiones">Precisiones</h3>
+<ul>
+<li>Los 90 días no obligan: son una presunción <b>refutable</b> (B5.5.37), no irrefutable. Lo que NIIF 9 pide es consistencia con la definición de default que el banco usa en su gestión.</li>
+<li>El multiplicar por 2.4 la PE de la ventana es una aproximación: no recalcula la supervivencia ni acota la PD (con × 4 una PD alta podría pasar de 100%). Conviene verificarlo cuenta a cuenta si se usa en serio (comentario mío).</li>
+<li>En el notebook la columna “LGD del modelo” sale vacía (NaN), probablemente por la codificación de caracteres al leer los supuestos; los valores correctos son 80% y 45% (archivo de supuestos).</li>
+<li>La transcripción disponible se corta durante la explicación del gasto. Tramos de mora, cosechas, overlay y gobernanza vienen de las diapositivas, el notebook y el Excel.</li>
+<li>La cartera es sintética: las magnitudes ilustran el método. La metodología del overlay presentada es una “típica”, no la de un banco en particular.</li>
+</ul>
+
+<h3 id="c10-preguntas">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Esperado 100, observado 90. ¿Ratio y lectura con observado/esperado?</summary><p>0.9: la provisión cubrió. Con la definición inversa sería 1.11, mismo significado.</p></details>
+<details class="ejemplo"><summary>Ácido 1.0 y contable 1.4. ¿Qué revisas?</summary><p>La severidad (LGD o recuperos que llegan después), no la PD.</p></details>
+<details class="ejemplo"><summary>PE inicial 1 000, PE final 900, castigos 200, recuperos 30. ¿Gasto neto?</summary><p>900 − 1 000 + 200 − 30 = 70: la PE baja pero igual hubo gasto.</p></details>
+<details class="ejemplo"><summary>¿Cuándo un overlay deja de ser legítimo?</summary><p>Cuando no hay riesgo concreto medido, no tiene vencimiento, se repite cada año o se calibra para lograr un resultado contable.</p></details>
+<details class="ejemplo"><summary>¿Por qué comparar el segmento del overlay contra el resto de la cartera y no contra 1?</summary><p>Porque toda la cartera tiene un sesgo (LGD baja); solo lo que excede a ese nivel se le puede atribuir al evento.</p></details>

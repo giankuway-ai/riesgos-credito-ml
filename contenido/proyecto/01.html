@@ -1,0 +1,137 @@
+<h2 id="c1">Clase 1 — Del problema al diseño: target, ventanas, exclusiones y ciclo de modelos</h2>
+
+<h3 id="c1-hoja">Hoja resumen del módulo</h3>
+<p>El módulo construye, de punta a punta, un <b>scorecard de admisión</b> para préstamos de consumo (crédito en efectivo): un modelo que, al momento de la solicitud, estima la probabilidad de que el cliente caiga en default.</p>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#c1-default">Definición de default</a></td><td>Tres decisiones: horizonte, días de atraso y unidad (producto o cliente).</td></tr>
+<tr><td><a href="#c1-tipos">Tipos de modelo</a></td><td>Preaprobación, admisión, proforma, comportamiento, cobranza: cambia cuándo se usan y con qué información.</td></tr>
+<tr><td><a href="#c1-muestras">Muestras y exclusiones</a></td><td>Ventana estable, train/test/out-of-time, fuera lo que hace trampa.</td></tr>
+<tr><td><a href="#c1-fuga">Fuga de información</a></td><td>Ninguna variable puede usar el futuro respecto de la solicitud.</td></tr>
+<tr><td><a href="#c2-woe">WOE y transformación</a></td><td>Cada variable se convierte a una escala de log-odds, suave y monótona.</td></tr>
+<tr><td><a href="#c3-familias">Selección de variables</a></td><td>Poder individual, llenado y familias correlacionadas.</td></tr>
+<tr><td><a href="#c3-logit">Regresión logística</a></td><td>El modelo interpretable de referencia.</td></tr>
+<tr><td><a href="#c4-boosting">LightGBM y SHAP</a></td><td>El retador: árboles en secuencia, explicado con SHAP.</td></tr>
+<tr><td><a href="#c5-bayes">Optimización bayesiana</a></td><td>Buscar hiperparámetros usando lo aprendido en intentos previos.</td></tr>
+<tr><td><a href="#c5-metricas">Validación</a></td><td>Discriminación (Gini, KS), explicación local (LIME) y calibración (Brier, ventiles).</td></tr>
+</table></div>
+
+<svg viewBox="0 0 720 90" width="100%" role="img" aria-label="Flujo del proyecto" font-size="12" fill="currentColor">
+<g stroke="currentColor" fill="none"><rect x="5" y="25" width="100" height="40" rx="6"/><rect x="128" y="25" width="100" height="40" rx="6"/><rect x="251" y="25" width="100" height="40" rx="6"/><rect x="374" y="25" width="100" height="40" rx="6"/><rect x="497" y="25" width="100" height="40" rx="6"/><rect x="620" y="25" width="95" height="40" rx="6"/><path d="M105 45h23M228 45h23M351 45h23M474 45h23M597 45h23"/></g>
+<g text-anchor="middle"><text x="55" y="49">Target</text><text x="178" y="49">Muestras</text><text x="301" y="49">Variables</text><text x="424" y="49">Modelos</text><text x="547" y="49">Validación</text><text x="667" y="49">Monitoreo</text></g>
+</svg>
+<p>El monitoreo (incluido uno georreferenciado) se anunció como parte del proyecto, pero no aparece desarrollado en las fuentes disponibles.</p>
+
+<h3 id="c1-problema">1. Qué problema resuelve un scorecard de admisión<small>Decidir hoy sobre algo que se sabrá en un año</small></h3>
+<p>Cuando llega una solicitud, el banco no sabe si el cliente pagará. Lo que sí tiene son miles de créditos antiguos de los que ya conoce el resultado. El <b>modelo supervisado</b> aprende de esos créditos la relación entre lo que se sabía <i>al solicitar</i> (las variables, $X$) y lo que pasó <i>después</i> (el <b>target</b>, $y$: 1 si cayó en default, 0 si no). La salida es una <b>PD</b> (probabilidad de default) o un puntaje equivalente.</p>
+<div class="formula">$$\underbrace{X_i \text{ conocidas al solicitar }(t_0)}_{\text{lo que ve el modelo}}\;\longrightarrow\;\underbrace{y_i=\text{default en }(t_0,\;t_0+H]}_{\text{lo que predice}}$$</div>
+<p>$i$ es el crédito, $t_0$ la fecha de la solicitud y $H$ el horizonte de desempeño. Todo lo que sigue consiste en definir bien las dos mitades de esa flecha y no mezclarlas.</p>
+
+<h3 id="c1-default">2. Definir el default<small>La decisión que más condiciona todo lo demás</small></h3>
+<p>"Caer en default" no viene dado: se define. La definición tiene tres dimensiones.</p>
+<div class="ficha">
+<div><b>Horizonte</b>¿Cuánto tiempo observo al crédito?</div>
+<div><b>Días de atraso</b>¿Cuánto atraso cuenta como "malo"?</div>
+<div><b>Unidad</b>¿Miro el producto o todo el cliente?</div>
+</div>
+
+<h4>2.1 Horizonte de desempeño</h4>
+<p>Lo habitual es <b>12 meses</b>, relacionado con el plazo del producto. Un horizonte muy corto tiene dos defectos:</p>
+<ul>
+<li>La primera cuota vence recién hacia el día 30. Con un horizonte de 2 meses, el primer mes no puede producir atraso: se desperdicia.</li>
+<li>Quien no paga nada desde el inicio suele ser un caso de <b>fraude</b> o de falta de voluntad de pago. El riesgo de crédito propiamente dicho mezcla <i>voluntad</i> y <i>capacidad</i> de pago, y la pérdida de capacidad (desempleo, caída de ingresos) tarda en aparecer.</li>
+</ul>
+<p>Cuidado con la notación: en algunas áreas la "maduración 0" es el primer mes (0 a 30 días). Si se cuenta de 0 a 12 sin atención se toman 13 meses.</p>
+
+<h4>2.2 Días de atraso</h4>
+<p>El estándar de la práctica en este tipo de modelo es <b>60 días</b> (a veces 90). Umbrales cortos como 8 días capturan olvidos y flujos de caja irregulares (por ejemplo, microempresas) más que incapacidad de pago; en un crédito de cuota única el atraso corto significa otra cosa. Indicadores tempranos (8 días en 2 o 3 meses, 1 día en 1 mes) sirven para <b>monitorear</b> experimentos o productos nuevos y suelen anticipar la dinámica de la provisión, pero no se usan para construir el modelo.</p>
+
+<h4>¿60 o 90?</h4>
+<p>Una herramienta es el <b>roll rate</b>: de los créditos que llegaron a $k$ días de atraso, ¿qué fracción sigue empeorando? Cuanto más alto, más "sin retorno" es ese tramo. En un ejemplo discutido en clase se citó 73% en 60 días y 81% en 90.</p>
+<ul>
+<li>A favor de <b>60</b>: es más conservador (no deja como "buenos" a morosos de 2 meses), produce <b>más eventos</b> (valioso cuando el default es poco frecuente) y es la costumbre del sector. Una alternativa es sacar de la muestra un grupo <b>indeterminado</b> (ni bueno ni malo).</li>
+<li>Prueba empírica: entrenar un modelo ingenuo con target a 60 y otro a 90, y evaluar <b>ambos</b> sobre la misma muestra independiente (out-of-time) etiquetada a 90. Se comparan el Gini y las variables que dominan (con SHAP, clase 4). Si son similares, se elige 60.</li>
+</ul>
+<div class="caja"><b class="t">Por qué evaluar ambos contra la misma etiqueta</b><p>Un Gini contra "60 días" y otro contra "90 días" no son comparables: miden tareas distintas. Fijando la etiqueta de evaluación, la única diferencia es con qué se entrenó.</p></div>
+
+<h4>2.3 Unidad: producto o cliente</h4>
+<p>Si las causas del default afectan a todos los productos de la persona (pierde el empleo), la visión <b>cliente</b> tiene sentido. Si cada producto tiene una dinámica propia, la visión <b>producto</b>. Una hipoteca y una tarjeta sufren la misma causa con distinta intensidad: la gente suele defender primero la casa.</p>
+
+<h4>2.4 Bloqueos y refinanciados</h4>
+<p>La definición de "malo" puede incluir marcas como refinanciado, reestructurado o cobranza judicial, que en general acompañan a los días de atraso. Caso especial: quien pide refinanciar <b>sin estar atrasado</b> está avisando que no puede pagar según lo pactado; corresponde contarlo en el default (suelen ser pocos casos, pero pueden mover la tasa). En Perú se usa además la clasificación de la SBS porque los días de atraso reportados en el sistema (RCC) pueden no ser confiables.</p>
+
+<h3 id="c1-tipos">3. Tipos de modelo a lo largo del ciclo del cliente<small>El mismo banco, distintas preguntas</small></h3>
+<div class="scroll"><table>
+<tr><th>Modelo</th><th>Cuándo actúa</th><th>Información típica</th><th>Uso</th></tr>
+<tr><td>Preaprobación</td><td>Antes de que el cliente pida</td><td>Buró, datos internos</td><td>Armar campañas</td></tr>
+<tr><td><b>Admisión</b> (el del proyecto)</td><td>Al solicitar</td><td>Solicitud + buró + historial</td><td>Aprobar o rechazar</td></tr>
+<tr><td>Proforma</td><td>Con la oferta armada</td><td>Lo anterior + monto, plazo, tasa</td><td>PD dinámica según la oferta</td></tr>
+<tr><td>Comportamiento</td><td>Con el crédito vivo</td><td>Pagos propios (atraso, uso)</td><td>Provisiones NIIF 9, subir o bajar líneas</td></tr>
+<tr><td>Cobranza</td><td>Desde los primeros atrasos</td><td>Atraso, contacto, pagos</td><td>Priorizar gestión (capacidad × voluntad)</td></tr>
+<tr><td>Estimador de ingresos</td><td>Admisión</td><td>Señales indirectas</td><td>Capacidad de pago; se evalúa por tramos de tolerancia</td></tr>
+<tr><td>Segmentación</td><td>Cartera</td><td>Provisión / saldo</td><td>Agrupar; suele ser redundante con la PD (bastaría cortar el score en tramos)</td></tr>
+</table></div>
+
+<h4>El problema del modelo proforma: endogeneidad</h4>
+<p>La <b>tasa</b> se fija usando la PD (además de la pérdida y el prepago). Si luego la tasa entra como variable, el modelo "predice" el riesgo mirando la opinión previa del banco sobre ese riesgo, y puede concentrar gran parte del peso en ella (se mencionó 40% a 70%). En producción se forma un círculo: PD → condiciones → tasa → PD. La sospecha de que ese peso se degrada en el monitoreo es una hipótesis del curso, no algo demostrado.</p>
+
+<h4>Cuándo pasar del modelo de admisión al de comportamiento</h4>
+<p>Se calcula, por antigüedad del crédito (meses en cartera), el Gini del score de admisión y el del modelo de comportamiento. El primero decae porque su información envejece; el segundo sube porque acumula historia propia. Se cambia donde se cruzan (típicamente a los 3 o 6 meses).</p>
+<svg viewBox="0 0 420 170" width="100%" style="max-width:460px" role="img" aria-label="Cruce de Gini" font-size="12" fill="currentColor">
+<path d="M40 10V140H400" fill="none" stroke="currentColor"/>
+<path d="M50 40C150 55 250 95 390 110" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M50 125C150 90 250 55 390 35" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M205 20V140" stroke="currentColor" stroke-dasharray="2 4"/>
+<text x="55" y="32">admisión</text><text x="300" y="28">comportamiento</text><text x="210" y="155" text-anchor="middle">meses en cartera (esquema ilustrativo)</text><text x="14" y="80" transform="rotate(-90 14 80)">Gini</text>
+</svg>
+
+<h4>¿Un modelo o varios segmentos?</h4>
+<p>Ejemplo: persona natural contra jurídica. Tres criterios, de peor a mejor:</p>
+<ol>
+<li>Criterio de negocio ("son distintos").</li>
+<li>Prueba de proporciones sobre las tasas de default. Que el <i>nivel</i> difiera no obliga a tener otro modelo: el nivel lo corrige una variable de segmento.</li>
+<li>Entrenar modelos ingenuos global y por segmento y comparar qué variables dominan (por ejemplo, las 5 primeras). Si cambian, las <i>relaciones</i> son distintas y se justifica separar. Además el segmento debe ser material, estable en el tiempo y sus tasas no deberían cruzarse.</li>
+</ol>
+
+<h3 id="c1-muestras">4. Ventanas, muestras y exclusiones<small>Diseñar el experimento antes de modelar</small></h3>
+<h4>4.1 Ventana de observación</h4>
+<p>Es el periodo de solicitudes que se usan para construir. Se prefiere un tramo con <b>tasa de default estable</b> (sin tendencia). Si hay tendencia o cambia la mezcla de la población (por ejemplo, la edad), los <b>árboles</b> se degradan más: predicen una constante por hoja y sus cortes quedan desfasados. La logística, con un coeficiente continuo, extrapola algo mejor, pero no es inmune.</p>
+
+<h4>4.2 Ventana de desempeño y madurez</h4>
+<p>Un crédito solo sirve para entrenar si ya pasó su horizonte completo: está <b>maduro</b>. Un crédito de hace 3 meses todavía no puede ser "bueno".</p>
+<svg viewBox="0 0 480 120" width="100%" style="max-width:520px" role="img" aria-label="Cosechas y madurez" font-size="12" fill="currentColor">
+<path d="M30 95H460" stroke="currentColor"/>
+<g stroke="currentColor" stroke-width="7"><path d="M40 25h180"/><path d="M90 48h180"/></g>
+<path d="M230 70h180" stroke="currentColor" stroke-width="7" stroke-opacity=".3"/>
+<path d="M330 10V100" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="330" y="112" text-anchor="middle">hoy</text><text x="40" y="17">cosecha antigua: madura</text><text x="90" y="62">madura</text><text x="230" y="87">reciente: aún sin resultado</text>
+</svg>
+
+<h4>4.3 Train, test y out-of-time</h4>
+<ul>
+<li><b>Train</b>: se ajusta todo (cortes, transformaciones, coeficientes).</li>
+<li><b>Test</b>: muestra del mismo periodo (o cercano) que no se usó para ajustar; detecta sobreajuste.</li>
+<li><b>Out-of-time (OOT)</b>: periodo posterior. Es la más importante, porque en producción el modelo siempre predice el futuro.</li>
+</ul>
+
+<h4>4.4 Exclusiones</h4>
+<p>Se sacan los casos que no representan la decisión normal: excepciones de política, pilotos, errores operativos y créditos que se desembolsaron <b>a clientes ya atrasados</b> ("default en la foto"). Estos últimos son facilísimos de predecir e <b>inflan el Gini</b> sin mérito. Si el negocio los admite, mejor segmentar por atraso en la originación.</p>
+
+<h3 id="c1-fuga">5. Fuga de información<small>El modelo que solo funciona en el laboratorio</small></h3>
+<p>Hay <b>fuga</b> (<i>leakage</i>) cuando en el desarrollo el modelo usa algo que al decidir no habría estado disponible. El ejemplo sutil: codificar la zona con la <b>tasa de default de la zona</b> calculada con toda la base. Para una solicitud de enero, esa tasa incluye lo que pasó en junio, y hasta su propio resultado.</p>
+<div class="ejemplo"><b class="t">Ejemplo ilustrativo</b><p>Una zona rara tiene 2 créditos y uno cayó. La codificación "tasa de la zona" vale 50% para ambos: la variable del que cayó contiene un pedazo de su propio $y$. En train parece muy predictiva; en producción no lo es.</p></div>
+<p>En implementación la tasa usa el pasado, pero en desarrollo usó el futuro: el síntoma es que las variables <b>pierden discriminación poco a poco</b> en el monitoreo, algo que un OOT corto puede no mostrar. Remedios: codificar solo con información anterior a cada solicitud, usar variables indicadoras (one-hot) o las <i>ordered target statistics</i> de CatBoost (cada fila se codifica con las filas "anteriores" en un orden aleatorio).</p>
+
+<h3 id="c1-prec">Precisiones</h3>
+<ul>
+<li>El orden de magnitud de los roll rates (73% y 81%) es un ejemplo oral, no la cartera del proyecto (la del proyecto se calcula en la clase 2).</li>
+<li>Sobre los refinanciamientos sin atraso, el audio no deja claro en qué dirección cambió la tasa en el caso citado; lo razonable es que incluirlos como malos la <b>suba</b>.</li>
+<li>El diagrama de cruce de Gini y el ejemplo de la zona con 2 créditos son ilustraciones agregadas aquí.</li>
+</ul>
+
+<h3 id="c1-preg">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>¿Por qué un default "1+ día en 2 meses" no sirve para un modelo de admisión de préstamos?</summary><p>La primera cuota vence hacia el día 30, el horizonte casi no deja observar, y capturaría sobre todo olvidos y fraude, no incapacidad de pago.</p></details>
+<details class="ejemplo"><summary>Modelo A se entrena con 60 días y B con 90. ¿Cómo los comparas?</summary><p>Ambos sobre la misma muestra OOT y con la misma etiqueta (90 días), mirando Gini y variables principales.</p></details>
+<details class="ejemplo"><summary>Dos segmentos tienen tasas de default de 3% y 9%. ¿Necesitan modelos separados?</summary><p>No necesariamente. El nivel lo recoge una variable de segmento; se separa si las relaciones (variables relevantes y su efecto) son distintas y el segmento es material y estable.</p></details>
+<details class="ejemplo"><summary>¿Por qué excluir a quienes ya estaban atrasados al desembolso?</summary><p>Porque inflan la discriminación con casos triviales que no representan la decisión de admisión normal.</p></details>
+<details class="ejemplo"><summary>¿Qué síntoma delata una fuga por codificación con la tasa futura?</summary><p>Muy buen desempeño en desarrollo y caída gradual de la discriminación de esa variable en producción.</p></details>

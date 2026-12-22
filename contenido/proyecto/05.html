@@ -1,0 +1,128 @@
+<h2 id="c5">Clase 5 — Optimización bayesiana, comparación de modelos, LIME y calibración</h2>
+<p>La clase 4 usó una búsqueda "inteligente" como caja negra. Aquí se abre, y luego se decide cuánto confiar en cada modelo.</p>
+
+<h3 id="c5-grad">1. Dos mundos de optimización<small>Con gradiente y sin gradiente</small></h3>
+<h4>Parámetros: hay gradiente</h4>
+<p>Si la función es derivable, se camina cuesta abajo (SGD): $\theta\leftarrow\theta-\eta\nabla L(\theta)$. En $f=\tfrac12(x^2+25y^2)$, un valle alargado, desde $(4,2)$ con $\eta=0.04$: tras 25 pasos SGD queda en $x=1.44$ (pérdida 1.04), porque avanza lento por la dirección plana.</p>
+<ul>
+<li><b>Momentum</b> acumula velocidad: $v\leftarrow\beta v-\eta\nabla L$, $\theta\leftarrow\theta+v$. Con $\beta=0.7$ llega a pérdida 0.006 en 25 pasos, aunque al principio oscila (en el paso 2 la pérdida es 30.9, peor que la inicial).</li>
+<li><b>RMSProp</b> divide cada coordenada por la magnitud reciente de su gradiente: $s\leftarrow\rho s+(1-\rho)g^2$, $\theta\leftarrow\theta-\eta\,g/(\sqrt s+\epsilon)$.</li>
+</ul>
+<p>Con funciones <b>no convexas</b> (varios valles) el descenso queda en el mínimo local más cercano. Con funciones no derivables se usa subgradiente o se busca sin derivadas. En un ejemplo no convexo, una grilla de 10×10 halló −0.879 mientras 10 puntos al azar solo −0.045: con muy pocos puntos al azar se depende de la suerte.</p>
+<h4>Hiperparámetros: caja negra</h4>
+<p>El AUC en función de la profundidad o del número de árboles no tiene derivada y cada evaluación cuesta un entrenamiento. En un ejemplo con bosque aleatorio (datos sintéticos): configuración de partida AUC 0.9586; grilla (25 evaluaciones) 0.97194; azar (10 evaluaciones) 0.97193. Casi igual con menos de la mitad del costo.</p>
+
+<h3 id="c5-bayes">2. Optimización bayesiana<small>Un modelo barato de la función cara</small></h3>
+<p>Ciclo: (1) con los puntos ya evaluados se ajusta un <b>modelo sustituto</b> que da, para cada candidato, un valor esperado <i>y una incertidumbre</i>; (2) una <b>función de adquisición</b> puntúa los candidatos; (3) se evalúa de verdad el mejor; (4) se repite.</p>
+<svg viewBox="0 0 560 70" width="100%" style="max-width:580px" role="img" aria-label="Ciclo de optimización bayesiana" font-size="12" fill="currentColor">
+<g fill="none" stroke="currentColor"><rect x="5" y="10" width="110" height="34" rx="6"/><rect x="150" y="10" width="110" height="34" rx="6"/><rect x="295" y="10" width="110" height="34" rx="6"/><rect x="440" y="10" width="110" height="34" rx="6"/><path d="M115 27h35M260 27h35M405 27h35M495 44v18H60V44"/></g>
+<g text-anchor="middle"><text x="60" y="31">observaciones</text><text x="205" y="31">sustituto</text><text x="350" y="31">adquisición</text><text x="495" y="31">evaluar</text></g>
+</svg>
+
+<h3 id="c5-gp">3. Sustituto 1: proceso gaussiano (GP)</h3>
+<p>Un <b>proceso gaussiano</b> es una distribución sobre funciones: cualquier conjunto finito de valores $f(x)$ es normal multivariado. La semejanza entre puntos la da un <b>kernel</b>; el usado es el RBF:</p>
+<div class="formula">$$k(x,x')=\sigma_f^2\exp\!\left(-\frac{(x-x')^2}{2\ell^2}\right)$$</div>
+<p>$\sigma_f$: cuánto puede variar la función; $\ell$ (<i>length-scale</i>): qué tan lejos "se contagia" la información. $\ell$ chico = curva nerviosa; $\ell$ grande = muy suave.</p>
+<p>Condicionando la normal conjunta a lo observado $\mathbf y$ (con media previa 0):</p>
+<div class="formula">$$\mu_*=k_*^\top(K+\sigma_n^2I)^{-1}\mathbf y,\qquad \sigma_*^2=k(x_*,x_*)-k_*^\top(K+\sigma_n^2I)^{-1}k_*$$</div>
+<p>$K$: kernel entre puntos observados; $k_*$: entre el nuevo y los observados; $\sigma_n^2$: ruido. La media es un promedio ponderado de lo observado; la varianza es la incertidumbre previa menos lo que los datos explican: cerca de un punto observado tiende a 0, lejos vuelve a $\sigma_f^2$.</p>
+<h4>Elegir σf y ℓ: verosimilitud marginal</h4>
+<div class="formula">$$\ln p(\mathbf y)=-\tfrac12\mathbf y^\top K_y^{-1}\mathbf y-\tfrac12\ln|K_y|-\tfrac n2\ln 2\pi,\quad K_y=K+\sigma_n^2I$$</div>
+<p>El primer término premia el ajuste; el segundo castiga la complejidad. Con $x=(0,1,2)$, $y=(1,2,1.5)$ y ruido 0.01, en una grilla gana $\sigma_f=1,\ \ell=1$ (−4.31). La predicción en $x=1.5$ es $\mu=1.924$, $\sigma=0.158$.</p>
+
+<h3 id="c5-adq">4. Funciones de adquisición<small>Explotar lo bueno o explorar lo desconocido</small></h3>
+<p>Sea $f^*$ el mejor valor observado (maximizando) y $z=(\mu-f^*)/\sigma$.</p>
+<h4>Probability of Improvement (PI)</h4>
+<div class="formula">$$PI(x)=P\big(f(x)\gt f^*\big)=\Phi(z)$$</div>
+<p>Solo pregunta <i>si</i> mejora, no <i>cuánto</i>: tiende a explotar al lado del mejor punto.</p>
+<h4>Expected Improvement (EI)</h4>
+<p>Define la mejora $I=\max(f-f^*,0)$ y toma su esperanza. Al integrar la normal:</p>
+<div class="formula">$$EI(x)=(\mu-f^*)\,\Phi(z)+\sigma\,\varphi(z)$$</div>
+<p>El primer término premia la media alta (explotación); el segundo, la incertidumbre (exploración). $\Phi,\varphi$: acumulada y densidad normal estándar.</p>
+<div class="ejemplo"><b class="t">Dos candidatos, f* = 2</b>
+<div class="scroll"><table><tr><th>Candidato</th><th class="n">μ</th><th class="n">σ</th><th class="n">z</th><th class="n">PI</th><th class="n">EI</th></tr><tr><td>A</td><td class="n">1.859</td><td class="n">0.260</td><td class="n">−0.54</td><td class="n">0.294</td><td class="n">0.048</td></tr><tr><td>B</td><td class="n">1.750</td><td class="n">0.900</td><td class="n">−0.28</td><td class="n">0.391</td><td class="n">0.248</td></tr></table></div>
+<p>B tiene <b>peor media</b> pero más incertidumbre: gana en ambos criterios, y mucho más en EI.</p></div>
+<div class="ejemplo"><b class="t">Cuando PI y EI discrepan</b><p>En una función de prueba con observaciones en 0, 1 y 2 (mejor: 1.2), PI propone $x=0.030$ ($\mu=1.208$, $\sigma=0.065$; PI 0.55, EI 0.030): una mejora casi segura y minúscula. EI propone $x=0.415$ ($\mu=1.084$, $\sigma=0.656$; PI 0.43, EI 0.208).</p></div>
+<h4>Upper Confidence Bound (UCB)</h4>
+<div class="formula">$$UCB(x)=\mu(x)+\kappa\,\sigma(x)$$</div>
+<p>Optimismo ante la duda: $\kappa$ controla la exploración.</p>
+
+<h3 id="c5-tpe">5. Sustituto 2: TPE (el que usa Optuna por defecto)</h3>
+<p><i>Tree-structured Parzen Estimator</i>. En vez de modelar el puntaje dado $x$, modela <b>dónde están los x buenos y los malos</b>. Separa los trials en una fracción $\gamma$ de mejores y el resto, y estima una densidad para cada grupo:</p>
+<div class="formula">$$l(x)=p(x\mid \text{bueno}),\qquad g(x)=p(x\mid\text{malo})$$</div>
+<h4>KDE (Parzen)</h4>
+<p>La densidad se estima poniendo una campana de ancho $h$ sobre cada observación y promediando: $\hat p(x)=\frac1n\sum_i \frac1h\varphi\!\left(\frac{x-x_i}{h}\right)$. Con datos 1, 2, 4 y $h=1$, en $x=3$: $(0.054+0.242+0.242)/3=0.179$. $h$ chico da picos; $h$ grande, una loma.</p>
+<h4>Por qué maximizar l/g</h4>
+<p>Si "bueno" significa superar un umbral $y^*$ y $P(\text{bueno})=\gamma$, aplicando Bayes la EI resulta proporcional a</p>
+<div class="formula">$$EI(x)\;\propto\;\left(\gamma+\frac{g(x)}{l(x)}(1-\gamma)\right)^{-1}$$</div>
+<p>que crece cuando $l/g$ crece. Algoritmo: algunos trials al azar al inicio; luego se muestrean candidatos desde $l$ y se evalúa el de mayor $l/g$.</p>
+<div class="ejemplo"><b class="t">learning_rate, ancho h = 0.03</b><p>Buenos: 0.04 y 0.06. Malos: 0.01, 0.15, 0.20, 0.25.</p><div class="scroll"><table><tr><th class="n">x</th><th class="n">l(x)</th><th class="n">g(x)</th><th class="n">l/g</th></tr><tr><td class="n">0.05</td><td class="n">12.58</td><td class="n">1.38</td><td class="n">9.12</td></tr><tr><td class="n">0.12</td><td class="n">1.09</td><td class="n">2.12</td><td class="n">0.52</td></tr><tr><td class="n">0.22</td><td class="n">0.000005</td><td class="n">4.90</td><td class="n">0.000001</td></tr></table></div><p>Se probaría 0.05.</p></div>
+<p>"<i>Tree-structured</i>" se refiere a que el <b>espacio de búsqueda</b> puede ser un árbol (un hiperparámetro existe solo si otro toma cierto valor), no a árboles de decisión.</p>
+<p>En una demostración con XGBoost y un solo hiperparámetro (35 trials), Optuna llegó a Gini 0.9183 con learning_rate 0.138. La curva es casi plana (de 0.903 a 0.918): cuando todo rinde parecido, el "óptimo" es en buena parte ruido de la validación.</p>
+<div class="caja ojo"><b class="t">Sesgo al elegir</b><p>En estas demostraciones el conjunto de validación sirve para escoger <i>y</i> para reportar: el número final es optimista. Siempre hace falta un test que no haya elegido nada.</p></div>
+
+<h3 id="c5-metricas">6. Discriminación: ROC, AUC, Gini y KS</h3>
+<p>Al fijar un corte de PD, se rechaza a los que están arriba. <b>TPR</b> = fracción de malos rechazados; <b>FPR</b> = fracción de buenos rechazados. La curva <b>ROC</b> une (FPR, TPR) para todos los cortes. <b>AUC</b> = área bajo la curva = probabilidad de ordenar bien un par malo–bueno. <b>KS</b> = máxima separación:</p>
+<div class="formula">$$KS=\max_c\,\big|TPR(c)-FPR(c)\big|$$</div>
+<div class="ejemplo"><b class="t">3 malos y 4 buenos</b><p>Malos: 0.30, 0.12, 0.06. Buenos: 0.20, 0.08, 0.04, 0.02. De los 12 pares, 9 están bien ordenados: AUC = 0.75, Gini = 0.50. Ordenando por PD y acumulando, la mayor diferencia (% de malos menos % de buenos) es $1-0.5=0.50$, justo tras incluir la PD 0.06.</p></div>
+<p>En test la logística alcanza KS 30.2% (al rechazar el 37% más riesgoso, PD ≥ 4.21%); LightGBM 25.6% (32%, PD ≥ 4.58%). En OOT: unos 32% (citado en el audio) y 25.7%.</p>
+<p>El Gini resume <b>todos</b> los cortes. Si el apetito de riesgo solo opera en una zona, lo que ocurra fuera da igual: mira la curva y la tasa de malos en el corte real.</p>
+
+<h3 id="c5-comparar">7. Comparar logística contra LightGBM</h3>
+<div class="scroll"><table><tr><th>Modelo (Gini)</th><th class="n">Train</th><th class="n">Test</th><th class="n">OOT</th></tr>
+<tr><td>Logística campeona (14 variables)</td><td class="n">45.34%</td><td class="n">40.45%</td><td class="n">41.04%</td></tr>
+<tr><td>LightGBM (18 variables)</td><td class="n">46.49%</td><td class="n">37.54%</td><td class="n">33.44%</td></tr>
+<tr><td>Logística sin oferta ni ciudad (11 variables)*</td><td class="n">41.49%</td><td class="n">40.07%</td><td class="n">36.38%</td></tr></table></div>
+<p>* Calculado para este material reproduciendo el código del notebook; no es parte de la clase.</p>
+<div class="caja ojo"><b class="t">La comparación original no es justa</b><p>La logística campeona incluye la cuota del nuevo crédito, la cuota total tras el desembolso (variables de la <b>oferta</b>) y la <b>ciudad</b>, que LightGBM no recibió. Además se eligió mirando el test. Al quitar esas tres variables, su ventaja baja: en OOT pasa de 41.0 a 36.4 (sigue sobre 33.4) y en test queda 40.1. Con unos 386 malos en OOT, el error de muestreo del Gini es del orden de ±6 puntos (IC 95%, aproximación agregada): una ventaja de 3 puntos <b>no prueba</b> que un modelo sea mejor. Para decidirlo habría que usar el mismo conjunto de variables y un bootstrap pareado.</p></div>
+<p>Lo que sí se puede decir: el boosting gana en train y pierde más fuera (sobreajusta más), y la logística es competitiva y explicable.</p>
+<h4>Importancia en la logística</h4>
+<p>Con $|\beta|\cdot sd(\text{WOE})$: bancos 0.42, atraso máximo 0.30, cuota total tras desembolso 0.20, volatilidad 0.19, cuota del nuevo crédito 0.15. Dos de las cinco primeras son de la oferta.</p>
+<h4>Estabilidad y el uso del OOT</h4>
+<p>Se grafica el Gini y la tasa por mes de cada variable y modelo. ¿Se puede usar el OOT para elegir variables? En estricto, no: apenas influye en una decisión, deja de ser prueba limpia. Mirar el PSI (que no usa el target) es mucho menos dañino.</p>
+
+<h3 id="c5-lime">8. LIME<small>Explicar un cliente con un modelo lineal local</small></h3>
+<p><b>LIME</b> genera miles de casos artificiales (5 000) alrededor de un cliente, les pide la predicción al modelo, pondera más los cercanos y ajusta un modelo lineal simple (10 variables) a esa vecindad:</p>
+<div class="formula">$$\xi(x)=\arg\min_{g}\;\sum_z \pi_x(z)\,\big(f(z)-g(z)\big)^2+\Omega(g)$$</div>
+<p>$f$: modelo complejo; $g$: lineal; $\pi_x(z)$: peso por cercanía; $\Omega$: castigo a la complejidad.</p>
+<div class="ejemplo"><b class="t">Primer cliente de test</b><p>PD del modelo 4.24%; aproximación local 6.18%; $R^2=0.35$. Intercepto 0.0463. Mayores aportes: atraso máximo &gt; 7 días +0.024; 1 a 2 bancos −0.004; volatilidad media −0.003; puntualidad de luz baja +0.002.</p></div>
+<p>Aquí la explicación <b>no es fiel</b>: predice 6.18 donde el modelo dice 4.24 y explica un tercio de la variación. Siempre hay que mirar esas dos cosas antes de contar la historia. Además cambia con la semilla y el ancho del peso. Comparado con SHAP: SHAP suma exactamente la predicción; LIME solo la aproxima.</p>
+
+<h3 id="c5-calib">9. Calibración<small>¿Un 5% es de verdad 5%?</small></h3>
+<p>Discriminar es ordenar; <b>calibrar</b> es acertar el nivel. El Gini no cambia si multiplicas todas las PD por 2, la calibración sí.</p>
+<h4>Brier</h4>
+<div class="formula">$$\text{Brier}=\frac1n\sum_i(p_i-y_i)^2$$</div>
+<p>Ejemplo: PD (0.1, 0.8, 0.3) con resultados (0, 1, 0): $(0.01+0.04+0.09)/3=0.047$. Menor es mejor. Con eventos raros los valores son chicos por naturaleza: predecir a todos la tasa base ya da $\bar p(1-\bar p)=0.0461$ en test. La mejora sobre eso (<i>Brier skill score</i> $=1-\text{Brier}/\text{Brier}_{base}$) es de apenas 2.6% para LightGBM y 4.5% para la logística.</p>
+<h4>Calibración por ventiles</h4>
+<p>Se ordena por PD, se parte en 20 grupos (cortes de train) y se compara PD media con default observado. LightGBM en <b>train</b>:</p>
+<div class="scroll"><table><tr><th class="n">Ventil</th><th class="n">PD media</th><th class="n">Observado</th><th class="n">Ventil</th><th class="n">PD media</th><th class="n">Observado</th></tr>
+<tr><td class="n">1</td><td class="n">3.31%</td><td class="n">1.17%</td><td class="n">11</td><td class="n">4.25%</td><td class="n">3.51%</td></tr>
+<tr><td class="n">2</td><td class="n">3.47%</td><td class="n">1.34%</td><td class="n">12</td><td class="n">4.35%</td><td class="n">3.85%</td></tr>
+<tr><td class="n">3</td><td class="n">3.57%</td><td class="n">1.17%</td><td class="n">13</td><td class="n">4.46%</td><td class="n">5.85%</td></tr>
+<tr><td class="n">4</td><td class="n">3.65%</td><td class="n">1.84%</td><td class="n">14</td><td class="n">4.59%</td><td class="n">4.85%</td></tr>
+<tr><td class="n">5</td><td class="n">3.74%</td><td class="n">1.68%</td><td class="n">15</td><td class="n">4.76%</td><td class="n">5.69%</td></tr>
+<tr><td class="n">6</td><td class="n">3.82%</td><td class="n">2.01%</td><td class="n">16</td><td class="n">5.01%</td><td class="n">6.19%</td></tr>
+<tr><td class="n">7</td><td class="n">3.91%</td><td class="n">1.34%</td><td class="n">17</td><td class="n">5.59%</td><td class="n">5.35%</td></tr>
+<tr><td class="n">8</td><td class="n">3.99%</td><td class="n">2.17%</td><td class="n">18</td><td class="n">6.76%</td><td class="n">7.02%</td></tr>
+<tr><td class="n">9</td><td class="n">4.07%</td><td class="n">2.84%</td><td class="n">19</td><td class="n">7.99%</td><td class="n">10.70%</td></tr>
+<tr><td class="n">10</td><td class="n">4.16%</td><td class="n">4.84%</td><td class="n">20</td><td class="n">11.27%</td><td class="n">24.37%</td></tr></table></div>
+<p>El orden es bueno (de 1.2% a 24.4%), pero las PD están <b>comprimidas</b> (de 3.3% a 11.3%): sobrestima a los mejores y subestima a los peores, incluso en train. Lo explica la fuerte regularización con pocos árboles chicos. La media global (4.84 contra 4.89) lo esconde por completo.</p>
+<p>Remedios (agregados): recalibrar con una logística sobre el logit del score (Platt) o una regresión isotónica, ajustada en datos aparte. Ninguno cambia el orden (salvo empates de la isotónica). Si un segmento material queda mal calibrado, agregar la variable de segmento; los segmentos de menos de 5% son difíciles de calibrar.</p>
+
+<h3 id="c5-prec">Precisiones</h3>
+<ul>
+<li>Se dijo que Optuna usa PI. El TPE de Optuna se basa en <b>EI</b> (equivalente a maximizar $l/g$); PI solo se usó en la demostración con GP. Tampoco usa un GP para puntuar candidatos.</li>
+<li>Los valores por defecto del TPESampler en la versión revisada son 10 trials iniciales y 24 candidatos (se dijo 25).</li>
+<li>En el ejemplo de pizarra, el proceso gaussiano con $\sigma_f=1,\ \ell=1$ y los tres puntos da en $x=1.5$ $\mu=1.92$, $\sigma=0.16$, no los valores dictados (media 1.86, varianza 0.07). Los números de la tabla de candidatos son ilustrativos.</li>
+<li>El Brier es un <b>promedio</b>, no una suma.</li>
+<li>La tabla de ventiles guardada es de train; no se pudo verificar la de test u OOT. La comparación logística vs LightGBM de la clase no usa las mismas variables.</li>
+<li>Una celda del notebook falla con <code>NameError</code> (<code>muestras_ks</code>) por orden de ejecución.</li>
+<li>La herramienta y el tablero de monitoreo anunciados no están en las fuentes.</li>
+</ul>
+
+<h3 id="c5-preg">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>¿Por qué no usar gradiente para elegir max_depth?</summary><p>Es discreto y el puntaje no es derivable respecto de él: caja negra.</p></details>
+<details class="ejemplo"><summary>μ = f* y σ &gt; 0: ¿cuánto valen PI y EI?</summary><p>z = 0: PI = 0.5 y EI = σ·φ(0) ≈ 0.40σ.</p></details>
+<details class="ejemplo"><summary>En TPE, un x con l alta y g alta, ¿es buen candidato?</summary><p>No especialmente: importa el cociente, no l sola. Es una zona muy probada, con de todo.</p></details>
+<details class="ejemplo"><summary>Dos modelos con el mismo Gini: uno predice PD el doble de altas. ¿Cuál prefieres?</summary><p>El calibrado; el Gini no distingue niveles y la provisión y el precio dependen del nivel.</p></details>
+<details class="ejemplo"><summary>¿Por qué no basta que la PD media coincida con la tasa observada?</summary><p>Los errores de arriba y abajo se compensan, como en la tabla de ventiles. Hay que mirar por grupo.</p></details>

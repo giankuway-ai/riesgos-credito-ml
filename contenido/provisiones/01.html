@@ -1,0 +1,156 @@
+<h2 id="c1">Clase 1 — Fundamentos de NIIF 9 y pérdida esperada</h2>
+<h3 id="hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#porque">NIC 39 → NIIF 9</a></td><td>De pérdida <b>incurrida</b> (ya pasó) a pérdida <b>esperada</b> (incluye el futuro).</td></tr>
+<tr><td><a href="#par">Parámetros</a></td><td>PD (¿cae?), LGD (¿qué fracción pierdo?), EAD (¿cuánto me debe al caer?).</td></tr>
+<tr><td><a href="#formula">ECL</a></td><td>PD × LGD × EAD, descontado y ponderado por escenarios.</td></tr>
+<tr><td><a href="#stages">Stages</a></td><td>1: 12 meses · 2: toda la vida · 3: toda la vida con PD = 1.</td></tr>
+<tr><td><a href="#default">Default</a></td><td>Lo define el banco; presunción: a más tardar a los 90 días de atraso.</td></tr>
+<tr><td><a href="#ul">Provisión vs capital</a></td><td>Lo esperado se provisiona; lo no esperado lo cubre el capital.</td></tr>
+</table></div>
+
+<h3 id="porque">1. Por qué cambió la norma<small>Llegar tarde a la crisis</small></h3>
+<p>Bajo <b>NIC 39</b> se provisionaba solo con <i>evidencia objetiva</i> de deterioro: el evento de pérdida ya había ocurrido. En la crisis de 2008 las provisiones resultaron <i>too little, too late</i>. <b>NIIF 9</b> (vigente desde el 1 de enero de 2018) exige provisionar la pérdida esperada, con información del pasado, del presente y pronósticos.</p>
+<h4>Ordenar bien no es lo mismo que acertar el nivel</h4>
+<p>En la cartera del curso, la PD se recalibra cada año con la última tasa observada:</p>
+<div class="scroll"><table>
+<tr><th>Año</th><th class="n">PD que esperaba el modelo</th><th class="n">Default que ocurrió</th><th>Efecto</th></tr>
+<tr><td>2008</td><td class="n">3.08%</td><td class="n">5.64%</td><td>Subprovisiona al entrar en la crisis</td></tr>
+<tr><td>2009</td><td class="n">6.06%</td><td class="n">3.30%</td><td>Sobreprovisiona al salir</td></tr>
+</table></div>
+<p>El Gini era 0.62 en el corte de la crisis y 0.63 en el resto: el modelo <b>ordenaba</b> igual de bien. Fallaba el <b>nivel</b>, y fallaba por construcción, porque solo miraba atrás.</p>
+<div class="caja"><b class="t">Qué significa</b><p>Un modelo de PD tiene dos trabajos separados: <b>discriminar</b> (quién es más riesgoso que quién; Gini/AUC) y <b>calibrar</b> (cuántos van a caer). Un Gini alto no dice nada sobre el segundo.</p></div>
+
+<h3 id="prov">2. Qué es una provisión<small>Stock y gasto</small></h3>
+<p>El banco gana intereses por lo que presta, pero debe reconocer desde el inicio que una parte no la va a cobrar. <b>Toda cuenta</b>, sea riesgosa o no, lleva su provisión.</p>
+<ul>
+<li><b>Stock</b>: la provisión acumulada requerida hoy. Es lo que sale al calcular el ECL.</li>
+<li><b>Gasto</b>: la variación del stock en el periodo. Es lo que pega en el estado de resultados y lo que se gestiona.</li>
+</ul>
+<p>Si el stock pasa de 1 000 a 900 millones, la pregunta útil es <b>por qué bajó 100</b>. Primero se miran las migraciones entre stages y, dentro de cada stage, qué criterio las provocó (y el tramo de atraso).</p>
+<div class="caja ojo"><b class="t">Matiz</b><p>En la contabilidad real el gasto no es exactamente Δstock: los castigos bajan el stock sin ser ingreso. En términos simples, gasto = Δstock + castigos − recuperos.</p></div>
+
+<h3 id="par">3. Tres parámetros y dos decisiones</h3>
+<div class="ficha">
+<div><b>PD · probabilidad de default</b>¿Qué tan probable es que el deudor caiga?</div>
+<div><b>LGD · pérdida dado el default</b>Si cae, ¿qué fracción de la deuda pierdo? (0 a 1)</div>
+<div><b>EAD · exposición al default</b>Cuando caiga, ¿cuánto me va a deber?</div>
+<div><b>Decisión 1 · escenarios</b>¿Qué futuros considero y con qué peso?</div>
+<div><b>Decisión 2 · staging</b>¿Horizonte de 12 meses o toda la vida?</div>
+</div>
+<p><b>No se modela la provisión directamente</b>: se modelan los tres parámetros (más modelos satélite que los conectan con la macro) y se multiplican.</p>
+<ul>
+<li><b>PD</b>: primero se ordena, luego se calibra.</li>
+<li><b>LGD</b>: se construye con las recuperaciones (área de cobranzas). Los stages 1 y 2 también la necesitan: es la pérdida estimada <i>condicional</i> a que caigan.</li>
+<li><b>EAD</b>: no es el saldo de hoy. Si el default ocurre en 6 meses, el cliente habrá amortizado algo; sale del cronograma y, a veces, de un modelo de prepago.</li>
+</ul>
+<div class="caja ojo"><b class="t">Supuesto escondido</b><p>Multiplicar PD × LGD × EAD equivale a tratarlos como no correlacionados dentro de cada escenario. En una recesión suben juntos PD y LGD (caen las garantías). Los escenarios capturan parte de esa dependencia, no toda.</p></div>
+
+<h3 id="formula">4. La fórmula del ECL</h3>
+<div class="formula">$$\text{ECL}=\sum_{s} w_s \sum_{t=1}^{T}\frac{PD_{s,t}\cdot LGD_{s,t}\cdot EAD_{s,t}}{(1+r)^t}$$</div>
+<p>$w_s$: peso del escenario ($\sum w_s=1$) · $T$: horizonte según el stage · $PD_{s,t}$: PD <b>marginal</b> del periodo $t$ · $r$: tasa efectiva del crédito.</p>
+<p>La PD marginal es la probabilidad de caer <b>justo en</b> $t$ habiendo sobrevivido hasta antes. Si $h_t$ es el riesgo condicional (hazard):</p>
+<div class="formula">$$PD_t = h_t\prod_{k=1}^{t-1}(1-h_k)$$</div>
+<p>La norma pide que la estimación sea <b>insesgada</b> (ni optimista ni conservadora a propósito), <b>ponderada por probabilidad</b>, con <b>valor del dinero en el tiempo</b> y con información <b>razonable y sustentable</b>.</p>
+
+<h4 id="ejemplo">Ejemplo hecho a mano</h4>
+<div class="ejemplo"><b class="t">Crédito con 3 años de vida, r = 8%</b>
+<div class="scroll"><table><tr><th>Año</th><th class="n">EAD</th><th class="n">PD marg. base</th><th class="n">PD marg. adverso</th></tr><tr><td>1</td><td class="n">S/ 100 000</td><td class="n">2%</td><td class="n">5%</td></tr><tr><td>2</td><td class="n">S/ 80 000</td><td class="n">3%</td><td class="n">7%</td></tr><tr><td>3</td><td class="n">S/ 50 000</td><td class="n">3%</td><td class="n">6%</td></tr></table></div><p>LGD base 20% (peso 70%), LGD adverso 35% (peso 30%). Primer término del escenario base:</p><div class="formula">$$\frac{0.02\times 0.20\times 100\,000}{1.08}=370$$</div><div class="scroll"><table><tr><th>ECL</th><th class="n">Base</th><th class="n">Adverso</th><th class="n">Ponderado</th></tr><tr><td>Stage 1 (12 meses)</td><td class="n">S/ 370</td><td class="n">S/ 1 620</td><td class="n"><b>S/ 745</b></td></tr><tr><td>Stage 2 (vida)</td><td class="n">S/ 1 020</td><td class="n">S/ 4 134</td><td class="n"><b>S/ 1 954</b></td></tr></table></div><p>Pasar de stage 1 a 2 multiplica la provisión por <b>2.6</b> sin que cambie nada del crédito salvo el horizonte. Si ya estuviera en default (PD = 1, EAD = S/ 100 000, sin descontar recuperos aparte): <b>S/ 24 500</b>. En la práctica la LGD de stage 3 se estima aparte.</p><div class="caja"><b class="t">Por qué se pondera el ECL y no los parámetros</b><p>Si primero promedias PD y LGD y calculas una sola vez, el ECL de vida sale S/ 1 743 en vez de S/ 1 954. PD y LGD empeoran juntas en el escenario adverso, y promediar antes pierde ese efecto.</p></div>
+</div>
+
+<h4>El motor, en seis pasos</h4>
+<ol>
+<li>Datos al corte: cartera sana y en default.</li>
+<li>Escenarios macro: base, optimista, adverso.</li>
+<li>Modelos satélite: PD, LGD y EAD bajo cada escenario.</li>
+<li>Staging cuenta por cuenta.</li>
+<li>Un ECL por escenario.</li>
+<li>Ponderación: el ECL final.</li>
+</ol>
+<p>Forward looking es obligatorio; <b>en qué parámetro</b> se aplica, no está prescrito. Según se comentó en clase, en Perú lo usual es ajustar solo la PD. Las proyecciones macro salen del BCRP o de un área de estudios económicos.</p>
+
+<h3 id="stages">5. Los tres stages<small>Se evalúan en orden: primero 3, luego 2; lo que queda es 1</small></h3>
+<div class="scroll"><table>
+<tr><th></th><th>Stage 1</th><th>Stage 2</th><th>Stage 3</th></tr>
+<tr><th>Situación</th><td>Sin deterioro significativo desde el origen (o riesgo bajo)</td><td>Incremento significativo del riesgo (SICR)</td><td>Deteriorado / default</td></tr>
+<tr><th>Criterios (basta uno)</th><td>No cumple ninguno de los otros</td><td>PD de vida sube más que el umbral frente al origen · refinanciado, rebaja de rating, caída del colateral · más de 30 días de atraso</td><td>Más de 60/90 días según la definición · pedido de ayuda del cliente con evidencia de deterioro · alineamiento SBS u otra evidencia objetiva</td></tr>
+<tr><th>Horizonte</th><td>12 meses</td><td>Vida remanente</td><td>Vida remanente</td></tr>
+<tr><th>ECL (sin descuento ni escenarios)</th><td>$PD_{12m}\cdot LGD\cdot EAD$</td><td>$\sum_{t=1}^{T}PD_t\cdot LGD_t\cdot EAD_t$</td><td>$LGD\cdot EAD$</td></tr>
+<tr><th>Intereses sobre</th><td>Valor bruto</td><td>Valor bruto</td><td>Valor neto de provisión</td></tr>
+</table></div>
+<p>El descuento y la ponderación por escenarios se aplican también en stage 1.</p>
+<h4>SICR es relativo al origen, no un nivel</h4>
+<p>Todo crédito nace en stage 1, incluso uno muy riesgoso. Un cliente originado con PD 70% que hoy tiene 72% casi no cambió: no es SICR. Uno que pasó de 2% a 12% sí puede serlo, aunque su nivel sea mucho menor.</p>
+<p>El umbral se calibra mirando qué tan bien stage 2 anticipa el default: cuántos de los enviados terminan en stage 3 y cuántos vuelven a stage 1. Los primeros meses suele no haber PD de comportamiento (aún no vence la primera cuota) y se compara con la de originación. El detalle es la clase 2.</p>
+
+<h3 id="default">6. Qué es default</h3>
+<p>NIIF 9 no lo define: pide que sea coherente con la gestión interna de riesgo y presume que ocurre <b>a más tardar a los 90 días</b> de atraso. 90 es un techo: usar 60 no requiere rebatir nada; usar 120 sí, con evidencia. En clase se comentó que en Perú es habitual 60, según la cartera.</p>
+<p>La definición arrastra PD, LGD, EAD y stage 3: cambiarla obliga a rehacer todo.</p>
+<h4>Clasificación SBS (Res. 11356-2008), días de atraso</h4>
+<div class="scroll"><table>
+<tr><th>Tipo de crédito</th><th>Normal (0)</th><th>CPP (1)</th><th>Deficiente (2)</th><th>Dudoso (3)</th><th>Pérdida (4)</th></tr>
+<tr><td>Hipotecario</td><td>hasta 30</td><td>31–60</td><td>61–120</td><td>121–365</td><td>&gt;365</td></tr>
+<tr><td>Consumo, pequeña y micro</td><td>hasta 8</td><td>9–30</td><td>31–60</td><td>61–120</td><td>&gt;120</td></tr>
+<tr><td>Corporativo, grande y mediana</td><td>puntual</td><td>hasta 60</td><td>61–120</td><td>121–365</td><td>&gt;365</td></tr>
+</table></div>
+<p>En no minoristas el atraso es solo un criterio: manda la capacidad de pago. <b>Alineamiento</b>: un cliente al día en tu banco pero mal en el resto del sistema debe reflejarlo en su clasificación. Verifica la versión vigente en la SBS.</p>
+
+<h3 id="ul">7. Pérdida esperada y no esperada</h3>
+<p>La distribución anual de pérdidas es asimétrica: casi todos los años se pierde poco, algunos mucho. En la cartera del curso (PD de largo plazo 2.41%, LGD 20%, correlación $\rho=0.15$):</p>
+<div class="formula">$$EL = PD\cdot LGD = 2.41\%\times 20\% = 0.48\%$$</div>
+<div class="formula">$$PD_{99.9}=\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt{\rho}\,\Phi^{-1}(0.999)}{\sqrt{1-\rho}}\right)=19.9\%$$</div>
+<div class="formula">$$UL = 19.9\%\times 20\% - 0.48\% = 3.98\%-0.48\% = 3.50\%$$</div>
+<p>Es la fórmula de capital de Basilea (modelo de Vasicek). EL es un costo del negocio y se <b>provisiona</b>; UL la cubre el <b>capital</b>; más allá del percentil 99.9, ni el capital alcanza.</p>
+<div class="scroll"><table>
+<tr><th>Uso</th><th>Pérdida</th><th>PD</th><th>Por qué</th></tr>
+<tr><td>Provisiones NIIF 9</td><td>Esperada</td><td>PIT + forward-looking</td><td>Reflejar lo que hoy se espera</td></tr>
+<tr><td>Capital regulatorio (Basilea IRB)</td><td>No esperada</td><td>TTC</td><td>Estabilidad: que no se dispare en recesión</td></tr>
+<tr><td>Capital económico</td><td>No esperada</td><td>TTC, a veces PIT estresada</td><td>Modelo interno</td></tr>
+</table></div>
+<p><b>PIT</b> (<i>point in time</i>): refleja el momento del ciclo. <b>TTC</b> (<i>through the cycle</i>): promedio de largo plazo a través del ciclo económico.</p>
+
+<h3 id="cecl">8. NIIF 9 frente a CECL</h3>
+<div class="scroll"><table>
+<tr><th>NIIF 9 (IASB)</th><th>CECL (FASB, EE. UU.)</th></tr>
+<tr><td>Tres stages</td><td>Sin stages</td></tr>
+<tr><td>12 meses o toda la vida</td><td>Toda la vida desde el primer día</td></tr>
+<tr><td>Resultados ponderados por probabilidad</td><td>No prescribe escenarios; revierte al largo plazo más allá del horizonte razonable</td></tr>
+</table></div>
+
+<h3 id="base">9. Cómo se arma la base para la PD</h3>
+<p>La cartera del curso es <b>sintética</b> (35 000 hipotecas simuladas mes a mes; macro de un modelo VAR): sirve para aprender métodos, sus cifras no son referencia de mercado.</p>
+<ol>
+<li>Cortes mensuales. Al corte solo entran créditos <b>sanos</b>, que nunca hicieron default antes.</li>
+<li>Variables explicativas: solo con información <b>hasta el corte</b>.</li>
+<li>Target: ¿hizo default en los <b>12 meses siguientes</b>?</li>
+</ol>
+<div class="formula">$$\underbrace{\text{variables}\;(\le t)}_{\text{lo que el modelo ve}}\;\Big|\;\underbrace{\text{default en }(t,\,t+12]}_{\text{lo que predice}}$$</div>
+<p>Mezclar los dos lados es <b>fuga de información</b>.</p>
+<div class="scroll"><table>
+<tr><th>Grupo</th><th>Ejemplos</th></tr>
+<tr><td>Contrato</td><td>saldo, monto, plazo remanente, tasa, cuota, meses en libros, amortización</td></tr>
+<tr><td>Colateral</td><td>valor de la propiedad, LTV al origen y actual, región</td></tr>
+<tr><td>Deudor</td><td>ingreso, deuda/ingreso, antigüedad laboral, edad</td></tr>
+<tr><td>Comportamiento</td><td>score de buró, utilización de tarjeta, mora actual y máxima 12m</td></tr>
+<tr><td>Eventos (12m siguientes)</td><td>mora 90 días, quiebra, vencimiento con saldo</td></tr>
+<tr><td>Macro trimestral 1983–2019</td><td>PBI, desempleo, inflación, tasa, precios de vivienda</td></tr>
+</table></div>
+
+<h3 id="ojo">Precisiones<small>Puntos donde conviene no repetir la diapositiva o la clase tal cual</small></h3>
+<ul>
+<li><b>«La norma pide al menos dos escenarios (5.5.18)».</b> El párrafo 5.5.18 pide considerar al menos la posibilidad de que ocurra una pérdida y la de que no ocurra; no habla de dos escenarios macro. Usar varios se desprende de exigir un importe insesgado y ponderado por probabilidad (5.5.17) cuando la pérdida no es lineal en la macro.</li>
+<li><b>Los 30 días son una presunción rebatible</b> (5.5.11), igual que los 90 del default.</li>
+<li><b>«12 meses» no es la pérdida de flujos de los próximos 12 meses.</b> Es toda la pérdida de por vida que generan los defaults que ocurran en los próximos 12 meses.</li>
+<li><b>SICR compara riesgo del mismo tramo:</b> la PD de la vida remanente hoy contra la que, al originar, se esperaba para ese mismo tramo. Comparar PD de comportamiento con PD de originación sin alinear horizonte y definición es una aproximación.</li>
+<li><b>Refinanciado:</b> la norma lo trata como señal a evaluar; fijarlo como mínimo en stage 2 (o en 3) es política del banco o del regulador.</li>
+<li><b>El capital no es un asiento de pérdida no esperada:</b> es patrimonio que se exige mantener para absorberla si ocurre.</li>
+</ul>
+<p>Confirma los párrafos en el texto vigente de la norma: los cito de memoria.</p>
+
+<h3 id="check">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Un modelo tiene Gini 0.62 y en la crisis el default duplica lo previsto. ¿Qué falló?</summary><p>La calibración (nivel), no la discriminación.</p></details>
+<details class="ejemplo"><summary>Un crédito de 4 años está en stage 1. ¿Qué horizonte se usa?</summary><p>Defaults en los próximos 12 meses, aunque queden 4 años.</p></details>
+<details class="ejemplo"><summary>¿PD origen 70% y hoy 72% es stage 2?</summary><p>No por el criterio de PD (salvo un umbral muy fino). Podría serlo por otro criterio, como más de 30 días de atraso.</p></details>
+<details class="ejemplo"><summary>¿Por qué un crédito sano tiene LGD?</summary><p>Porque el ECL necesita la pérdida condicional a que caiga, aunque aún no haya caído.</p></details>
+<details class="ejemplo"><summary>El stock sube sin desembolsos nuevos. ¿Qué miras primero?</summary><p>Migraciones entre stages y qué criterio las gatilló; luego cambios en parámetros y escenarios.</p></details>
