@@ -5,6 +5,7 @@ Uso: python3 material/construir.py [provisiones|pricing|proyecto]
 Reutiliza estilos y KaTeX de ../../estadistica-no-parametrica/html.
 """
 import base64, glob, os, re, subprocess, sys
+import html as H
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(AQUI, "../../estadistica-no-parametrica/html")
@@ -56,7 +57,23 @@ html{scroll-padding-top:56px}}
 .desliza{display:block;margin:8px 0 0;font-size:.78rem;color:var(--su)}
 .katex-display>.katex{font-size:1.05em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-table{font-size:.85rem}th,td{padding:5px 6px}}
+table{font-size:.85rem}th,td{padding:5px 6px}
+td.n{white-space:nowrap}
+.ejemplo{padding-left:10px;padding-right:10px}
+.scroll table:not(.fichas) tr>:first-child{position:sticky;left:0;background:#f7faf9;z-index:1;max-width:38vw}
+table.fichas,table.fichas thead,table.fichas tbody,table.fichas tr,table.fichas td,table.fichas th{display:block;width:auto;text-align:left;white-space:normal}
+table.fichas{border:0}
+table.fichas tr:first-child{display:none}
+table.fichas tr{border:1px solid #cbd5e1;border-radius:8px;background:#fff;margin:0 0 10px;overflow:hidden}
+table.fichas tbody tr:first-child{display:block}
+table.fichas>tr:first-child,table.fichas thead tr,table.fichas>tbody:first-child>tr:first-child{display:none}
+table.fichas td,table.fichas th{border:0;border-top:1px solid #eef2f2;max-width:none}
+table.fichas tr>:first-child{border-top:0;background:#eef7f5;font-weight:700}
+table.fichas td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#0f766e;font-weight:700}
+}
+h3 small{display:block;font-size:.85rem;font-weight:500;color:var(--su)}
+.arriba{display:none}
+@media(max-width:900px){.arriba{display:grid;place-items:center;position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;text-decoration:none;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.85;z-index:6}
 """
 
 
@@ -116,6 +133,28 @@ def diagramas(cuerpo):
     return re.sub(r"<svg\b.*?</svg>", envolver, cuerpo, flags=re.S)
 
 
+def tablas(cuerpo):
+    """Tablas de texto anchas: en el celular cada fila es una tarjeta. Las numéricas se deslizan."""
+    sys.path.insert(0, BASE)
+    from movil import fichas
+    def una(m):
+        t = m.group(0)
+        filas = re.findall(r"<tr>.*?</tr>", t, re.S)
+        if len(filas) < 2 or len(filas) != len(re.findall(r"<tr\b", t)) or "colspan" in t or "rowspan" in t:
+            return t
+        celdas = [re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", f, re.S) for f in filas]
+        n = len(celdas[0])
+        if n < 3 or any(len(c) != n for c in celdas) or filas[0].count("<th") != n or "\\" in filas[0]:
+            return t
+        textos = [len(re.sub(r"<[^>]+>", "", c)) for fila in celdas[1:] for c in fila[1:]]
+        if sum(textos) / len(textos) <= 18:
+            return t
+        # la primera celda de cada tarjeta también dice de qué columna viene (p. ej. "Stage: 1")
+        primero = H.escape(H.unescape(re.sub(r"<[^>]+>|\$", "", celdas[0][0])).strip())
+        return re.sub(r"(<tr>\s*)<td\b", lambda m: f'{m.group(1)}<td data-l="{primero}"', fichas(t))
+    return re.sub(r"<table\b.*?</table>", una, cuerpo, flags=re.S)
+
+
 def indice(cuerpo):
     """Índice escrito en el HTML, para que exista aunque el visor no ejecute JavaScript."""
     enlaces = []
@@ -141,14 +180,14 @@ def armar(mod):
         print(f"  AVISO {mod}: id repetidos {rep}")
     estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA
     titulo = MODULOS[mod]
-    enlaces, cuerpo = indice(mapa(mod) + "\n" + diagramas(cuerpo))
+    enlaces, cuerpo = indice(mapa(mod) + "\n" + diagramas(tablas(cuerpo)))
     html = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title><style>{katex_css()}</style><style>{estilo}</style></head>
 <body><div class="pagina"><nav class="toc" id="toc"><input type="checkbox" id="ver-toc"><label for="ver-toc">{titulo}</label>{enlaces}</nav><main>
 <header><p class="chip">ML Riesgo de Crédito · material teórico</p><h1>{titulo}</h1></header>
 {cuerpo}
-</main></div>
+</main></div><a class="arriba" href="#toc" aria-label="Volver arriba">↑</a>
 <script>
 var t=document.getElementById("toc"),grupo=null,grupos=[];
 t.querySelectorAll("a").forEach(function(a){{var h=document.getElementById(a.hash.slice(1));

@@ -114,7 +114,23 @@ html{scroll-padding-top:56px}}
 .desliza{display:block;margin:8px 0 0;font-size:.78rem;color:var(--su)}
 .katex-display>.katex{font-size:1.05em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-table{font-size:.85rem}th,td{padding:5px 6px}}
+table{font-size:.85rem}th,td{padding:5px 6px}
+td.n{white-space:nowrap}
+.ejemplo{padding-left:10px;padding-right:10px}
+.scroll table:not(.fichas) tr>:first-child{position:sticky;left:0;background:#f7faf9;z-index:1;max-width:38vw}
+table.fichas,table.fichas thead,table.fichas tbody,table.fichas tr,table.fichas td,table.fichas th{display:block;width:auto;text-align:left;white-space:normal}
+table.fichas{border:0}
+table.fichas tr:first-child{display:none}
+table.fichas tr{border:1px solid #cbd5e1;border-radius:8px;background:#fff;margin:0 0 10px;overflow:hidden}
+table.fichas tbody tr:first-child{display:block}
+table.fichas>tr:first-child,table.fichas thead tr,table.fichas>tbody:first-child>tr:first-child{display:none}
+table.fichas td,table.fichas th{border:0;border-top:1px solid #eef2f2;max-width:none}
+table.fichas tr>:first-child{border-top:0;background:#eef7f5;font-weight:700}
+table.fichas td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#0f766e;font-weight:700}
+}
+h3 small{display:block;font-size:.85rem;font-weight:500;color:var(--su)}
+.arriba{display:none}
+@media(max-width:900px){.arriba{display:grid;place-items:center;position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;text-decoration:none;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.85;z-index:6}
 </style></head>
 <body><div class="pagina"><nav class="toc" id="toc"><input type="checkbox" id="ver-toc"><label for="ver-toc">Proyecto: construcción del modelo</label><a class="clase" href="#mapa">Mapa del curso</a><a class="clase" href="#c1">Clase 1 — Del problema al diseño: target, ventanas, exclusiones y ciclo de modelos</a><a class="sub" href="#c1-hoja">Hoja resumen del módulo</a><a class="sub" href="#c1-problema">1. Qué problema resuelve un scorecard de admisión</a><a class="sub" href="#c1-default">2. Definir el default</a><a class="sub" href="#c1-tipos">3. Tipos de modelo a lo largo del ciclo del cliente</a><a class="sub" href="#c1-muestras">4. Ventanas, muestras y exclusiones</a><a class="sub" href="#c1-fuga">5. Fuga de información</a><a class="sub" href="#c1-prec">Precisiones</a><a class="sub" href="#c1-preg">Comprueba que entendiste</a><a class="clase" href="#c2">Clase 2 — Exploración, definición del default y transformación de variables</a><a class="sub" href="#c2-catalogo">1. Antes de tocar nada: clasificar las columnas</a><a class="sub" href="#c2-desc">2. Análisis descriptivo</a><a class="sub" href="#c2-target">3. Construir el target</a><a class="sub" href="#c2-splits">4. Partir en train, test y OOT</a><a class="sub" href="#c2-woe">5. Weight of Evidence (WOE)</a><a class="sub" href="#c2-mono">6. Devolver la continuidad: isotónica y PCHIP</a><a class="sub" href="#c2-miss">7. Imputar faltantes</a><a class="sub" href="#c2-out">8. Valores extremos</a><a class="sub" href="#c2-cat">9. Variables categóricas</a><a class="sub" href="#c2-filtro">10. Primer filtro: poder, llenado y estabilidad</a><a class="sub" href="#c2-prec">Precisiones</a><a class="sub" href="#c2-preg">Comprueba que entendiste</a><a class="clase" href="#c3">Clase 3 — Geografía, familias de variables, regresión logística y categóricas inestables</a><a class="sub" href="#c3-h3">1. Variables geográficas con H3</a><a class="sub" href="#c3-catalogo">2. El catálogo después del primer filtro</a><a class="sub" href="#c3-familias">3. Familias de variables: correlación y PCA</a><a class="sub" href="#c3-logit">4. Regresión logística</a><a class="sub" href="#c3-campeon">5. Regularización y elección del campeón</a><a class="sub" href="#c3-infer">6. Inferencia: ¿qué tan seguro estoy de cada coeficiente?</a><a class="sub" href="#c3-ajuste">7. Bondad de ajuste y multicolinealidad</a><a class="sub" href="#c3-ciudad">8. Una categórica que se cruza en el tiempo</a><a class="sub" href="#c3-prec">Precisiones</a><a class="sub" href="#c3-preg">Comprueba que entendiste</a><a class="clase" href="#c4">Clase 4 — LightGBM, optimización de hiperparámetros y SHAP</a><a class="sub" href="#c4-boosting">1. De un árbol al boosting</a><a class="sub" href="#c4-datos">2. Qué recibe el retador</a><a class="sub" href="#c4-cv">3. Validación cruzada</a><a class="sub" href="#c4-hiper">4. Parámetros e hiperparámetros</a><a class="sub" href="#c4-busqueda">5. Cómo buscar: grilla, azar y bayesiana</a><a class="sub" href="#c4-res">6. Resultados</a><a class="sub" href="#c4-imp">7. Importancia interna: gain y split</a><a class="sub" href="#c4-shap">8. SHAP</a><a class="sub" href="#c4-prec">Precisiones</a><a class="sub" href="#c4-preg">Comprueba que entendiste</a><a class="clase" href="#c5">Clase 5 — Optimización bayesiana, comparación de modelos, LIME y calibración</a><a class="sub" href="#c5-grad">1. Dos mundos de optimización</a><a class="sub" href="#c5-bayes">2. Optimización bayesiana</a><a class="sub" href="#c5-gp">3. Sustituto 1: proceso gaussiano (GP)</a><a class="sub" href="#c5-adq">4. Funciones de adquisición</a><a class="sub" href="#c5-tpe">5. Sustituto 2: TPE (el que usa Optuna por defecto)</a><a class="sub" href="#c5-metricas">6. Discriminación: ROC, AUC, Gini y KS</a><a class="sub" href="#c5-comparar">7. Comparar logística contra LightGBM</a><a class="sub" href="#c5-lime">8. LIME</a><a class="sub" href="#c5-calib">9. Calibración</a><a class="sub" href="#c5-prec">Precisiones</a><a class="sub" href="#c5-preg">Comprueba que entendiste</a></nav><main>
 <header><p class="chip">ML Riesgo de Crédito · material teórico</p><h1>Proyecto: construcción del modelo</h1></header>
@@ -200,15 +216,15 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p>La definición de "malo" puede incluir marcas como refinanciado, reestructurado o cobranza judicial, que en general acompañan a los días de atraso. Caso especial: quien pide refinanciar <b>sin estar atrasado</b> está avisando que no puede pagar según lo pactado; corresponde contarlo en el default (suelen ser pocos casos, pero pueden mover la tasa). En Perú se usa además la clasificación de la SBS porque los días de atraso reportados en el sistema (RCC) pueden no ser confiables.</p>
 
 <h3 id="c1-tipos">3. Tipos de modelo a lo largo del ciclo del cliente<small>El mismo banco, distintas preguntas</small></h3>
-<div class="scroll"><table>
+<div class="scroll"><table class="fichas">
 <tr><th>Modelo</th><th>Cuándo actúa</th><th>Información típica</th><th>Uso</th></tr>
-<tr><td>Preaprobación</td><td>Antes de que el cliente pida</td><td>Buró, datos internos</td><td>Armar campañas</td></tr>
-<tr><td><b>Admisión</b> (el del proyecto)</td><td>Al solicitar</td><td>Solicitud + buró + historial</td><td>Aprobar o rechazar</td></tr>
-<tr><td>Proforma</td><td>Con la oferta armada</td><td>Lo anterior + monto, plazo, tasa</td><td>PD dinámica según la oferta</td></tr>
-<tr><td>Comportamiento</td><td>Con el crédito vivo</td><td>Pagos propios (atraso, uso)</td><td>Provisiones NIIF 9, subir o bajar líneas</td></tr>
-<tr><td>Cobranza</td><td>Desde los primeros atrasos</td><td>Atraso, contacto, pagos</td><td>Priorizar gestión (capacidad × voluntad)</td></tr>
-<tr><td>Estimador de ingresos</td><td>Admisión</td><td>Señales indirectas</td><td>Capacidad de pago; se evalúa por tramos de tolerancia</td></tr>
-<tr><td>Segmentación</td><td>Cartera</td><td>Provisión / saldo</td><td>Agrupar; suele ser redundante con la PD (bastaría cortar el score en tramos)</td></tr>
+<tr><td data-l="Modelo">Preaprobación</td><td data-l="Cuándo actúa">Antes de que el cliente pida</td><td data-l="Información típica">Buró, datos internos</td><td data-l="Uso">Armar campañas</td></tr>
+<tr><td data-l="Modelo"><b>Admisión</b> (el del proyecto)</td><td data-l="Cuándo actúa">Al solicitar</td><td data-l="Información típica">Solicitud + buró + historial</td><td data-l="Uso">Aprobar o rechazar</td></tr>
+<tr><td data-l="Modelo">Proforma</td><td data-l="Cuándo actúa">Con la oferta armada</td><td data-l="Información típica">Lo anterior + monto, plazo, tasa</td><td data-l="Uso">PD dinámica según la oferta</td></tr>
+<tr><td data-l="Modelo">Comportamiento</td><td data-l="Cuándo actúa">Con el crédito vivo</td><td data-l="Información típica">Pagos propios (atraso, uso)</td><td data-l="Uso">Provisiones NIIF 9, subir o bajar líneas</td></tr>
+<tr><td data-l="Modelo">Cobranza</td><td data-l="Cuándo actúa">Desde los primeros atrasos</td><td data-l="Información típica">Atraso, contacto, pagos</td><td data-l="Uso">Priorizar gestión (capacidad × voluntad)</td></tr>
+<tr><td data-l="Modelo">Estimador de ingresos</td><td data-l="Cuándo actúa">Admisión</td><td data-l="Información típica">Señales indirectas</td><td data-l="Uso">Capacidad de pago; se evalúa por tramos de tolerancia</td></tr>
+<tr><td data-l="Modelo">Segmentación</td><td data-l="Cuándo actúa">Cartera</td><td data-l="Información típica">Provisión / saldo</td><td data-l="Uso">Agrupar; suele ser redundante con la PD (bastaría cortar el score en tramos)</td></tr>
 </table></div>
 
 <h4>El problema del modelo proforma: endogeneidad</h4>
@@ -279,13 +295,13 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p>La clase 1 fijó las decisiones de diseño. Ahora se aplican a la base del proyecto: <b>76 108 créditos</b> originados entre enero de 2025 y julio de 2026, una fila por cliente y crédito, con 64 columnas.</p>
 
 <h3 id="c2-catalogo">1. Antes de tocar nada: clasificar las columnas<small>No todo lo que está en la tabla puede entrar</small></h3>
-<div class="scroll"><table>
+<div class="scroll"><table class="fichas">
 <tr><th>Grupo</th><th>Ejemplos</th><th>¿Puede ser predictor?</th></tr>
-<tr><td>Identificadores</td><td>id de cliente y de crédito</td><td>No</td></tr>
-<tr><td>Temporales</td><td>mes de originación, fin de desempeño</td><td>No (sirven para partir muestras)</td></tr>
-<tr><td>Posteriores a la originación</td><td>mes del primer atraso, marcas de atraso, pérdida a 12 meses</td><td><b>Nunca</b>: son el futuro</td></tr>
-<tr><td>Sin sentido (puestas a propósito)</td><td>color preferido, signo zodiacal, último dígito del celular, número aleatorio</td><td>No; sirven de <b>control</b>: un buen método de selección debe rechazarlas</td></tr>
-<tr><td>Candidatas</td><td>ingresos, deudas, historial de atraso, puntualidad de servicios, etc.</td><td>Sí</td></tr>
+<tr><td data-l="Grupo">Identificadores</td><td data-l="Ejemplos">id de cliente y de crédito</td><td data-l="¿Puede ser predictor?">No</td></tr>
+<tr><td data-l="Grupo">Temporales</td><td data-l="Ejemplos">mes de originación, fin de desempeño</td><td data-l="¿Puede ser predictor?">No (sirven para partir muestras)</td></tr>
+<tr><td data-l="Grupo">Posteriores a la originación</td><td data-l="Ejemplos">mes del primer atraso, marcas de atraso, pérdida a 12 meses</td><td data-l="¿Puede ser predictor?"><b>Nunca</b>: son el futuro</td></tr>
+<tr><td data-l="Grupo">Sin sentido (puestas a propósito)</td><td data-l="Ejemplos">color preferido, signo zodiacal, último dígito del celular, número aleatorio</td><td data-l="¿Puede ser predictor?">No; sirven de <b>control</b>: un buen método de selección debe rechazarlas</td></tr>
+<tr><td data-l="Grupo">Candidatas</td><td data-l="Ejemplos">ingresos, deudas, historial de atraso, puntualidad de servicios, etc.</td><td data-l="¿Puede ser predictor?">Sí</td></tr>
 </table></div>
 <div class="caja"><b class="t">Número guardado no significa variable numérica</b><p>Un código de categoría escrito como 1, 2, 3 no tiene orden ni distancia. Se trata como categórico. Del mismo modo, valores especiales como −999999 o −999998 representan <b>tipos de dato faltante</b>: se excluyen de las estadísticas y del cálculo de la transformación, pero la fila no se borra de la base.</p></div>
 
@@ -818,7 +834,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></
 <details class="ejemplo"><summary>Dos modelos con el mismo Gini: uno predice PD el doble de altas. ¿Cuál prefieres?</summary><p>El calibrado; el Gini no distingue niveles y la provisión y el precio dependen del nivel.</p></details>
 <details class="ejemplo"><summary>¿Por qué no basta que la PD media coincida con la tasa observada?</summary><p>Los errores de arriba y abajo se compensan, como en la tabla de ventiles. Hay que mirar por grupo.</p></details>
 
-</main></div>
+</main></div><a class="arriba" href="#toc" aria-label="Volver arriba">↑</a>
 <script>
 var t=document.getElementById("toc"),grupo=null,grupos=[];
 t.querySelectorAll("a").forEach(function(a){var h=document.getElementById(a.hash.slice(1));
