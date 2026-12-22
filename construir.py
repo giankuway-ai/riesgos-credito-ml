@@ -4,7 +4,7 @@
 Uso: python3 material/construir.py [provisiones|pricing|proyecto]
 Reutiliza estilos y KaTeX de ../../estadistica-no-parametrica/html.
 """
-import base64, glob, os, re, sys
+import base64, glob, os, re, subprocess, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(AQUI, "../../estadistica-no-parametrica/html")
@@ -41,6 +41,22 @@ main details[open]>summary::before{content:"−";background:var(--ac);color:#fff
 main details>:not(summary){margin-left:50px;margin-right:16px}
 button.todas{font:600 13px system-ui;color:var(--ac);background:#fff;border:1px solid #b7ddd6;border-radius:99px;padding:4px 14px;cursor:pointer}
 @media(max-width:600px){main details>:not(summary){margin-left:16px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#ver-toc,.desliza{display:none}
+nav.toc label{display:block;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--su)}
+@media(max-width:900px){
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);max-height:70vh;overflow:auto;padding:0}
+nav.toc label{margin:0;padding:12px 0;cursor:pointer}
+nav.toc label::after{content:" · índice ▾";color:var(--ac)}
+#ver-toc:not(:checked)~a{display:none!important}
+html{scroll-padding-top:56px}}
+@media(max-width:600px){
+.svgw{overflow-x:auto}
+.svgw svg{min-width:var(--w)}
+.desliza{display:block;margin:8px 0 0;font-size:.78rem;color:var(--su)}
+.katex-display>.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+table{font-size:.85rem}th,td{padding:5px 6px}}
 """
 
 
@@ -89,6 +105,31 @@ def mapa(mod):
     return "".join(h)
 
 
+def diagramas(cuerpo):
+    """En el celular los SVG anchos no se encogen: se deslizan hacia los lados."""
+    def envolver(m):
+        vb = re.search(r'viewBox="\s*[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)', m.group(0))
+        if not vb or float(vb.group(1)) <= 420:
+            return m.group(0)
+        return (f'<p class="desliza">Desliza el diagrama hacia los lados →</p>'
+                f'<div class="svgw" style="--w:{round(float(vb.group(1)) * .85)}px">{m.group(0)}</div>')
+    return re.sub(r"<svg\b.*?</svg>", envolver, cuerpo, flags=re.S)
+
+
+def indice(cuerpo):
+    """Índice escrito en el HTML, para que exista aunque el visor no ejecute JavaScript."""
+    enlaces = []
+    def titulo(m):
+        nivel, attrs, dentro = m.groups()
+        propio = re.search(r'\sid="([^"]+)"', attrs)
+        ident = propio.group(1) if propio else f"s{len(enlaces)}"
+        texto = re.sub(r"<[^>]+>", "", dentro.split("<small")[0]).strip()
+        enlaces.append(f'<a class="{"clase" if nivel == "2" else "sub"}" href="#{ident}">{texto}</a>')
+        return f'<h{nivel}{attrs if propio else attrs + f" id={chr(34)}{ident}{chr(34)}"}>{dentro}</h{nivel}>'
+    cuerpo = re.sub(r"<h([23])\b([^>]*)>(.*?)</h\1>", titulo, cuerpo, flags=re.S)
+    return "".join(enlaces), cuerpo
+
+
 def armar(mod):
     partes = sorted(glob.glob(os.path.join(AQUI, "contenido", mod, "*.html")))
     if not partes:
@@ -99,22 +140,20 @@ def armar(mod):
     if rep:
         print(f"  AVISO {mod}: id repetidos {rep}")
     estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA
-    js = lambda f: leer(BASE, "vendor", f).replace("</script", "<\\/script")
     titulo = MODULOS[mod]
+    enlaces, cuerpo = indice(mapa(mod) + "\n" + diagramas(cuerpo))
     html = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title><style>{katex_css()}</style><style>{estilo}</style></head>
-<body><div class="pagina"><nav class="toc" id="toc"><b>{titulo}</b></nav><main>
+<body><div class="pagina"><nav class="toc" id="toc"><input type="checkbox" id="ver-toc"><label for="ver-toc">{titulo}</label>{enlaces}</nav><main>
 <header><p class="chip">ML Riesgo de Crédito · material teórico</p><h1>{titulo}</h1></header>
-{mapa(mod)}
 {cuerpo}
 </main></div>
-<script>{js("katex.min.js")}</script><script>{js("auto-render.min.js")}</script>
 <script>
-renderMathInElement(document.body,{{delimiters:[{{left:"$$",right:"$$",display:true}},{{left:"$",right:"$",display:false}}]}});
 var t=document.getElementById("toc"),grupo=null,grupos=[];
-document.querySelectorAll("main h2, main h3").forEach(function(h,i){{if(!h.id)h.id="s"+i;var a=document.createElement("a");a.href="#"+h.id;a.textContent=h.firstChild.textContent;t.appendChild(a);
-if(h.tagName=="H2"){{a.className="clase";grupo={{h:h,a:a,subs:[]}};grupos.push(grupo);a.onclick=function(){{abrir(a)}}}}else{{a.className="sub";if(grupo)grupo.subs.push(a)}}}});
+t.querySelectorAll("a").forEach(function(a){{var h=document.getElementById(a.hash.slice(1));
+if(a.className=="clase"){{grupo={{h:h,a:a,subs:[]}};grupos.push(grupo)}}else if(grupo)grupo.subs.push(a);
+a.addEventListener("click",function(){{document.getElementById("ver-toc").checked=false;if(a.className=="clase")abrir(a)}})}});
 function abrir(a){{grupos.forEach(function(g){{var si=g.a===a;g.a.classList.toggle("abierta",si);g.subs.forEach(function(s){{s.classList.toggle("ver",si)}})}})}}
 function actual(){{var g=grupos[0];grupos.forEach(function(x){{if(x.h.getBoundingClientRect().top<innerHeight/3)g=x}});if(g&&!g.a.classList.contains("abierta"))abrir(g.a)}}
 addEventListener("scroll",actual,{{passive:true}});actual();
@@ -122,6 +161,10 @@ var vistos=new Set();
 document.querySelectorAll("main details").forEach(function(d){{if(vistos.has(d))return;var lista=[d],n=d.nextElementSibling;while(n&&n.tagName=="DETAILS"){{lista.push(n);n=n.nextElementSibling}}lista.forEach(function(x){{vistos.add(x)}});
 if(lista.length<3)return;var b=document.createElement("button");b.className="todas";b.textContent="Mostrar todas";b.onclick=function(){{var abre=lista.some(function(x){{return !x.open}});lista.forEach(function(x){{x.open=abre}});b.textContent=abre?"Ocultar todas":"Mostrar todas"}};d.before(b)}});
 </script></body></html>"""
+    p = subprocess.run(["node", os.path.join(BASE, "prerender.js")], input=html, capture_output=True, text=True, encoding="utf8")
+    if p.returncode:
+        sys.exit(f"{mod}: fórmula con error\n{p.stderr[-1500:]}")
+    html = p.stdout
     destino = os.path.join(AQUI, f"{mod}.html")
     open(destino, "w", encoding="utf8").write(html)
     print(destino, len(html) // 1024, "KB,", len(partes), "fragmentos")
