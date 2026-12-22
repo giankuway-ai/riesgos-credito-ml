@@ -2,11 +2,13 @@
 
 Un HTML autocontenido por módulo. Se descarga y se abre en el navegador, sin internet.
 
-| Módulo | Archivo |
+## Descargar el material
+
+| Módulo | Descargar |
 |---|---|
-| Provisiones y NIIF 9 (10 clases) | [provisiones.html](provisiones.html) |
-| Pricing (5 clases) | [pricing.html](pricing.html) |
-| Proyecto: el modelo (5 clases) | [proyecto.html](proyecto.html) |
+| Provisiones y NIIF 9 (10 clases) | [⬇️ HTML](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/provisiones.html) |
+| Pricing (5 clases) | [⬇️ HTML](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html) |
+| Proyecto: el modelo (5 clases) | [⬇️ HTML](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html) |
 
 El texto está en `contenido/`. `construir.py` arma los HTML y toma estilos y KaTeX de
 `../../estadistica-no-parametrica/html` (no incluidos aquí).
