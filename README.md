@@ -46,23 +46,26 @@ Es el ejemplo hecho a mano de la clase 1 de Provisiones. El crédito es el mismo
 
 En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados.
 
-## Más detalles
+**Falta:** revisar los números de forma independiente y quitar lo que se repite entre las clases 5 y 6 de Provisiones.
+
+## Cómo se construyó
+
+<picture>
+<source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
+<img src="assets/proceso.svg" width="100%" alt="Siete pasos: reunir, escribir, calcular, armar, ajustar a celular, publicar y animar">
+</picture>
 
 <details>
-<summary><b>Estado y pendientes</b></summary>
+<summary><b>Cada paso y su script</b></summary>
 
-- [x] Las 20 clases escritas, con preguntas de repaso
-- [x] Lectura en el celular
-- [ ] Las clases 5 y 6 de Provisiones se repiten en parte
-- [ ] Los números no se han revisado de forma independiente (las animaciones sí recalculan o comparan los que usan)
-
-</details>
-
-<details>
-<summary><b>Cómo se construye</b></summary>
-
-- El texto está en [`contenido/`](contenido), con las reglas de redacción en [`GUIA.md`](GUIA.md).
-- [`construir.py`](construir.py) arma los HTML y toma estilos y KaTeX de `../../estadistica-no-parametrica/html` (no incluidos aquí).
-- [`assets/banner.py`](assets/banner.py) genera la cabecera y [`assets/animaciones.py`](assets/animaciones.py) las demás animaciones.
+| Paso | Qué se hizo | Con qué |
+|---|---|---|
+| 1. Reunir | el material del curso, ordenado por clase; no se publica aquí | en la PC |
+| 2. Escribir | 20 clases a partir de ese material | Claude, con las reglas de [`GUIA.md`](GUIA.md); el texto está en [`contenido/`](contenido) |
+| 3. Calcular | los números de los ejemplos, antes de escribirlos | Python, sin script publicado |
+| 4. Armar | un HTML por módulo, con estilos y fórmulas dentro del archivo | [`construir.py`](construir.py); usa estilos y KaTeX de `../../estadistica-no-parametrica/html`, no incluidos aquí |
+| 5. Ajustar a celular | índice plegable, tablas en tarjetas, diagramas deslizables y fórmulas ya armadas | [`construir.py`](construir.py) |
+| 6. Publicar | los tres HTML para descargar | [descargas en GitHub](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) |
+| 7. Animar | la cabecera, la idea central y dos animaciones por módulo; este diagrama va aparte | [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py), [`proceso.py`](assets/proceso.py) |
 
 </details>
