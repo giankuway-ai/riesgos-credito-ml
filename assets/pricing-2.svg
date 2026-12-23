@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<title>El saldo no dura lo prometido: S/ 10 000 a 12 meses: qué pasa si el cliente paga antes</title>
+<style>[class^=sy]{transform-box:fill-box;transform-origin:bottom}@keyframes sx4_96{0%,4%{clip-path:inset(0 100% 0 0)}20%,96%{clip-path:inset(0 0 0 0)}98%,100%{clip-path:inset(0 100% 0 0)}}@keyframes op20_96{0%,20%{opacity:0}22%,96%{opacity:1}98%,100%{opacity:0}}@keyframes sx36_96{0%,36%{clip-path:inset(0 100% 0 0)}52%,96%{clip-path:inset(0 0 0 0)}98%,100%{clip-path:inset(0 100% 0 0)}}@keyframes op46_96{0%,46%{opacity:0}48%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op56_96{0%,56%{opacity:0}58%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op66_96{0%,66%{opacity:0}68%,96%{opacity:1}98%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.sx4_96{animation:sx4_96 14s linear infinite}.op20_96{animation:op20_96 14s linear infinite}.sx36_96{animation:sx36_96 14s linear infinite}.op46_96{animation:op46_96 14s linear infinite}.op56_96{animation:op56_96 14s linear infinite}.op66_96{animation:op66_96 14s linear infinite}}</style>
+<rect width="440" height="260" rx="12" fill="#0d1117"/>
+<text x="20.0" y="31.0" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">El saldo no dura lo prometido</text>
+<text x="20.0" y="52.0" fill="#8b949e" font-size="12.58" font-weight="400" text-anchor="start">S/ 10 000 a 12 meses: qué pasa si el cliente paga antes</text>
+<path d="M40,212H410" stroke="#30363d"/>
+<text x="40.0" y="229.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">hoy</text>
+<text x="132.5" y="229.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">mes 3</text>
+<text x="286.7" y="229.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">mes 8</text>
+<text x="410.0" y="229.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">mes 12</text>
+<g class="sx4_96"><path d="M40.0,78.0 L70.8,87.9 L101.7,98.0 L132.5,108.3 L163.3,118.8 L194.2,129.6 L225.0,140.6 L255.8,151.9 L286.7,163.4 L317.5,175.1 L348.3,187.2 L379.2,199.4 L410.0,212.0" fill="none" stroke="#79a8ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/></g>
+<g class="op20_96"><text x="212.0" y="112.0" fill="#79a8ff" font-size="13.5" font-weight="400" text-anchor="start">según contrato: gana S/ 520</text></g>
+<g class="sx36_96"><path d="M40.0,212.0 L40.0,78.0 L70.8,87.9 L101.7,98.0 L132.5,108.3 L132.5,134.0 L163.3,141.9 L194.2,150.0 L225.0,158.3 L255.8,166.8 L286.7,175.4 L286.7,212.0" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linejoin="round" style="fill:#4ade80;fill-opacity:.16"/></g>
+<g class="op46_96"><circle cx="132.5" cy="134.0" r="4.5" fill="#e6edf3"/></g>
+<g class="op46_96"><text x="52.0" y="186.0" fill="#e6edf3" font-size="12.5" font-weight="400" text-anchor="start">adelanta 2 cuotas</text></g>
+<g class="op56_96"><circle cx="286.7" cy="212" r="4.5" fill="#e6edf3"/></g>
+<g class="op56_96"><text x="278.7" y="203.0" fill="#e6edf3" font-size="12.5" font-weight="400" text-anchor="end">cancela todo</text></g>
+<g class="op66_96"><text x="220.0" y="250.0" fill="#4ade80" font-size="14" font-weight="700" text-anchor="middle">con pagos adelantados: gana S/ 321</text></g>
+</svg>

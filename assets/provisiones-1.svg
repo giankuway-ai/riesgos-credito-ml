@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<title>PD de vida: ¿cuándo cae?: Bucket B12, el más riesgoso: cada mes cae parte de los que quedan</title>
+<style>[class^=sy]{transform-box:fill-box;transform-origin:bottom}@keyframes op3_96{0%,3%{opacity:0}5%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op23_96{0%,23%{opacity:0}25%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op29_96{0%,29%{opacity:0}31%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op43_96{0%,43%{opacity:0}45%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op49_96{0%,49%{opacity:0}51%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op63_96{0%,63%{opacity:0}65%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op69_96{0%,69%{opacity:0}71%,96%{opacity:1}98%,100%{opacity:0}}@keyframes op76_96{0%,76%{opacity:0}78%,96%{opacity:1}98%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.op3_96{animation:op3_96 14s linear infinite}.op23_96{animation:op23_96 14s linear infinite}.op29_96{animation:op29_96 14s linear infinite}.op43_96{animation:op43_96 14s linear infinite}.op49_96{animation:op49_96 14s linear infinite}.op63_96{animation:op63_96 14s linear infinite}.op69_96{animation:op69_96 14s linear infinite}.op76_96{animation:op76_96 14s linear infinite}}</style>
+<rect width="440" height="260" rx="12" fill="#0d1117"/>
+<text x="20.0" y="31.0" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">PD de vida: ¿cuándo cae?</text>
+<text x="20.0" y="52.0" fill="#8b949e" font-size="12.58" font-weight="400" text-anchor="start">Bucket B12, el más riesgoso: cada mes cae parte de los que quedan</text>
+<path d="M24,220H416" stroke="#30363d"/>
+<g class="op3_96"><rect x="34.0" y="92.0" width="78.0" height="128.0" rx="2" fill="#79a8ff" fill-opacity=".45"/></g>
+<g class="op3_96"><text x="73.0" y="208.0" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="middle">100.0%</text></g>
+<text x="73.0" y="236.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">hoy</text>
+<g class="op23_96"><rect x="132.0" y="108.0" width="78.0" height="112.0" rx="2" fill="#79a8ff" fill-opacity=".45"/></g>
+<g class="op23_96"><text x="171.0" y="208.0" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="middle">87.5%</text></g>
+<text x="171.0" y="236.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">mes 1</text>
+<g class="op29_96"><rect x="132.0" y="92.0" width="78.0" height="16.0" rx="2" fill="#fb923c" /></g>
+<g class="op29_96"><text x="171.0" y="86.0" fill="#fb923c" font-size="13" font-weight="400" text-anchor="middle">cae 12.5%</text></g>
+<g class="op43_96"><rect x="230.0" y="119.9" width="78.0" height="100.1" rx="2" fill="#79a8ff" fill-opacity=".45"/></g>
+<g class="op43_96"><text x="269.0" y="208.0" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="middle">78.2%</text></g>
+<text x="269.0" y="236.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">mes 2</text>
+<g class="op49_96"><rect x="230.0" y="108.0" width="78.0" height="11.8" rx="2" fill="#fb923c" /></g>
+<g class="op49_96"><text x="269.0" y="102.0" fill="#fb923c" font-size="13" font-weight="400" text-anchor="middle">cae 9.2%</text></g>
+<g class="op63_96"><rect x="328.0" y="128.7" width="78.0" height="91.3" rx="2" fill="#79a8ff" fill-opacity=".45"/></g>
+<g class="op63_96"><text x="367.0" y="208.0" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="middle">71.3%</text></g>
+<text x="367.0" y="236.0" fill="#8b949e" font-size="12" font-weight="400" text-anchor="middle">mes 3</text>
+<g class="op69_96"><rect x="328.0" y="119.9" width="78.0" height="8.8" rx="2" fill="#fb923c" /></g>
+<g class="op69_96"><text x="367.0" y="113.9" fill="#fb923c" font-size="13" font-weight="400" text-anchor="middle">cae 6.9%</text></g>
+<text x="20.0" y="255.0" fill="#79a8ff" font-size="12" font-weight="400" text-anchor="start">sin default</text>
+<g class="op76_96"><text x="420.0" y="255.0" fill="#fb923c" font-size="13" font-weight="700" text-anchor="end">PD acumulada a 3 meses: 28.7%</text></g>
+</svg>
