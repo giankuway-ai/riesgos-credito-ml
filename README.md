@@ -46,7 +46,7 @@ Es el ejemplo hecho a mano de la clase 1 de Provisiones. El crédito es el mismo
 
 En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados.
 
-**Falta:** revisar los números de forma independiente y quitar lo que se repite entre las clases 5 y 6 de Provisiones.
+**Falta:** revisar los números de forma independiente.
 
 ## Cómo se construyó
 

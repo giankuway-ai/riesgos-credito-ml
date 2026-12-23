@@ -6,7 +6,7 @@ Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EA
 
 <p align="center"><img src="../../assets/provisiones-1.svg" width="640" alt="Barras: de los clientes más riesgosos, 28.7 % cae en default en tres meses"></p>
 
-<p align="center"><sub>Clase 6: de los clientes del bucket más riesgoso (B12), en qué mes cae cada parte. Esa curva entra al ECL.</sub></p>
+<p align="center"><sub>Clase 5: de los clientes del bucket más riesgoso (B12), en qué mes cae cada parte. Esa curva entra al ECL.</sub></p>
 
 <p align="center"><img src="../../assets/provisiones-2.svg" width="640" alt="Barras: la PD a 12 meses, a 5 años y de toda la vida"></p>
 
@@ -20,8 +20,8 @@ Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EA
 | 2 | [Staging, SICR y cálculo de la provisión](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c2) | ¿12 meses o toda la vida? |
 | 3 | [Construir la base de la PD a 12 meses](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c3) | ¿Con qué datos? |
 | 4 | [Scorecard: WOE, logística, calibración y validación](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c4) | ¿Quién y cuántos? |
-| 5 | [PD lifetime por buckets](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5) | ¿En qué momento? |
-| 6 | [PD de vida y forward looking](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c6) | ¿Y si cambia la economía? |
+| 5 | [PD de vida: buckets, matriz y PD marginal](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5) | ¿En qué momento? |
+| 6 | [Forward looking: θ, macro y escenarios](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c6) | ¿Y si cambia la economía? |
 | 7 | [LGD: workout, cura, severidad y ELBE](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c7) | ¿Qué fracción pierdo? |
 | 8 | [EAD: cronograma, mora, prepago y líneas](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c8) | ¿Cuánto me deberá? |
 | 9 | [Staging (SICR) y cálculo del ECL](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c9) | ¿Cómo se junta todo? |

@@ -12,7 +12,7 @@
 </table></div>
 
 <h3 id="c8-que">1. Qué es la EAD<small>El tercer factor</small></h3>
-<p>Ya tenemos <i>si cae</i> (PD, clase 6) y <i>qué fracción se pierde</i> (LGD, clase 7). Falta <b>sobre cuánto</b>. La EAD (<i>Exposure at Default</i>) es la deuda que habrá en el momento del default. Hay dos mundos:</p>
+<p>Ya tenemos <i>si cae</i> (PD, clases 5 y 6) y <i>qué fracción se pierde</i> (LGD, clase 7). Falta <b>sobre cuánto</b>. La EAD (<i>Exposure at Default</i>) es la deuda que habrá en el momento del default. Hay dos mundos:</p>
 <div class="ficha">
 <div><b>Amortizables</b>Hipotecario, vehicular, préstamo en cuotas: el saldo baja según un cronograma. La EAD depende de cuándo caiga.</div>
 <div><b>Revolventes</b>Tarjetas y líneas: el cliente puede seguir usando la línea antes de caer. La EAD suele ser mayor que el saldo de hoy.</div>
@@ -78,7 +78,7 @@
 <p>En validación, observado/modelo por año: 2016 3.70/3.70, 2017 3.82/3.94, 2018 4.66/4.60 (correlación mensual 0.83). El pico de 2010 se explica porque bajaron las tasas de mercado. Para proyectar, la tasa de mercado se deja fija en la de diciembre de 2015 (3.48%).</p>
 <h4>Exposición esperada</h4>
 <div class="formula">$$EAD^{esp}_t = EAD^{si\ cae}_t \times \underbrace{\prod_{k=1}^{t-1}(1-SMM_k)}_{\text{sigue en cartera}}$$</div>
-<p>Default y prepago son <b>riesgos competidores</b>: si pasa uno, ya no puede pasar el otro. Por eso la PD marginal de la clase 6 es de default puro y el prepago entra aquí una sola vez.</p>
+<p>Default y prepago son <b>riesgos competidores</b>: si pasa uno, ya no puede pasar el otro. Por eso la PD marginal de la clase 5 es de default puro y el prepago entra aquí una sola vez.</p>
 <div class="ejemplo"><b class="t">Cuenta 6013193 (regla del notebook)</b>
 <div class="scroll"><table><tr><th class="n">Mes</th><th class="n">Cronograma</th><th class="n">EAD si cae</th><th class="n">SMM</th><th class="n">Sigue</th><th class="n">EAD esperada</th></tr>
 <tr><td class="n">1</td><td class="n">131 488</td><td class="n">133 581</td><td class="n">0.63%</td><td class="n">100%</td><td class="n">133 581</td></tr>

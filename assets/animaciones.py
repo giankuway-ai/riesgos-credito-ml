@@ -88,7 +88,7 @@ def ecl():
 
 
 def provisiones_1():
-    """Clase 6, «100 clientes en B12, tres meses»."""
+    """Clase 5, «100 clientes en B12, tres meses»."""
     vivos, marg = [1.0], []
     for h in (.1252, .1057, .0881):
         marg.append(vivos[-1] * h)
@@ -111,7 +111,7 @@ def provisiones_1():
 
 
 def provisiones_2():
-    """Clase 6, tabla «Lo que se obtiene en la cartera»."""
+    """Clase 6, tabla «Por bucket»."""
     filas = [('B1', .18, 4.60, 11.89), ('B6', .78, 6.85, 20.30), ('B9', 4.20, 14.96, 31.67), ('B12', 48.62, 55.86, 61.56)]
     fuente = (Path(__file__).parents[1] / 'contenido/provisiones/06.html').read_text(encoding='utf-8')
     for f in filas:

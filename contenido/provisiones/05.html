@@ -1,31 +1,45 @@
-<h2 id="c5">Clase 5 — PD lifetime por buckets y entrada al forward looking</h2>
+<h2 id="c5">Clase 5 — PD de vida: buckets, matriz y PD marginal</h2>
 
 <h3 id="c5-hoja">Hoja resumen</h3>
 <div class="scroll"><table>
 <tr><th>Idea</th><th>En una línea</th></tr>
-<tr><td><a href="#c5-para">Para qué</a></td><td>Comparar en SICR y provisionar Stage 2 año a año.</td></tr>
-<tr><td><a href="#c5-matriz">Matriz de migración</a></td><td>Probabilidad de pasar de un bucket a otro en <b>un mes</b>.</td></tr>
+<tr><td><a href="#c5-para">Por qué no basta la PD a 12 meses</a></td><td>Stage 2 pide la probabilidad de caer en <b>cada periodo futuro</b> hasta el vencimiento.</td></tr>
+<tr><td><a href="#c5-buckets">Buckets y estados</a></td><td>La PD a 12 meses se corta en tramos de riesgo y se sigue cómo se mueven las cuentas.</td></tr>
+<tr><td><a href="#c5-matriz">Matriz de transición</a></td><td>Probabilidad de pasar de un bucket a otro en <b>un mes</b>; default y cancelado son absorbentes.</td></tr>
 <tr><td><a href="#c5-hazard">Hazard, supervivencia, marginal</a></td><td>$PD^{marg}_t=h_t\,S_{t-1}$.</td></tr>
-<tr><td><a href="#c5-interp">Interpolación</a></td><td>Pasar la macro trimestral a meses sin cambiar el trimestre.</td></tr>
-<tr><td><a href="#c5-theta">θ</a></td><td>Un número por mes que desplaza toda la matriz según la macro.</td></tr>
-<tr><td><a href="#c5-esc">Escenarios</a></td><td>Base, adverso y optimista, ponderados.</td></tr>
+<tr><td><a href="#c5-curva">Forma de la curva</a></td><td>La del bucket malo baja y la del bueno sube: reversión a la media.</td></tr>
 </table></div>
-<p>La clase 4 entregó una PD a 12 meses. NIIF 9 necesita además la PD de <b>toda la vida</b>: para comparar contra el origen (SICR) y para el ECL de Stage 2, que usa la PD <b>marginal</b> de cada periodo. En Stage 3 la PD es 1.</p>
 
-<h3 id="c5-para">1. Buckets y estados de salida</h3>
-<p>Se agrupan las cuentas en 12 <b>buckets</b> según la PD del modelo: deciles hasta 90, y los tramos 90–95, 95–99 y 99+ para separar la cola riesgosa. Los cortes se fijan una vez con datos hasta 2015 y no se mueven.</p>
+<h3 id="c5-para">1. De la PD a 12 meses a la PD de vida<small>Qué le falta al modelo anterior</small></h3>
+<p>El modelo de PD de la clase 4 responde una sola pregunta: <i>¿cuál es la probabilidad de que esta cuenta caiga en default en los próximos 12 meses?</i> Está ordenado (discrimina bien) y calibrado PIT (el nivel se parece al del último año observado). Eso alcanza para el <b>stage 1</b>, que provisiona 12 meses.</p>
+<p>El <b>stage 2</b> provisiona toda la vida remanente. Un crédito al que le quedan 3 años necesita saber cuánto riesgo hay en el año 1, cuánto en el año 2 y cuánto en el año 3, porque en cada periodo la deuda es distinta (amortiza) y por tanto la pérdida también. No sirve un solo número para toda la vida: se necesita una <b>curva</b>. La PD de vida también sirve para comparar contra el origen (SICR). En el <b>stage 3</b> la PD es 1.</p>
+<div class="caja"><b class="t">La pregunta del stage 2</b><p>“¿Cuál es la probabilidad de que caiga <b>en esta ventana</b>, dado que llegó vivo a ella?” y luego “¿y cuál es la probabilidad, vista desde hoy, de que caiga justo en esa ventana?”. Son dos cosas distintas: la primera es el <b>hazard</b>, la segunda la <b>PD marginal</b>.</p></div>
+<h4>Cuánta historia usar</h4>
+<p>La ventana de construcción depende del plazo de la cartera. Se mira la distribución del plazo remanente (la mediana es un buen representante) y se usa una historia coherente con él. Hipotecario (cronogramas de 20 a 25 años): se trabaja con 15 años o más. PYME (3 a 5 años): una ventana de 20 años sería difícil de defender. Más allá de lo observado, la curva se congela o se extrapola con un supuesto explícito.</p>
+
+<h3 id="c5-buckets">2. Buckets de riesgo y estados de la cuenta<small>Ordenar para poder contar</small></h3>
+<h4>El bucket</h4>
+<p>Cada mes se aplica el modelo de PD a 12 meses a cada cuenta viva y el resultado se corta en tramos. El tramo es el <b>bucket</b> (o grado). En la cartera del curso son 12: los deciles de la PD, con el último decil partido en tres (percentiles 90–95, 95–99 y 99 en adelante), porque ahí se concentra el riesgo. Los cortes se fijan con la muestra de desarrollo (hasta diciembre de 2015) y se aplican igual a todos los meses. Pueden salir de un árbol de decisión o heredarse del negocio; lo usual es tener entre 4 y 10.</p>
 <div class="scroll"><table>
 <tr><th>Bucket</th><th class="n">PD media modelo</th><th class="n">DR 12m observada</th></tr>
 <tr><td>B1</td><td class="n">0.32%</td><td class="n">0.32%</td></tr><tr><td>B2</td><td class="n">0.42%</td><td class="n">0.33%</td></tr><tr><td>B3</td><td class="n">0.51%</td><td class="n">0.41%</td></tr><tr><td>B4</td><td class="n">0.61%</td><td class="n">0.57%</td></tr><tr><td>B5</td><td class="n">0.76%</td><td class="n">0.85%</td></tr><tr><td>B6</td><td class="n">1.05%</td><td class="n">1.48%</td></tr><tr><td>B7</td><td class="n">1.55%</td><td class="n">1.95%</td></tr><tr><td>B8</td><td class="n">2.29%</td><td class="n">2.50%</td></tr><tr><td>B9</td><td class="n">3.90%</td><td class="n">4.36%</td></tr><tr><td>B10</td><td class="n">7.02%</td><td class="n">7.66%</td></tr><tr><td>B11</td><td class="n">11.20%</td><td class="n">11.59%</td></tr><tr><td>B12</td><td class="n">25.28%</td><td class="n">24.68%</td></tr>
 </table></div>
-<p>Además hay dos estados <b>absorbentes</b> (se entra y no se sale): <b>DEFAULT</b> y <b>CANCELADO</b> (prepago o fin del crédito). No confundir cancelación con <b>castigo</b>: ambos sacan la cuenta de la cartera, pero al cancelar se libera la provisión y al castigar la pérdida ya estaba reconocida. La SBS clasifica un hipotecario en Pérdida a partir de 365 días; la base del curso castiga tras 24 meses en default.</p>
+<h4>Los estados</h4>
+<p>Para cada cuenta y cada cierre se anota un estado: al día, 1 cuota atrasada, 2 cuotas, default, cancelado o castigado.</p>
+<div class="ficha">
+<div><b>Cancelado</b>El cliente pagó todo el capital. La cuenta sale de cartera por una buena razón: no se perdió lo prestado. La provisión se libera.</div>
+<div><b>Castigado</b>La cuenta estuvo mucho tiempo en default, ya está provisionada al 100% (la pérdida ya se reconoció) y se retira del balance. Sale por una mala razón.</div>
+</div>
+<p>Las dos desaparecen de la cartera, pero confundirlas sesga la PD y el gasto. En Perú, el castigo exige que la deuda esté clasificada como Pérdida y provisionada al 100% (para hipotecario, Pérdida recién con más de 365 días de atraso). En la cartera del curso se castiga a los 24 meses en default.</p>
 <h4>Qué pasa después del default</h4>
-<p>Para la PD el default es absorbente. Que después la cuenta se cure o se castigue alimenta la <b>LGD</b>. En los 4 854 episodios cerrados de la base, 51.3% se curó (mediana 15 meses) y 48.7% se castigó (a los 24). La LGD se estima principalmente con procesos cerrados (y un tratamiento para los abiertos); la <b>ELBE</b> (mejor estimación de la pérdida esperada) es la que se aplica a las exposiciones que ya están en default.</p>
+<p>Desde default hay tres caminos: seguir ahí (95.10% cada mes), curarse y volver al día (2.49%) o castigarse (2.41%). Para la PD nada de eso importa: se mide la <b>primera llegada</b> al default, así que se trata como un estado del que no se sale.</p>
+<p>La cura y el castigo definen cuánto se pierde, y son materia de la <b>LGD</b> (clase 7). En los 4 854 episodios cerrados de la base, 51.3% se curó (mediana 15 meses) y 48.7% se castigó (a los 24). La LGD se estima principalmente con procesos cerrados (y un tratamiento para los abiertos); la <b>ELBE</b> (mejor estimación de la pérdida esperada) es la que se aplica a las exposiciones que ya están en default.</p>
 
-<h3 id="c5-matriz">2. La matriz de migración</h3>
-<p>Una <b>transición</b> es: bucket en un cierre → estado al cierre siguiente. Se cuentan todas (1 846 857 en 155 meses) y cada conteo se divide por el total de su fila.</p>
-<div class="formula">$$M_{ij}=\frac{n_{ij}}{\sum_k n_{ik}}=P(\text{estar en } j \text{ el mes siguiente}\mid \text{hoy en } i)$$</div>
-<p>Matriz <b>mensual</b> (%; las filas no mostradas y celdas menores se omiten por espacio):</p>
+<h3 id="c5-matriz">3. La matriz de transición<small>Una tabla de «de dónde a dónde»</small></h3>
+<p>También se llama matriz de migración. Se toma cada cuenta en el mes $t$ (su bucket de origen) y se mira dónde está en el mes $t+1$ (su destino). Se cuentan todas las parejas de la historia de desarrollo (1 846 857 transiciones en 155 meses) y cada fila se divide entre su total:</p>
+<div class="formula">$$M_{ij}=\frac{N_{ij}}{\sum_k N_{ik}}=P(\text{estar en } j \text{ el mes siguiente}\mid \text{hoy en } i)$$</div>
+<p>$N_{ij}$: veces que una cuenta en el bucket $i$ pasó al destino $j$. Los destinos son los 12 buckets más <b>default</b> y <b>cancelado</b> (prepago o fin del crédito). Cada fila suma 100%.</p>
+<p>Matriz <b>mensual</b> (%; se muestran cinco filas y los destinos principales):</p>
 <div class="scroll"><table>
 <tr><th>De \ a</th><th class="n">igual bucket</th><th class="n">vecino peor</th><th class="n">vecino mejor</th><th class="n">DEFAULT</th><th class="n">CANCELADO</th></tr>
 <tr><td>B1</td><td class="n">89.30</td><td class="n">5.67</td><td class="n">—</td><td class="n">0.01</td><td class="n">0.17</td></tr>
@@ -34,108 +48,57 @@
 <tr><td>B10</td><td class="n">73.24</td><td class="n">6.07</td><td class="n">15.79</td><td class="n">0.29</td><td class="n">0.46</td></tr>
 <tr><td>B12</td><td class="n">72.53</td><td class="n">—</td><td class="n">9.37</td><td class="n">12.52</td><td class="n">0.90</td></tr>
 </table></div>
-<div class="caja ojo"><b class="t">La matriz es mensual, no anual</b><p>El 12.52% de B12 es la probabilidad de caer <b>en un mes</b>. Su PD a 12 meses ronda el 49%. En clase se la presentó como si fuera una matriz a 12 meses.</p></div>
+<div class="ejemplo"><b class="t">Fila B12 de la cartera (un mes)</b>
+<div class="scroll"><table><tr><th>Destino</th><th class="n">B9</th><th class="n">B10</th><th class="n">B11</th><th class="n">B12</th><th class="n">Default</th><th class="n">Cancelado</th></tr>
+<tr><td>Probabilidad</td><td class="n">0.55%</td><td class="n">4.13%</td><td class="n">9.37%</td><td class="n">72.53%</td><td class="n">12.52%</td><td class="n">0.90%</td></tr></table></div></div>
+<div class="caja ojo"><b class="t">La matriz es mensual, no anual</b><p>El 12.52% de B12 es la probabilidad de caer <b>en un mes</b>. Su PD a 12 meses ronda el 49%.</p></div>
+<p><b>Absorbente</b> significa que de ahí no se sale: la fila de default tiene 100% en default, y la de cancelado, 100% en cancelado. Así la matriz “recuerda” quién ya cayó o ya se fue.</p>
+<p>Sobre la <b>monotonía</b>: la columna de default debe crecer de B1 a B12 (en esta cartera crece). Algunos validadores lo exigen. Al abrir por segmentos con pocos datos puede no ocurrir.</p>
+<h4>Multiplicar la matriz = avanzar en el tiempo</h4>
+<p>Si 100 clientes están hoy en B12, la fila B12 dice cómo quedan en un mes. Los que siguen vivos, ahora repartidos en varios buckets, se pasan otra vez por sus respectivas filas. Eso es multiplicar matrices: $M^2$ da dos meses, $M^t$ da $t$ meses. En la práctica basta multiplicar el vector de clientes por la matriz: $v_t=v_{t-1}M$.</p>
 <p>El supuesto fuerte es <b>Markov</b>: lo que ocurra el mes siguiente depende solo del bucket de hoy, no de la historia anterior ni de la antigüedad. Es lo que permite multiplicar matrices, y es también su principal limitación.</p>
 
-<h3 id="c5-hazard">3. De la matriz a la PD marginal</h3>
-<p>Para proyectar se parte con 100 clientes en un bucket y cada mes se reparten según su fila: es multiplicar un vector por la matriz, $v_t=v_{t-1}M$.</p>
-<div class="ficha">
-<div><b>Hazard $h_t$</b>De los que seguían expuestos al empezar el mes $t$, fracción que cae en ese mes.</div>
-<div><b>Supervivencia $S_t$</b>Fracción que no ha caído hasta $t$: $S_t=S_{t-1}(1-h_t)$, $S_0=1$.</div>
-<div><b>PD marginal</b>Probabilidad, vista desde hoy, de caer justo en $t$: $h_t S_{t-1}$.</div>
-<div><b>PD acumulada</b>$1-S_t=\sum_{k\le t}h_kS_{k-1}$.</div>
-</div>
+<h3 id="c5-hazard">4. Hazard, supervivencia y PD marginal<small>Las tres piezas que salen de la matriz</small></h3>
+<div class="formula">$$h_t=\frac{\text{caen en default en el mes }t}{\text{vivos al inicio del mes }t}\qquad S_t=S_{t-1}(1-h_t),\; S_0=1\qquad PD^{marg}_t=S_{t-1}\,h_t$$</div>
+<ul>
+<li><b>Hazard</b> $h_t$: probabilidad <b>condicional</b>: de los que siguen vivos (ni default ni cancelados), qué parte cae en el mes $t$.</li>
+<li><b>Supervivencia</b> $S_t$: probabilidad de no haber caído hasta el final del mes $t$.</li>
+<li><b>PD marginal</b>: probabilidad, vista desde hoy, de caer <b>justo</b> en el mes $t$. Exige haber sobrevivido antes, por eso se multiplica por $S_{t-1}$. Es la que entra al ECL.</li>
+<li><b>PD acumulada</b>: $1-S_t=\sum_{k\le t}h_kS_{k-1}$. La PD a 12 meses suma las 12 primeras marginales; la de vida suma hasta el plazo remanente de <b>cada cuenta</b>.</li>
+</ul>
 <p>Con hazards de 3%, 4% y 5%: marginales 3.00%, 3.88% y 4.66%; supervivencia final 88.46%.</p>
-<div class="ejemplo"><b class="t">100 clientes hoy en B12</b>
-<p><b>Mes 1:</b> 0.55 van a B9, 4.13 a B10, 9.37 a B11, 72.53 se quedan, <b>12.52 caen</b> y 0.90 cancelan. $h_1=12.52\%$.</p>
-<p><b>Mes 2:</b> siguen vigentes $100-12.52-0.90=86.58$; de ellos caen 9.155. $h_2=9.155/86.58=10.57\%$. La marginal «default puro» es $h_2\,S_1=10.57\%\times0.8748=9.25\%$.</p>
-<p><b>Mes 3:</b> $h_3=8.81\%$. <b>Mes 12:</b> $h_{12}=1.70\%$, marginal 0.87%.</p></div>
-<p>El cuaderno encadena la supervivencia solo contra el default: el prepago no se descuenta en la PD porque entrará por la EAD. Por eso la marginal (9.25) no coincide con los 9.155 clientes que caen por cada 100 iniciales, donde los que cancelaron ya no pueden caer (<b>riesgos competitivos</b>). Lo que importa es no descontar el prepago dos veces ni ninguna.</p>
-<h4>Por qué la curva del bucket malo baja y la del bueno sube</h4>
+<div class="ejemplo"><b class="t">100 clientes en B12, tres meses</b>
+<div class="scroll"><table>
+<tr><th class="n">Mes</th><th class="n">Vivos al inicio</th><th class="n">Hazard</th><th class="n">$S_{t-1}$</th><th class="n">PD marginal</th><th class="n">$S_t$</th><th class="n">PD acumulada</th></tr>
+<tr><td class="n">1</td><td class="n">100.00</td><td class="n">12.52%</td><td class="n">1.0000</td><td class="n">12.52%</td><td class="n">0.8748</td><td class="n">12.52%</td></tr>
+<tr><td class="n">2</td><td class="n">86.58</td><td class="n">10.57%</td><td class="n">0.8748</td><td class="n">9.25%</td><td class="n">0.7823</td><td class="n">21.77%</td></tr>
+<tr><td class="n">3</td><td class="n">76.68</td><td class="n">8.81%</td><td class="n">0.7823</td><td class="n">6.89%</td><td class="n">0.7134</td><td class="n">28.66%</td></tr>
+</table></div>
+<p>El primer mes se reparten según la fila B12: 12.52 caen, 0.90 cancelan y quedan $100-12.52-0.90=86.58$ vivos. De ellos caen 9.155 en el mes 2: $h_2=9.155/86.58=10.57\%$.</p>
+<p>En el mes 2: $0.8748\times(1-0.1057)=0.7823$ y $0.8748\times 0.1057=9.25\%$. La acumulada de la tabla es $1-S_t$, la de «default puro». Para el mes 12, $h_{12}=1.70\%$ y la marginal es 0.87%.</p></div>
+<div class="caja ojo"><b class="t">Cancelación y prepago: no contar dos veces</b><p>La cancelada no cuenta como caída, pero sale de los «vivos». La supervivencia $S_t$ es solo frente al default. Por eso la marginal del mes 2 (9.25%) no coincide con los 9.155 clientes que caen por cada 100 iniciales, donde los que cancelaron ya no pueden caer (<b>riesgos competitivos</b>). El efecto del prepago sobre la exposición se aplica después, en la EAD (clase 8): ni dos veces ni ninguna.</p></div>
+
+<h3 id="c5-curva">5. La forma de la curva<small>Por qué la del bucket malo baja y la del bueno sube</small></h3>
 <div class="scroll"><table>
 <tr><th>PD marginal del mes</th><th class="n">1</th><th class="n">12</th><th class="n">24</th><th class="n">60</th><th class="n">120</th></tr>
 <tr><td>B1</td><td class="n">0.006%</td><td class="n">0.025%</td><td class="n">0.066%</td><td class="n">0.143%</td><td class="n">0.146%</td></tr>
 <tr><td>B7</td><td class="n">0.047%</td><td class="n">0.154%</td><td class="n">0.189%</td><td class="n">0.160%</td><td class="n">0.139%</td></tr>
 <tr><td>B12</td><td class="n">12.52%</td><td class="n">0.868%</td><td class="n">0.261%</td><td class="n">0.087%</td><td class="n">0.062%</td></tr>
 </table></div>
-<p>Con el tiempo los clientes migran y se mezclan (<b>reversión a la media</b>): el bueno puede empeorar, el malo que sobrevive tiende a mejorar. Además la supervivencia se encoge, así que la marginal del bucket malo cae. No es porque el contrato esté por terminar.</p>
-<p>La PD a 12 meses sale de sumar las 12 marginales, y la de vida, de sumar hasta el plazo remanente de <b>cada cuenta</b>.</p>
+<p>Con el tiempo los clientes migran y se mezclan (<b>reversión a la media</b>): el bueno puede empeorar, y el malo que sobrevive tiende a mejorar (salió del peor grupo o nunca iba a caer). Es la razón para usar la matriz en vez de repetir la PD de hoy todos los años. Además la supervivencia se encoge, así que la marginal del bucket malo cae. No es porque el contrato esté por terminar.</p>
+<p>Las curvas marginales de distintos buckets pueden cruzarse; las acumuladas no deberían.</p>
+<p>Esta matriz es un <b>promedio</b> de la historia: supone que el futuro se parece a un mes típico. La clase 6 la mueve según la economía.</p>
 
-<h3 id="c5-interp">4. Macro trimestral a mensual</h3>
-<p>La cartera es mensual y la macro trimestral. Primero hay que saber qué es cada serie:</p>
-<div class="ficha">
-<div><b>Niveles o tasas anuales</b>Desempleo, inflación, tasa: el dato del trimestre es un promedio. Los tres meses deben <b>promediar</b> el dato.</div>
-<div><b>Flujos</b>Crecimiento del PBI y del precio de vivienda: los tres meses deben <b>componer</b> el dato: $(1+m_1)(1+m_2)(1+m_3)=1+g$.</div>
-</div>
-<div class="scroll"><table>
-<tr><th>Método</th><th>Idea</th><th>Defecto</th></tr>
-<tr><td>Escalón</td><td>Repetir el dato</td><td>Saltos entre trimestres</td></tr>
-<tr><td>Lineal</td><td>Unir con rectas</td><td>Quiebres; no respeta el promedio</td></tr>
-<tr><td>Cúbica</td><td>Curva suave</td><td>Tampoco respeta el promedio</td></tr>
-<tr><td>Cúbica con corrección</td><td>Curva suave y ajuste por trimestre</td><td>Más pasos</td></tr>
-</table></div>
-<p>El dato se coloca en el mes central (febrero, mayo…) y se une con una cúbica de Catmull-Rom, que pasa por los puntos usando los dos vecinos de cada lado. Entre $P_1$ y $P_2$, con $t\in[0,1]$:</p>
-<div class="formula">$$f(t)=\tfrac12\left[2P_1+(P_2-P_0)t+(2P_0-5P_1+4P_2-P_3)t^2+(-P_0+3P_1-3P_2+P_3)t^3\right]$$</div>
-<p>Después se suma a los tres meses la diferencia entre el dato y su promedio. En el desempleo de 2005, el primer trimestre (5.2499) tiene con la recta un promedio 0.016 por debajo y con la cúbica 0.013: pequeño, pero sistemático, y la corrección lo anula. Para un flujo como el PBI de 0.8969% trimestral, el equivalente mensual es $(1.008969)^{1/3}-1=0.298\%$.</p>
-<div class="caja ojo"><b class="t">La tasa de referencia</b><p>En la realidad se mueve en escalones, en las reuniones mensuales del banco central (en la clase se dijo cada tres meses; el programa del BCRP es mensual). Suavizarla es una aproximación. Y la interpolación no agrega información: un mensual interpolado no vale como tres datos independientes.</p></div>
-
-<h3 id="c5-theta">5. Meter la macro en la matriz: θ</h3>
-<p>Ajustar 14 × 12 probabilidades por separado sería inmanejable. La idea (familia Vasicek / Belkin–Suchower–Forest) es que cada mes hay <b>un solo</b> choque común que empuja todas las cuentas hacia mejor o peor.</p>
-<p>Cada cuenta saca una «calidad» de una normal estándar; unos <b>umbrales</b> cortan la campana de modo que cada zona tenga exactamente la probabilidad de su fila (sin cancelación). Con $\Phi$ la distribución normal acumulada:</p>
-<div class="formula">$$c_j=\Phi^{-1}\big(P(\text{destino} \ge j)\big),\qquad P_t(\text{destino}\ge j)=\Phi\!\left(\frac{c_j+\theta_t}{\sqrt{1-\rho}}\right)$$</div>
-<p>(«$\ge j$» = terminar en $j$ o peor.) $\theta_t\gt0$: <b>mes malo</b>, todas las colas de deterioro crecen. $\theta_t=0$: cercano a la matriz promedio. $\rho$ es la varianza de los $\theta$ (0.0011 aquí). La cancelación se deja en su promedio.</p>
-<div class="ejemplo"><b class="t">Default de un mes con θ = 0.0745 (marzo 2009)</b><p>B12: $c=\Phi^{-1}(0.12634)=-1.144$, y pasa de 12.62% (con θ = 0) a 14.23%. B7: de 0.047% a 0.062%. El mismo choque mueve proporcionalmente más a los buckets sanos.</p></div>
-<p><b>Estimación:</b> para cada mes se busca el $\theta$ que maximiza la verosimilitud de las transiciones observadas ($\rho$ se itera). Luego se relaciona con la macro (<i>link function</i>):</p>
-<div class="formula">$$\hat\theta_t=-0.1432+0.0231\,u_t-0.0176\,g_t\qquad (R^2=0.849)$$</div>
-<p>$u$: desempleo (%); $g$: crecimiento del PBI expresado en base trimestral y suavizado 3 meses. Más desempleo, peor mes; más crecimiento, mejor.</p>
-<div class="ejemplo"><b class="t">Dos climas</b><p>$u=6$, $g=0.6$: $\theta=-0.015$ (algo mejor que el promedio). $u=9$, $g=-2$: $\theta=+0.100$, y el default mensual de B12 sube a 14.81%.</p></div>
-<p>El $R^2$ alto se refiere a θ dentro de la muestra, en datos sintéticos; en una cartera real suele ser bastante menor. ELBE, LGD y EAD no llevan este ajuste en el curso: aquí solo se ajusta la PD.</p>
-
-<h3 id="c5-esc">6. Proyectar la macro y armar escenarios</h3>
-<p>Para una matriz por periodo hace falta la macro futura. Se usa un <b>VAR(1)</b>: cada variable del próximo trimestre se explica con las cinco de hoy (PBI, desempleo, inflación, tasa, precio de vivienda), estimado con 131 trimestres hasta 2015-12. Es estable (mayor autovalor 0.897): sin choques vuelve a su promedio de largo plazo (PBI 0.47 trimestral, desempleo 6.26).</p>
-<p>A la trayectoria del VAR se suman sorpresas puestas a mano en los primeros trimestres:</p>
-<div class="scroll"><table>
-<tr><th>Escenario</th><th class="n">Peso</th><th>Sorpresas en PBI, T1–T4</th></tr>
-<tr><td>Base</td><td class="n">50%</td><td>ninguna</td></tr>
-<tr><td>Adverso</td><td class="n">30%</td><td>−1.2, −1.0, −0.6, −0.3 (más desempleo y caída de vivienda)</td></tr>
-<tr><td>Optimista</td><td class="n">20%</td><td>+0.5, +0.4, +0.2, 0</td></tr>
-</table></div>
-<p>Pesos y choques no salen de los datos: son decisiones de gobierno (estudios económicos y comité). Sobre 12 264 cuentas vivas a 2015-12:</p>
-<div class="scroll"><table>
-<tr><th>Escenario</th><th class="n">PD 12 meses</th><th class="n">PD de vida</th></tr>
-<tr><td>Base</td><td class="n">2.48%</td><td class="n">24.99%</td></tr>
-<tr><td>Adverso</td><td class="n">2.90%</td><td class="n">26.69%</td></tr>
-<tr><td>Optimista</td><td class="n">2.34%</td><td class="n">24.49%</td></tr>
-<tr><td><b>Ponderada</b></td><td class="n"><b>2.58%</b></td><td class="n"><b>25.40%</b></td></tr>
-</table></div>
-<p>La ponderada (2.58) está sobre la base (2.48) porque el adverso se aleja más que el optimista: la respuesta es asimétrica, y por eso no basta calcular con un escenario promedio. Se ponderan las PD marginales (y en rigor el ECL), no la macro.</p>
-
-<h3 id="c5-back">7. ¿Funciona? Dos pruebas</h3>
-<p><b>Cohorte de diciembre 2015</b>, PD acumulada (%):</p>
-<div class="scroll"><table>
-<tr><th>Horizonte</th><th class="n">Con escenarios</th><th class="n">Con la macro real</th><th class="n">Observado</th></tr>
-<tr><td>12 meses</td><td class="n">2.58</td><td class="n">2.38</td><td class="n">2.19</td></tr>
-<tr><td>24</td><td class="n">4.77</td><td class="n">4.41</td><td class="n">4.52</td></tr>
-<tr><td>48</td><td class="n">8.11</td><td class="n">7.79</td><td class="n">8.14</td></tr>
-</table></div>
-<p>Correr el modelo con la macro que realmente ocurrió separa dos errores: el del <b>escenario</b> (no adivinar la economía) y el del <b>modelo</b>. El agregado acierta, pero por bucket hay desvíos: a 48 meses B12 observa 43.0% y predice 56.3%; B8, 10.2% contra 8.7%.</p>
-<p><b>En el tiempo</b> (PD 12 meses): desarrollo, sesgo −0.10 puntos; 2016–2018, −0.05; crisis 2008–2009, <b>−1.68</b> puntos, con 17 de 24 meses fuera de banda. El pico observado fue 5.80% (noviembre 2008) y el de la matriz, 3.22% (abril 2009): tarde y bajo.</p>
-<p>Aun así, ordena a largo plazo mejor que congelar la PD a 12 meses: en los meses 13–48 el observado por decil va de 2.33% a 15.03% (6.5 veces), la PD congelada de 0.95% a 27.02% (28 veces, exagera) y la matriz de 2.85% a 13.14% (4.6 veces).</p>
-
-<h3>Precisiones<small>Sobre las fuentes</small></h3>
+<h3 id="c5-precisiones">Precisiones<small>Sobre las fuentes</small></h3>
 <ul>
-<li>La matriz es mensual; el 12.52% no es la PD a 12 meses de B12.</li>
+<li><b>La matriz es mensual.</b> En la explicación oral el primer paso se describe como «12 meses», pero la matriz del cuaderno y del Excel va de un mes al siguiente: B12 cae 12.52% en un paso y 48.62% en 12 meses. Los «periodos» de la tabla de 100 clientes son meses.</li>
 <li>Marginal $=h_t S_{t-1}$, no «hazard por supervivencia del mismo mes». La marginal de los malos decrece por supervivencia y reversión, no por el fin del contrato.</li>
 <li>Lo dicho en clase como «al día → default 3%» es 0.025%; «se cura en 15 días» son 15 meses.</li>
-<li>Se explicó θ positivo como un mes mejor: en el cuaderno y el Excel θ &gt; 0 es un mes <b>malo</b>. θ = 0 corresponde a la matriz promedio, no a un mes base elegido.</li>
-<li>El cuaderno dice que el pico de la crisis llega «en el momento justo»: llega 5 meses después y mucho más bajo.</li>
-<li>El cuaderno menciona 132 trimestres en un texto; la estimación usa 131.</li>
-<li>El forward looking (secciones 5–7) se apoya sobre todo en el cuaderno y el Excel; en esta clase solo se introdujo, y puede retomarse en la siguiente.</li>
+<li>No pude confirmar los plazos de castigo por tipo de cartera mencionados en clase (por ejemplo, 120 a 150 días en PYME). Tómalos como referencia, no como norma.</li>
 </ul>
 
-<h3>Comprueba que entendiste</h3>
-<details class="ejemplo"><summary>Hazards de 10% y 10%: ¿PD acumulada a dos periodos?<p>19%, no 20%: la segunda marginal es 10% del 90% que sobrevivió.</p></summary></details>
-<details class="ejemplo"><summary>¿Se puede usar una matriz mensual para una PD a 12 meses?<p>Sí: se aplica 12 veces y se lee lo acumulado en default. No se multiplica la fila por 12.</p></summary></details>
-<details class="ejemplo"><summary>¿Por qué el PBI mensual no puede repetirse tres veces?<p>Compondría casi el triple del crecimiento trimestral. Se usa la raíz cúbica.</p></summary></details>
-<details class="ejemplo"><summary>θ = 0.10: ¿qué le pasa a la matriz?<p>Todas las filas se corren hacia estados peores: sube la columna de default y bajan las mejoras.</p></summary></details>
-<details class="ejemplo"><summary>¿Qué dice «con macro real 2.38 vs observado 2.19» a 12 meses?<p>Ese 0.19 es error del modelo; el paso de 2.38 a 2.58 es error del escenario.</p></summary></details>
+<h3 id="c5-preguntas">Comprueba que entendiste</h3>
+<details class="ejemplo"><summary>Hazards de 10% y 10%: ¿PD acumulada a dos periodos?</summary><p>19%, no 20%: la segunda marginal es 10% del 90% que sobrevivió.</p></details>
+<details class="ejemplo"><summary>¿Se puede usar una matriz mensual para una PD a 12 meses?</summary><p>Sí: se aplica 12 veces y se lee lo acumulado en default. No se multiplica la fila por 12.</p></details>
+<details class="ejemplo"><summary>¿Por qué la PD marginal del mes 2 no es simplemente el hazard del mes 2?</summary><p>Porque el hazard es condicional a haber llegado vivo al mes 2. La marginal se mira desde hoy: hay que multiplicar por la probabilidad de haber sobrevivido al mes 1.</p></details>
+<details class="ejemplo"><summary>¿Qué cambia si trato a los cancelados como si fueran castigados?</summary><p>Los cancelados contarían como “malos” (o se mezclarían con los que desaparecen por impago) y la PD y el gasto quedarían distorsionados: un cancelado devolvió el capital; un castigado no.</p></details>
