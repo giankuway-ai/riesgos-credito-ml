@@ -15,7 +15,7 @@ Cada clase cierra con "Precisiones" (si las hay) y 4-6 preguntas con respuesta o
 
 ## Rigor
 
-- Fuentes: diapositivas, Excel, notebooks y audios de la clase. Cubre TODO lo que se vio.
+- Fuentes: el material del curso. Cubre TODO lo que se vio.
 - Todo número de un ejemplo se calcula con Python antes de escribirlo. Los números de la cartera del curso salen de las fuentes, no se inventan.
-- Las diapositivas y el profesor pueden equivocarse, y las transcripciones traen errores: verifica y marca en "Precisiones" lo que no sea correcto. Lo que agregas tú o no puedes confirmar, dilo.
+- Las fuentes pueden equivocarse: verifica y marca en "Precisiones" lo que no sea correcto. Lo que agregas tú o no puedes confirmar, dilo.
 - No incluyas nombres de personas (profesor, alumnos), bancos donde trabajan, ni anécdotas personales o logística de la clase.
