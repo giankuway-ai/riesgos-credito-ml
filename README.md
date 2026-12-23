@@ -14,39 +14,38 @@
 
 Cada módulo es un solo archivo HTML. Puedes leerlo en línea o descargarlo y abrirlo sin internet, en el celular o en la PC.
 
-### [1. Provisiones y NIIF 9](contenido/provisiones/README.md)
-
-Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EAD y el motor que las junta.
-
-<p align="center"><a href="contenido/provisiones/README.md"><img src="assets/provisiones-1.svg" width="600" alt="Barras: de los clientes más riesgosos, 28.7 % cae en default en tres meses"></a></p>
-
-<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html"><b>📖 Leer en línea</b></a> · <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/provisiones.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/provisiones/README.md">Ver las 10 clases</a></p>
-
-### [2. Pricing](contenido/pricing/README.md)
-
-A qué tasa conviene prestar: lo que le cuesta al banco y lo que el cliente está dispuesto a aceptar.
-
-<p align="center"><a href="contenido/pricing/README.md"><img src="assets/pricing-1.svg" width="600" alt="Curvas: la utilidad esperada alcanza su máximo con una tasa de 24.5 %"></a></p>
-
-<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html"><b>📖 Leer en línea</b></a> · <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/pricing/README.md">Ver las 5 clases</a></p>
-
-### [3. Proyecto: el modelo](contenido/proyecto/README.md)
-
-Un scorecard de admisión de punta a punta: del target a una PD que se pueda usar para decidir.
-
-<p align="center"><a href="contenido/proyecto/README.md"><img src="assets/proyecto-1.svg" width="600" alt="Puntos de WOE por tramo de edad y la escalera monótona que los resume"></a></p>
-
-<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html"><b>📖 Leer en línea</b></a> · <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/proyecto/README.md">Ver las 5 clases</a></p>
-
-## La idea central
-
-<p align="center"><img src="assets/ecl.svg" width="100%" alt="PD por LGD por EAD: S/ 745 a 12 meses y S/ 1 954 para toda la vida"></p>
-
-Es el ejemplo hecho a mano de la clase 1 de Provisiones. El crédito es el mismo; al pasar de stage 1 a stage 2 solo cambia el horizonte, y la provisión se multiplica por 2.6.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html"><img src="assets/provisiones-1.svg" width="100%" alt="Barras: de los clientes más riesgosos, 28.7 % cae en default en tres meses"></a>
+<h3><a href="contenido/provisiones/README.md">1. Provisiones y NIIF 9</a></h3>
+<p>Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EAD y el motor que las junta.</p>
+<p><a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/provisiones.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html">Leer en línea</a> · <a href="contenido/provisiones/README.md">Ver las 10 clases</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html"><img src="assets/pricing-1.svg" width="100%" alt="Curvas: la utilidad esperada alcanza su máximo con una tasa de 24.5 %"></a>
+<h3><a href="contenido/pricing/README.md">2. Pricing</a></h3>
+<p>A qué tasa conviene prestar: lo que le cuesta al banco y lo que el cliente está dispuesto a aceptar.</p>
+<p><a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html">Leer en línea</a> · <a href="contenido/pricing/README.md">Ver las 5 clases</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html"><img src="assets/proyecto-1.svg" width="100%" alt="Puntos de WOE por tramo de edad y la escalera monótona que los resume"></a>
+<h3><a href="contenido/proyecto/README.md">3. Proyecto: el modelo</a></h3>
+<p>Un scorecard de admisión de punta a punta: del target a una PD que se pueda usar para decidir.</p>
+<p><a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html">Leer en línea</a> · <a href="contenido/proyecto/README.md">Ver las 5 clases</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c1"><img src="assets/ecl.svg" width="100%" alt="PD por LGD por EAD: S/ 745 a 12 meses y S/ 1 954 para toda la vida"></a>
+<h3>La idea central</h3>
+<p>Al pasar de stage 1 a stage 2 solo cambia el horizonte, y la provisión del mismo crédito se multiplica por 2.6.</p>
+<p><a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c1">Ver el ejemplo hecho a mano, en la clase 1</a></p>
+</td>
+</tr>
+</table>
 
 En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados.
-
-**Falta:** revisar los números de forma independiente.
 
 ## Cómo se construyó
 

@@ -73,7 +73,85 @@ table.fichas td[data-l]::before{content:attr(data-l);display:block;font-size:.68
 }
 h3 small{display:block;font-size:.85rem;font-weight:500;color:var(--su)}
 .arriba{display:none}
-@media(max-width:900px){.arriba{display:grid;place-items:center;position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;text-decoration:none;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.85;z-index:6}
+@media(max-width:900px){.arriba{display:grid;place-items:center;position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;text-decoration:none;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.85;z-index:6}}
+"""
+
+# Aspecto común con el repo de estadística bayesiana: fondo cálido, títulos con serifa y una tarjeta por sección.
+TEMA = """
+:root{--tx:#23262f;--su:#6a6f7c;--bg:#f5f4f0;--li:#e7e4dc;--ac:#2d3142;--p:#15803d;--v:#0e7490;--cod:#f8f7f3;--titulo:"Source Serif 4","Source Serif Pro",Charter,Georgia,serif;--sombra:0 1px 2px #0000000a,0 12px 32px #2d31420d}
+body{font:16px/1.75 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.pagina{grid-template-columns:288px minmax(0,1fr);max-width:none;margin:0;padding:0;gap:0}
+main{padding:36px clamp(14px,4vw,56px) 80px;max-width:1240px}
+nav.toc{height:100vh;background:#fbfaf7;border-right:1px solid var(--li);padding:26px 16px;font-size:13px;line-height:1.45}
+nav.toc label{font:700 17px var(--titulo);letter-spacing:0;text-transform:none;color:var(--tx);margin:0 8px 14px}
+nav.toc a,nav.toc a.clase{border:0;border-radius:8px;padding:6px 10px;color:#4b505c;font-weight:400;margin:1px 0}
+nav.toc a.clase{display:grid;grid-template-columns:20px 1fr;font-weight:500}
+nav.toc a.clase::before,nav.toc a.clase.abierta::before,nav.toc a.clase[href="#mapa"]::before{content:attr(data-n);color:#6a6f7c;font-size:1em}
+nav.toc a:hover{background:#efede6;color:var(--tx)}
+nav.toc a.sub{padding:4px 10px 4px 30px;font-size:12.5px;color:var(--su)}
+nav.toc a.clase.abierta{background:var(--ac);color:#fff}nav.toc a.clase.abierta::before{color:#c3c7d3}
+header{background:#fff;border:1px solid var(--li);border-radius:20px;box-shadow:var(--sombra);padding:28px 32px}
+header h1{font:700 clamp(26px,3.4vw,38px)/1.2 var(--titulo);margin:8px 0 0}
+header p.chip{margin:0}.chip{background:#eef3ff;color:#1d4ed8;border:1px solid #cfdcfb}
+h2{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;border:0;padding:0;margin:52px 0 16px;font:700 23px/1.3 var(--titulo)}
+h2::after{content:"";flex:1;min-width:30px;height:1px;background:#d9d5ca}
+h2 small{order:1;flex-basis:100%;font:400 14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+article{background:#fff;border:1px solid var(--li);border-radius:18px;box-shadow:var(--sombra);padding:26px 32px;margin:0 0 20px}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+h3{font:700 19px/1.35 var(--titulo);margin:0 0 12px}
+h3 small{font:400 14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;margin-top:2px}
+h3 .num{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#efede6;font:700 13px Inter,"Segoe UI",system-ui,sans-serif;vertical-align:2px}
+h3.connum{position:relative;padding-left:42px;min-height:30px}h3.connum .num{position:absolute;left:0;top:-2px;margin:0}
+h4{color:var(--tx);font-size:15.5px;margin:24px 0 6px}
+a{color:#1d4ed8}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--li);border-radius:12px;overflow:hidden;font-size:14.5px;background:#fff}
+th,td{border:0;border-bottom:1px solid var(--li);padding:8px 12px}
+tr:last-child>td{border-bottom:0}
+th{background:#f5f3ed;color:var(--su);font-size:12.5px}
+.formula{background:#f8f7f3;border-radius:10px;padding:6px 16px;margin:14px 0}
+.caja{border:1px solid #cfe5d5;border-left:4px solid var(--p);background:#eef6f0;border-radius:12px;padding:12px 18px}
+.caja.ojo{border-color:#f0dfae;border-left-color:#d97706;background:#fff4d6}
+.ejemplo,main details.ejemplo{border:1px solid #eadfc4;background:#faf6ec;border-radius:12px}
+.ejemplo{padding:4px 18px 10px}
+.ejemplo>b.t{color:#7c5a12}
+.ficha{border-radius:12px;background:var(--li)}
+.ficha>div b{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0}
+.ficha>div>b:first-child{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--v);margin-bottom:2px}
+.ficha>div.wide{background:#faf9f5}
+main details,main details.ejemplo{background:#fff;border:1px solid var(--li);border-radius:12px;padding:0}
+main details:hover{border-color:#c9c4b6}
+main details[open]{border-color:#b9b4a6;box-shadow:none}
+main details>summary::before{background:#efede6;color:var(--ac)}
+main details[open]>summary{background:#faf9f5;border-bottom-color:var(--li)}
+button.todas{color:var(--ac);border-color:#d9d5ca}
+.etapa{border-radius:18px;box-shadow:var(--sombra);padding:14px 16px;border-color:var(--li)}
+.etapa a{border-color:#cfdcfb;background:#f3f6ff;border-radius:12px;padding:9px 12px}
+.etapa a:hover{background:#e6edff;border-color:#1d4ed8}
+.etapa a small{color:#1d4ed8}.paso{color:var(--su)}
+pre.salida{background:#23262f;color:#e7e4dc}
+.arriba{display:grid;place-items:center;position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;text-decoration:none;font-size:1.2rem;box-shadow:0 2px 8px #0004;z-index:6}
+@media(max-width:900px){
+.pagina{display:block}
+main{padding:16px 14px 80px}
+nav.toc{height:auto;background:#fbfaf7;border-right:0;border-bottom:1px solid var(--li);padding:0 14px}
+nav.toc label{margin:0;padding:12px 0;font-size:16px}
+nav.toc label::after{color:var(--su);font:500 13px Inter,system-ui,sans-serif}
+nav.toc a.clase::before{content:attr(data-n)}
+nav.toc a.clase{padding:10px}
+header{padding:20px 18px}
+article{padding:20px 16px;border-radius:16px}
+h2{margin:36px 0 14px}}
+@media(max-width:600px){
+th,td{padding:6px 8px}table{font-size:13.5px}
+.formula{padding:4px 10px}
+.ejemplo{overflow-x:auto}
+.scroll table:not(.fichas) tr>:first-child{background:#faf9f5}
+table.fichas{overflow:visible;background:none}
+table.fichas tr{border-color:var(--li);border-radius:12px}
+table.fichas td,table.fichas th{border-top-color:#f0eee7}
+table.fichas tr>:first-child{background:#f5f3ed}
+table.fichas td[data-l]::before{color:var(--v)}}
+@media print{article,header{box-shadow:none}.arriba{display:none}}
 """
 
 
@@ -163,10 +241,36 @@ def indice(cuerpo):
         propio = re.search(r'\sid="([^"]+)"', attrs)
         ident = propio.group(1) if propio else f"s{len(enlaces)}"
         texto = re.sub(r"<[^>]+>", "", dentro.split("<small")[0]).strip()
-        enlaces.append(f'<a class="{"clase" if nivel == "2" else "sub"}" href="#{ident}">{texto}</a>')
+        clase = re.fullmatch(r"c(\d+)", ident)
+        if clase:  # el número va en su propia columna
+            texto = re.sub(r"^Clase \d+\s*[—–:-]\s*", "", texto)
+        numero = f' data-n="{clase.group(1) if clase else "◆"}"' if nivel == "2" else ""
+        enlaces.append(f'<a class="{"clase" if nivel == "2" else "sub"}"{numero} href="#{ident}"><span>{texto}</span></a>')
         return f'<h{nivel}{attrs if propio else attrs + f" id={chr(34)}{ident}{chr(34)}"}>{dentro}</h{nivel}>'
     cuerpo = re.sub(r"<h([23])\b([^>]*)>(.*?)</h\1>", titulo, cuerpo, flags=re.S)
     return "".join(enlaces), cuerpo
+
+
+def tarjetas(cuerpo):
+    """Cada sección (h3) y lo que la sigue va en una tarjeta. Solo corta en títulos que no estén dentro de otro bloque."""
+    hondo, cortes = 0, []
+    for m in re.finditer(r"<(/?)(div|section|details|figure|ul|ol|table|h2|h3)\b[^>]*>", cuerpo):
+        cierra, et = m.groups()
+        if et in ("h2", "h3"):
+            if hondo == 0:
+                cortes.append((m.end() if cierra else m.start(), et, bool(cierra)))
+        else:
+            hondo += -1 if cierra else 1
+    assert hondo == 0, "bloques sin cerrar"
+    sal, ini = [], 0
+    puntos = [p for p, et, c in cortes if (et == "h3" and not c) or et == "h2"] + [len(cuerpo)]
+    for p in puntos:
+        t = cuerpo[ini:p]
+        suelto = t.strip().startswith("<h2") or not re.sub(r"<!--.*?-->", "", t, flags=re.S).strip() or 'class="ruta"' in t
+        sal.append(t if suelto else f"<article>{t}</article>")
+        ini = p
+    # «3. Título» pasa a número en círculo
+    return re.sub(r"<h3([^>]*)>\s*(\d+)\.\s+", r'<h3\1 class="connum"><span class="num">\2</span> ', "".join(sal))
 
 
 def armar(mod):
@@ -178,9 +282,10 @@ def armar(mod):
     rep = sorted({i for i in ids if ids.count(i) > 1})
     if rep:
         print(f"  AVISO {mod}: id repetidos {rep}")
-    estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA
+    estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA + TEMA
     titulo = MODULOS[mod]
     enlaces, cuerpo = indice(mapa(mod) + "\n" + diagramas(tablas(cuerpo)))
+    cuerpo = tarjetas(cuerpo)
     html = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title><style>{katex_css()}</style><style>{estilo}</style></head>
