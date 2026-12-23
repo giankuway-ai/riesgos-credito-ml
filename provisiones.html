@@ -581,7 +581,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li>Las versiones del cuaderno de la clase 2 y de la clase 5 guardan salidas distintas. Aquí se usan las que reproducen el archivo de datos entregado. La versión más antigua mostraba, por ejemplo, una caída del buró de 35 puntos (no 7.5) y un alza de la utilización de 0.065.</li>
 <li>El texto del cuaderno que habla de correlaciones «0.77 a 0.97» entre variables y desempleo no se reproduce con los datos entregados.</li>
 <li>El cuaderno dice que una cuenta aparece con evento «máximo 12» filas: es falso. El máximo real es 43 y 416 cuentas superan 12, porque algunas se curan y vuelven a caer (407 cuentas tienen dos o más rachas de evento).</li>
-<li>En el audio se menciona «2013 a 2018»; la base va de 2003 a 2018.</li>
+<li>En clase se menciona «2013 a 2018»; la base va de 2003 a 2018.</li>
 <li>Las coberturas por stage son una referencia verbal, no un dato verificado.</li>
 </ul>
 
@@ -737,7 +737,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <h3 id="s47">Precisiones<small>Sobre las fuentes</small></h3>
 <ul>
-<li>Los audios dicen en un momento que el WOE es «malos entre buenos»: la fórmula usada es buenos sobre malos.</li>
+<li>En clase se dijo en un momento que el WOE es «malos entre buenos»: la fórmula usada es buenos sobre malos.</li>
 <li>Se dijo que más utilización de tarjeta parece menor probabilidad de default: los datos muestran lo contrario (1.07% → 6.45%).</li>
 <li>Un Gini de 50% sí ordena (AUC 0.75); el que no ordena es Gini 0 (AUC 0.5). Donde se oye «PCI» es PSI. La logística da Gini OOT 0.620, no 0.602.</li>
 <li>La tabla del buró y las cifras de cc_util y LTV vienen del Excel de la clase, que usa una versión anterior de los datos (IV 1.213 y 0.318). Con el archivo entregado son 1.168 y 0.267. Los coeficientes, calibración, Gini, PSI auge→crisis y random forest son los del archivo entregado.</li>
@@ -787,7 +787,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <tr><td>B10</td><td class="n">73.24</td><td class="n">6.07</td><td class="n">15.79</td><td class="n">0.29</td><td class="n">0.46</td></tr>
 <tr><td>B12</td><td class="n">72.53</td><td class="n">—</td><td class="n">9.37</td><td class="n">12.52</td><td class="n">0.90</td></tr>
 </table></div>
-<div class="caja ojo"><b class="t">La matriz es mensual, no anual</b><p>El 12.52% de B12 es la probabilidad de caer <b>en un mes</b>. Su PD a 12 meses ronda el 49%. En el audio se la presentó como si fuera una matriz a 12 meses.</p></div>
+<div class="caja ojo"><b class="t">La matriz es mensual, no anual</b><p>El 12.52% de B12 es la probabilidad de caer <b>en un mes</b>. Su PD a 12 meses ronda el 49%. En clase se la presentó como si fuera una matriz a 12 meses.</p></div>
 <p>El supuesto fuerte es <b>Markov</b>: lo que ocurra el mes siguiente depende solo del bucket de hoy, no de la historia anterior ni de la antigüedad. Es lo que permite multiplicar matrices, y es también su principal limitación.</p>
 
 <h3 id="c5-hazard">3. De la matriz a la PD marginal</h3>
@@ -890,11 +890,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <ul>
 <li>La matriz es mensual; el 12.52% no es la PD a 12 meses de B12.</li>
 <li>Marginal <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>h</mi><mi>t</mi></msub><msub><mi>S</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">=h_t S_{t-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>, no «hazard por supervivencia del mismo mes». La marginal de los malos decrece por supervivencia y reversión, no por el fin del contrato.</li>
-<li>En el audio «al día → default 3%» es 0.025%; «se cura en 15 días» son 15 meses.</li>
+<li>Lo dicho en clase como «al día → default 3%» es 0.025%; «se cura en 15 días» son 15 meses.</li>
 <li>Se explicó θ positivo como un mes mejor: en el cuaderno y el Excel θ &gt; 0 es un mes <b>malo</b>. θ = 0 corresponde a la matriz promedio, no a un mes base elegido.</li>
 <li>El cuaderno dice que el pico de la crisis llega «en el momento justo»: llega 5 meses después y mucho más bajo.</li>
 <li>El cuaderno menciona 132 trimestres en un texto; la estimación usa 131.</li>
-<li>El forward looking (secciones 5–7) se apoya sobre todo en el cuaderno y el Excel; en el audio de esta clase solo se introdujo, y puede retomarse en la siguiente.</li>
+<li>El forward looking (secciones 5–7) se apoya sobre todo en el cuaderno y el Excel; en esta clase solo se introdujo, y puede retomarse en la siguiente.</li>
 </ul>
 
 <h3 id="s59">Comprueba que entendiste</h3>
@@ -1699,7 +1699,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li>Los 90 días no obligan: son una presunción <b>refutable</b> (B5.5.37), no irrefutable. Lo que NIIF 9 pide es consistencia con la definición de default que el banco usa en su gestión.</li>
 <li>El multiplicar por 2.4 la PE de la ventana es una aproximación: no recalcula la supervivencia ni acota la PD (con × 4 una PD alta podría pasar de 100%). Conviene verificarlo cuenta a cuenta si se usa en serio (comentario mío).</li>
 <li>En el notebook la columna “LGD del modelo” sale vacía (NaN), probablemente por la codificación de caracteres al leer los supuestos; los valores correctos son 80% y 45% (archivo de supuestos).</li>
-<li>La transcripción disponible se corta durante la explicación del gasto. Tramos de mora, cosechas, overlay y gobernanza vienen de las diapositivas, el notebook y el Excel.</li>
+<li>La explicación del gasto quedó incompleta en las fuentes. Tramos de mora, cosechas, overlay y gobernanza vienen de las diapositivas, el notebook y el Excel.</li>
 <li>La cartera es sintética: las magnitudes ilustran el método. La metodología del overlay presentada es una “típica”, no la de un banco en particular.</li>
 </ul>
 

@@ -65,7 +65,7 @@
 <p>Al fijar un corte de PD, se rechaza a los que están arriba. <b>TPR</b> = fracción de malos rechazados; <b>FPR</b> = fracción de buenos rechazados. La curva <b>ROC</b> une (FPR, TPR) para todos los cortes. <b>AUC</b> = área bajo la curva = probabilidad de ordenar bien un par malo–bueno. <b>KS</b> = máxima separación:</p>
 <div class="formula">$$KS=\max_c\,\big|TPR(c)-FPR(c)\big|$$</div>
 <div class="ejemplo"><b class="t">3 malos y 4 buenos</b><p>Malos: 0.30, 0.12, 0.06. Buenos: 0.20, 0.08, 0.04, 0.02. De los 12 pares, 9 están bien ordenados: AUC = 0.75, Gini = 0.50. Ordenando por PD y acumulando, la mayor diferencia (% de malos menos % de buenos) es $1-0.5=0.50$, justo tras incluir la PD 0.06.</p></div>
-<p>En test la logística alcanza KS 30.2% (al rechazar el 37% más riesgoso, PD ≥ 4.21%); LightGBM 25.6% (32%, PD ≥ 4.58%). En OOT: unos 32% (citado en el audio) y 25.7%.</p>
+<p>En test la logística alcanza KS 30.2% (al rechazar el 37% más riesgoso, PD ≥ 4.21%); LightGBM 25.6% (32%, PD ≥ 4.58%). En OOT: unos 32% (citado en clase) y 25.7%.</p>
 <p>El Gini resume <b>todos</b> los cortes. Si el apetito de riesgo solo opera en una zona, lo que ocurra fuera da igual: mira la curva y la tasa de malos en el corte real.</p>
 
 <h3 id="c5-comparar">7. Comparar logística contra LightGBM</h3>

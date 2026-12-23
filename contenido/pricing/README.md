@@ -2,7 +2,7 @@
 
 A qué tasa conviene prestar: lo que le cuesta al banco y lo que el cliente está dispuesto a aceptar.
 
-**[⬇️ Descargar el módulo completo](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html)** (HTML, funciona sin internet)
+**[📖 Leer en línea](https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html)** · **[⬇️ Descargar el módulo completo](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html)** (HTML, funciona sin internet)
 
 <p align="center"><img src="../../assets/pricing-1.svg" width="640" alt="Curvas: la utilidad esperada alcanza su máximo con una tasa de 24.5 %"></p>
 
@@ -16,12 +16,12 @@ A qué tasa conviene prestar: lo que le cuesta al banco y lo que el cliente est�
 
 | | Clase | Pregunta que responde |
 |---|---|---|
-| 1 | [Fundamentos y estructura económica del precio](01.html) | ¿De qué está hecha la tasa? |
-| 2 | [PLV, riesgo, capital y rentabilidad](02.html) | ¿Cuánto gana el crédito en su vida? |
-| 3 | [Casos de uso del PLV](03.html) | ¿Cuál es el precio mínimo y quién lo autoriza? |
-| 4 | [Elasticidad y aceptación (WTP)](04.html) | ¿Qué probabilidad hay de que acepte? |
-| 5 | [Optimización de tasas y monitoreo](05.html) | ¿Qué tasa maximiza el beneficio esperado? |
+| 1 | [Fundamentos y estructura económica del precio](https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c1) | ¿De qué está hecha la tasa? |
+| 2 | [PLV, riesgo, capital y rentabilidad](https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c2) | ¿Cuánto gana el crédito en su vida? |
+| 3 | [Casos de uso del PLV](https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c3) | ¿Cuál es el precio mínimo y quién lo autoriza? |
+| 4 | [Elasticidad y aceptación (WTP)](https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c4) | ¿Qué probabilidad hay de que acepte? |
+| 5 | [Optimización de tasas y monitoreo](https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c5) | ¿Qué tasa maximiza el beneficio esperado? |
 
-Los enlaces de la tabla muestran el código fuente de cada clase. Para leerla con formato y fórmulas, descarga el módulo.
+Cada enlace abre la clase en el navegador, con formato y fórmulas. Los archivos `.html` de esta carpeta son el texto fuente: GitHub los muestra como código.
 
 [← 1. Provisiones y NIIF 9](../provisiones/README.md) · [Inicio](../../README.md) · [3. Proyecto: el modelo →](../proyecto/README.md)

@@ -12,7 +12,7 @@
 
 ## Módulos
 
-Cada módulo es un solo archivo HTML. Se abre en el navegador del celular o de la PC y no necesita internet.
+Cada módulo es un solo archivo HTML. Puedes leerlo en línea o descargarlo y abrirlo sin internet, en el celular o en la PC.
 
 ### [1. Provisiones y NIIF 9](contenido/provisiones/README.md)
 
@@ -20,7 +20,7 @@ Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EA
 
 <p align="center"><a href="contenido/provisiones/README.md"><img src="assets/provisiones-1.svg" width="600" alt="Barras: de los clientes más riesgosos, 28.7 % cae en default en tres meses"></a></p>
 
-<p align="center"><a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/provisiones.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/provisiones/README.md">Ver las 10 clases</a></p>
+<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html"><b>📖 Leer en línea</b></a> · <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/provisiones.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/provisiones/README.md">Ver las 10 clases</a></p>
 
 ### [2. Pricing](contenido/pricing/README.md)
 
@@ -28,7 +28,7 @@ A qué tasa conviene prestar: lo que le cuesta al banco y lo que el cliente est�
 
 <p align="center"><a href="contenido/pricing/README.md"><img src="assets/pricing-1.svg" width="600" alt="Curvas: la utilidad esperada alcanza su máximo con una tasa de 24.5 %"></a></p>
 
-<p align="center"><a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/pricing/README.md">Ver las 5 clases</a></p>
+<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html"><b>📖 Leer en línea</b></a> · <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/pricing.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/pricing/README.md">Ver las 5 clases</a></p>
 
 ### [3. Proyecto: el modelo](contenido/proyecto/README.md)
 
@@ -36,7 +36,7 @@ Un scorecard de admisión de punta a punta: del target a una PD que se pueda usa
 
 <p align="center"><a href="contenido/proyecto/README.md"><img src="assets/proyecto-1.svg" width="600" alt="Puntos de WOE por tramo de edad y la escalera monótona que los resume"></a></p>
 
-<p align="center"><a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/proyecto/README.md">Ver las 5 clases</a></p>
+<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html"><b>📖 Leer en línea</b></a> · <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html"><b>⬇️ Descargar HTML</b></a> · <a href="contenido/proyecto/README.md">Ver las 5 clases</a></p>
 
 ## La idea central
 

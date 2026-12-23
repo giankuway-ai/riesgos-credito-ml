@@ -280,7 +280,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <h3 id="c1-prec">Precisiones</h3>
 <ul>
 <li>El orden de magnitud de los roll rates (73% y 81%) es un ejemplo oral, no la cartera del proyecto (la del proyecto se calcula en la clase 2).</li>
-<li>Sobre los refinanciamientos sin atraso, el audio no deja claro en qué dirección cambió la tasa en el caso citado; lo razonable es que incluirlos como malos la <b>suba</b>.</li>
+<li>Sobre los refinanciamientos sin atraso, en clase no quedó claro en qué dirección cambió la tasa en el caso citado; lo razonable es que incluirlos como malos la <b>suba</b>.</li>
 <li>El diagrama de cruce de Gini y el ejemplo de la zona con 2 créditos son ilustraciones agregadas aquí.</li>
 </ul>
 
@@ -428,8 +428,8 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 
 <h3 id="c2-prec">Precisiones</h3>
 <ul>
-<li>El audio dice que la dirección monótona se decide por la correlación con el target; el código usa la correlación entre centros de tramo y WOE.</li>
-<li>Donde el audio habla de que la curva es "extrapolable", el comportamiento real es que se mantiene <b>constante</b> fuera del rango.</li>
+<li>En clase se dijo que la dirección monótona se decide por la correlación con el target; el código usa la correlación entre centros de tramo y WOE.</li>
+<li>Donde en clase se habló de que la curva es "extrapolable", el comportamiento real es que se mantiene <b>constante</b> fuera del rango.</li>
 <li>El recorte "P10–P80" es asimétrico; el complemento natural de P10 es P90. Parece un error de código.</li>
 <li>La explicación oral del filtro de Gini y llenado fue inconsistente (exigir más con llenado alto o bajo); arriba está la versión económicamente coherente.</li>
 <li>Error del WOE de faltantes (sección 7) e inclusión de la etiqueta del mes (sección 9): detectados al revisar el notebook.</li>
@@ -572,7 +572,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li>La prueba LR es la <b>diferencia</b> de log-verosimilitudes por 2, no una división.</li>
 <li>"Todos los valores del intervalo son estadísticamente iguales" debe leerse como: ninguno sería rechazado como hipótesis nula.</li>
 <li>K-means aquí <b>sí usa el target</b> (agrupa por tasas de default), aunque se presentó como no supervisado sin target.</li>
-<li>El código usa 2 hojas en el árbol; en el audio se habló de 3.</li>
+<li>El código usa 2 hojas en el árbol; en clase se habló de 3.</li>
 <li>Ciudad quedó dentro del modelo campeón pese a haberse decidido descartarla por inestable, igual que variables de la oferta. Ver la <a href="#c5-comparar">comparación de la clase 5</a>.</li>
 <li>Las áreas de las celdas H3 son valores de la biblioteca, no de la clase.</li>
 </ul>
@@ -772,7 +772,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></
 c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
 c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span></span></span></span></span></div>
 <div class="ejemplo"><b class="t">3 malos y 4 buenos</b><p>Malos: 0.30, 0.12, 0.06. Buenos: 0.20, 0.08, 0.04, 0.02. De los 12 pares, 9 están bien ordenados: AUC = 0.75, Gini = 0.50. Ordenando por PD y acumulando, la mayor diferencia (% de malos menos % de buenos) es <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">1-0.5=0.50</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.50</span></span></span></span>, justo tras incluir la PD 0.06.</p></div>
-<p>En test la logística alcanza KS 30.2% (al rechazar el 37% más riesgoso, PD ≥ 4.21%); LightGBM 25.6% (32%, PD ≥ 4.58%). En OOT: unos 32% (citado en el audio) y 25.7%.</p>
+<p>En test la logística alcanza KS 30.2% (al rechazar el 37% más riesgoso, PD ≥ 4.21%); LightGBM 25.6% (32%, PD ≥ 4.58%). En OOT: unos 32% (citado en clase) y 25.7%.</p>
 <p>El Gini resume <b>todos</b> los cortes. Si el apetito de riesgo solo opera en una zona, lo que ocurra fuera da igual: mira la curva y la tasa de malos en el corte real.</p>
 
 <h3 id="c5-comparar">7. Comparar logística contra LightGBM</h3>

@@ -2,7 +2,7 @@
 
 Un scorecard de admisión de punta a punta: del target a una PD que se pueda usar para decidir.
 
-**[⬇️ Descargar el módulo completo](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html)** (HTML, funciona sin internet)
+**[📖 Leer en línea](https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html)** · **[⬇️ Descargar el módulo completo](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/proyecto.html)** (HTML, funciona sin internet)
 
 <p align="center"><img src="../../assets/proyecto-1.svg" width="640" alt="Puntos de WOE por tramo de edad y la escalera monótona que los resume"></p>
 
@@ -16,12 +16,12 @@ Un scorecard de admisión de punta a punta: del target a una PD que se pueda usa
 
 | | Clase | Pregunta que responde |
 |---|---|---|
-| 1 | [Problema y diseño: target, ventanas y exclusiones](01.html) | ¿Qué se predice y sobre quién? |
-| 2 | [Exploración, default y transformación de variables](02.html) | ¿Qué dicen los datos? |
-| 3 | [Familias de variables y regresión logística](03.html) | ¿Cuáles entran y cómo? |
-| 4 | [LightGBM, hiperparámetros y SHAP](04.html) | ¿Se puede ordenar mejor y explicarlo? |
-| 5 | [Comparación de modelos, LIME y calibración](05.html) | ¿Cuál se queda y qué probabilidad da? |
+| 1 | [Problema y diseño: target, ventanas y exclusiones](https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c1) | ¿Qué se predice y sobre quién? |
+| 2 | [Exploración, default y transformación de variables](https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c2) | ¿Qué dicen los datos? |
+| 3 | [Familias de variables y regresión logística](https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c3) | ¿Cuáles entran y cómo? |
+| 4 | [LightGBM, hiperparámetros y SHAP](https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c4) | ¿Se puede ordenar mejor y explicarlo? |
+| 5 | [Comparación de modelos, LIME y calibración](https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c5) | ¿Cuál se queda y qué probabilidad da? |
 
-Los enlaces de la tabla muestran el código fuente de cada clase. Para leerla con formato y fórmulas, descarga el módulo.
+Cada enlace abre la clase en el navegador, con formato y fórmulas. Los archivos `.html` de esta carpeta son el texto fuente: GitHub los muestra como código.
 
 [← 2. Pricing](../pricing/README.md) · [Inicio](../../README.md)
