@@ -1,5 +1,7 @@
 # ML Riesgo de Crédito: material teórico
 
+![Animación del curso](assets/banner.svg)
+
 Un HTML autocontenido por módulo. Se descarga y se abre en el navegador, sin internet.
 
 ## Descargar el material
