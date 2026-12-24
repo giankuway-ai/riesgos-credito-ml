@@ -44,7 +44,7 @@ HOY = [('#2dd4bf', 'Para ver', N_ANIM, 'animaciones', 'En la portada y', 'en cad
        ('#f87171', 'Para estudiar más', N_AQUI, 'temas extra', 'Con código y', 'ejercicios resueltos'),
        ('#a3e635', 'Para ubicarte', 2, 'guías', 'Cómo leer y cómo', 'se construyó')]
 PROXIMOS = [('Contrastar Proyecto', 'Línea por línea, con', 'sus lecturas'),
-            ('Nueva norma SBS', 'Revisar las clases', 'cuando se apruebe'), ('Decimales iguales', 'Pricing usa coma;', 'el resto, punto')]
+            ('Nueva norma SBS', 'Revisar las clases', 'cuando se apruebe')]
 CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 E = {x[0]: x for x in ETAPAS}
 

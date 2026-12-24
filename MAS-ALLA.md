@@ -46,6 +46,7 @@ La selección es una propuesta de este repositorio, no del curso ni de los libro
 
 ## Ten en cuenta
 
+- Lo que se investiga hoy sobre estos temas está en **[Papers](PAPERS.md)**.
 - **Bellini** es *IFRS 9 and CECL Credit Risk Modelling and Validation* (2019), el libro base de Provisiones. Es de pago; las páginas son las impresas. La ficha está en [Fuentes](FUENTES.md).
 - Las lecturas gratuitas están en inglés. Se comprobó que abren el 24 de diciembre de 2026.
 - Los temas con «Leer aquí» están desarrollados en este repositorio, con datos simulados. En los demás, esta página solo dice por dónde seguir.

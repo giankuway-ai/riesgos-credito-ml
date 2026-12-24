@@ -9,6 +9,7 @@
 <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1"><b>Todas las descargas</b></a> ·
 <a href="guias/como-leer.md"><b>Cómo leer</b></a> ·
 <a href="#más-allá-del-curso"><b>Más allá del curso</b></a> ·
+<a href="PAPERS.md"><b>Papers</b></a> ·
 <a href="FUENTES.md"><b>Fuentes</b></a>
 </p>
 
@@ -98,6 +99,17 @@ Sus carteras son simuladas: sirven para aprender el método, no como referencia 
 
 Son 12 temas que siguen al curso, la clase de la que sale cada uno y una lectura gratuita para empezar. **[Ver la lista con enlaces](MAS-ALLA.md)**; también está al final de cada módulo.
 
+## Papers
+
+<a href="PAPERS.md">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/papers-celular.svg">
+<img src="assets/papers.svg" width="100%" alt="Línea de tiempo de 35 papers de 1996 a 2026, agrupados por módulo: Provisiones, Pricing y Proyecto">
+</picture>
+</a>
+
+**35 papers por módulo, hasta 2026**, y qué aportó cada uno. Los que tienen ★ son para empezar. **[Ver la lista con enlaces](PAPERS.md)**
+
 ## Fuentes
 
 El material parte de un curso y de lo que este cita: el libro de Bellini (2019), la NIIF 9, el reglamento de la SBS, el marco de Basilea y el artículo de Phillips (2013), entre otros. **[Ver la lista completa con enlaces](FUENTES.md)**; también está al final de cada módulo.
@@ -123,4 +135,4 @@ El material parte de un curso y de lo que este cita: el libro de Bellini (2019),
 | [`assets/`](assets) | los gráficos y las animaciones |
 | [`scripts/`](scripts/README.md) | los programas que arman el material |
 
-En la raíz están los tres módulos en HTML, [Más allá del curso](MAS-ALLA.md) y [Fuentes](FUENTES.md).
+En la raíz están los tres módulos en HTML, [Más allá del curso](MAS-ALLA.md), [Papers](PAPERS.md) y [Fuentes](FUENTES.md).

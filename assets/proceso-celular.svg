@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3113" font-family="system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3039" font-family="system-ui,sans-serif">
 <title>Cómo se construyó este repositorio, en siete etapas de diciembre de 2026: qué entró, cómo se procesó, qué salió y qué falta</title>
 <style>.sav{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}.aro{opacity:0}@keyframes sav{0%{stroke-dashoffset:7;opacity:0}1%{opacity:1}7.3%{opacity:1}8.3%,100%{stroke-dashoffset:-100;opacity:0}}@keyframes aro{0%,14.3%,100%{opacity:0}2%,10.3%{opacity:1}}@media (prefers-reduced-motion:no-preference){.sav{animation:sav 18s linear infinite}.aro{animation:aro 18s linear infinite}}</style>
-<rect width="440" height="3113" rx="14" fill="#0d1117"/>
+<rect width="440" height="3039" rx="14" fill="#0d1117"/>
 <path d="M26,126V2375" stroke="#30363d" stroke-width="5"/>
 <path d="M26,2918H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <path d="M26,2992H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
-<path d="M26,3066H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
-<path d="M26,2839V3066" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
+<path d="M26,2839V2992" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <text x="16.0" y="40" fill="#e6edf3" font-size="23" font-weight="700" text-anchor="start">Siete etapas, del curso</text>
 <text x="16.0" y="68" fill="#e6edf3" font-size="23" font-weight="700" text-anchor="start">a este repositorio</text>
 <text x="16.0" y="94" fill="#a3acb7" font-size="15" text-anchor="start">Diciembre de 2026</text>
@@ -174,7 +173,4 @@
 <rect x="56" y="2961" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
 <text x="70.0" y="2987" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Nueva norma SBS</text>
 <text x="70.0" y="3009" fill="#a3acb7" font-size="15" text-anchor="start">Revisar las clases cuando se apruebe</text>
-<rect x="56" y="3035" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="3061" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Decimales iguales</text>
-<text x="70.0" y="3083" fill="#a3acb7" font-size="15" text-anchor="start">Pricing usa coma; el resto, punto</text>
 </svg>

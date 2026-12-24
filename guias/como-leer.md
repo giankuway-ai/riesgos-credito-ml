@@ -13,6 +13,7 @@ Qué significa cada nombre, color, sigla y letra.
 | **Precisiones** | lo que se corrigió o se aclaró al revisar cada clase | no |
 | [**Más allá del curso**](../MAS-ALLA.md) | temas para seguir, con una lectura para empezar | no |
 | **Tema extra** | uno de esos temas, desarrollado aquí con código y ejercicios | no |
+| [**Papers**](../PAPERS.md) | lo que se investiga sobre cada módulo, resumido; ★ es por dónde empezar y lo punteado, una postura | no |
 | [**Fuentes**](../FUENTES.md) | los libros, normas y guías, con su enlace | las que cita y otras añadidas |
 
 ## Temas
@@ -57,7 +58,7 @@ Hay dos excepciones. En la cabecera, verde, amarillo y rojo son los stages 1, 2 
 | beige | un ejemplo con números |
 | pregunta plegada | intenta responderla antes de abrirla |
 
-**Decimales:** Provisiones y Proyecto usan punto (0.5). Pricing usa coma en su texto (0,5).
+**Decimales:** todo el material usa punto (0.5).
 
 ## Siglas
 

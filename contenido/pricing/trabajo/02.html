@@ -25,9 +25,9 @@
 <p>Todo lo demás se calcula sobre el saldo, así que es el primer módulo.</p>
 <div class="formula">$$S_{t+1}=S_t-\underbrace{(C-i\,S_t)}_{\text{amortización}}-\text{prepago}_t-\text{cancelación}_t$$</div>
 <p>$S_t$ = saldo al inicio del mes $t$; $C$ = cuota; $i$ = TEM. Prepago y cancelación se estiman como porcentaje del saldo en cada maduración.</p>
-<div class="ejemplo"><b class="t">Ejemplo de la clase: S/ 8 000 a 12 meses, cuota 782,06</b>
-<p>M1: interés 203,66; amortización 782,06 − 203,66 = 578,40; prepago 58 y cancelación 21. Saldo final 8 000 − 578,40 − 79 = <b>7 342,60</b>.</p>
-<p>M2: interés 186,91; amortización 595,15; prepago 55,07 y cancelación 20,19. Saldo final <b>6 671,59</b>. (La tasa implícita del ejemplo es ≈ 35,2 % anual.)</p></div>
+<div class="ejemplo"><b class="t">Ejemplo de la clase: S/ 8 000 a 12 meses, cuota 782.06</b>
+<p>M1: interés 203.66; amortización 782.06 − 203.66 = 578.40; prepago 58 y cancelación 21. Saldo final 8 000 − 578.40 − 79 = <b>7 342.60</b>.</p>
+<p>M2: interés 186.91; amortización 595.15; prepago 55.07 y cancelación 20.19. Saldo final <b>6 671.59</b>. (La tasa implícita del ejemplo es ≈ 35.2 % anual.)</p></div>
 <p>¿De dónde salen las tasas de prepago? Dos caminos: (1) un <b>modelo por perfil</b> con variables del cliente y del crédito; (2) una <b>curva histórica por plazo original</b> (12, 24, 36, 48 meses), agrupando créditos y midiendo lo observado en cada maduración. En productos <b>revolventes</b> (tarjetas) el saldo no sigue un cronograma y puede subir; por eso el módulo distingue no revolvente, revolvente y transactor (quien paga todo cada mes).</p>
 
 <h3 id="c2-el">4. Módulo de pérdida esperada<small>el costo del riesgo</small></h3>
@@ -38,14 +38,14 @@
 <li><b>LGD</b> (<i>loss given default</i>): fracción de lo expuesto que no se recupera.</li>
 <li><b>EAD</b> (<i>exposure at default</i>): saldo en el momento de incumplir.</li>
 </ul>
-<div class="ejemplo"><b class="t">Ejemplo</b><p>PD 5 %, LGD 60 %, EAD S/ 8 000: $EL=0{,}05\times0{,}6\times8\,000=240$ (3 % de la exposición). Con PD 10 %, 480.</p></div>
+<div class="ejemplo"><b class="t">Ejemplo</b><p>PD 5 %, LGD 60 %, EAD S/ 8 000: $EL=0.05\times0.6\times8\,000=240$ (3 % de la exposición). Con PD 10 %, 480.</p></div>
 <p>La metodología y los datos son del área de Riesgos; Pricing los integra. La PD que se usa al fijar precios es la de <b>admisión</b> (la que se conoce al ofertar), con la calibración más reciente.</p>
 <h4>Repartir la PD en el tiempo: la curva temporal</h4>
 <p>Saber que la PD a 12 meses es 5 % no dice <i>cuándo</i> ocurre, y el saldo expuesto cambia mes a mes. Se usa una curva de supervivencia, aquí <b>Weibull</b>:</p>
 <div class="formula">$$F(t)=1-e^{-(t/\lambda)^{\beta}}$$</div>
-<p>$F(t)$ = probabilidad de haber incumplido hasta el mes $t$; $\beta$ = forma (con $\beta\gt1$ el riesgo crece al madurar; aquí 1,2); $\lambda$ = escala. Se calibra $\lambda$ para que $F(12)=PD$:</p>
+<p>$F(t)$ = probabilidad de haber incumplido hasta el mes $t$; $\beta$ = forma (con $\beta\gt1$ el riesgo crece al madurar; aquí 1.2); $\lambda$ = escala. Se calibra $\lambda$ para que $F(12)=PD$:</p>
 <div class="formula">$$1-e^{-(12/\lambda)^\beta}=PD\;\Rightarrow\;\lambda=\frac{12}{(-\ln(1-PD))^{1/\beta}}$$</div>
-<p>Se obtiene despejando: se pasa el exponencial, se toma logaritmo y se eleva a $1/\beta$. Con PD 5 % y $\beta=1{,}2$, $\lambda\approx142{,}6$. De aquí salen tres cantidades:</p>
+<p>Se obtiene despejando: se pasa el exponencial, se toma logaritmo y se eleva a $1/\beta$. Con PD 5 % y $\beta=1.2$, $\lambda\approx142.6$. De aquí salen tres cantidades:</p>
 <ul>
 <li><b>Supervivencia</b> $S(t)=1-F(t)$: probabilidad de seguir sano.</li>
 <li><b>PD marginal</b> del mes: $F(t)-F(t-1)$ (incumplir justo en el mes $t$, visto desde el inicio).</li>
@@ -54,11 +54,11 @@
 <div class="ejemplo"><b class="t">Ejemplo de la clase: la pérdida empieza en el mes 3</b>
 <p>Los meses 1 y 2 no tienen default (un cliente necesita tiempo para acumular atraso). La curva se reparte sobre los 10 meses restantes, con $F=5\%$ al final. Con saldo constante de S/ 8 000 y LGD 60 %:</p>
 <div class="scroll"><table><tr><th>Maduración</th><th class="n">PD acumulada</th><th class="n">PD marginal</th><th class="n">EL del mes (S/)</th></tr>
-<tr><td>1 y 2</td><td class="n">0,00 %</td><td class="n">0,00 %</td><td class="n">0,00</td></tr>
-<tr><td>3</td><td class="n">0,32 %</td><td class="n">0,32 %</td><td class="n">15,51</td></tr>
-<tr><td>6</td><td class="n">1,69 %</td><td class="n">0,49 %</td><td class="n">23,59</td></tr>
-<tr><td>9</td><td class="n">3,29 %</td><td class="n">0,55 %</td><td class="n">26,28</td></tr>
-<tr><td>12</td><td class="n">5,00 %</td><td class="n">0,58 %</td><td class="n">27,86</td></tr></table></div>
+<tr><td>1 y 2</td><td class="n">0.00 %</td><td class="n">0.00 %</td><td class="n">0.00</td></tr>
+<tr><td>3</td><td class="n">0.32 %</td><td class="n">0.32 %</td><td class="n">15.51</td></tr>
+<tr><td>6</td><td class="n">1.69 %</td><td class="n">0.49 %</td><td class="n">23.59</td></tr>
+<tr><td>9</td><td class="n">3.29 %</td><td class="n">0.55 %</td><td class="n">26.28</td></tr>
+<tr><td>12</td><td class="n">5.00 %</td><td class="n">0.58 %</td><td class="n">27.86</td></tr></table></div>
 <p>La suma de los doce meses vuelve a dar S/ 240.</p></div>
 <p>La <b>LGD</b> también puede variar con la maduración y con la garantía. Las curvas temporales de PD pueden diferir por plazo; las entrega el área de modelos de riesgo.</p>
 <p><b>Ojo: pérdida esperada no es lo mismo que provisión contable.</b> La provisión sigue la norma contable (IFRS 9); el PLV usa la pérdida económica esperada.</p>
@@ -66,43 +66,43 @@
 <h3 id="c2-capital">5. Capital económico<small>el colchón para lo inesperado</small></h3>
 <p><b>Problema:</b> la pérdida esperada es un promedio. En un mal año se pierde mucho más, y el banco necesita patrimonio para absorber ese exceso sin quebrar. Ese patrimonio inmovilizado tiene un costo: los accionistas exigen retorno sobre él.</p>
 <div class="formula">$$\text{Capital económico}=\text{pérdida bajo estrés}-\text{pérdida esperada}$$</div>
-<p>La pérdida bajo estrés usa la PD de un escenario muy malo (confianza 99,9 %: solo 1 de cada 1 000 años sería peor). La fórmula de Basilea (modelo de un factor, de Vasicek) es:</p>
-<div class="formula">$$PD_{estrés}=\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt{R}\,\Phi^{-1}(0{,}999)}{\sqrt{1-R}}\right)$$</div>
+<p>La pérdida bajo estrés usa la PD de un escenario muy malo (confianza 99.9 %: solo 1 de cada 1 000 años sería peor). La fórmula de Basilea (modelo de un factor, de Vasicek) es:</p>
+<div class="formula">$$PD_{estrés}=\Phi\!\left(\frac{\Phi^{-1}(PD)+\sqrt{R}\,\Phi^{-1}(0.999)}{\sqrt{1-R}}\right)$$</div>
 <p>$\Phi$ = distribución normal estándar acumulada; $\Phi^{-1}$ = su inversa; $R$ = correlación de activos, o cuánto dependen los incumplimientos de la economía común.</p>
-<p><b>Intuición de la derivación:</b> se supone que cada deudor tiene un «estado financiero» $Z_i=\sqrt R\,M+\sqrt{1-R}\,e_i$, con $M$ la economía y $e_i$ lo propio, ambos normales estándar. Incumple si $Z_i\lt\Phi^{-1}(PD)$. Fijando la economía en un valor $M$, despejando $e_i$ se obtiene $P(\text{incumple}\mid M)=\Phi\big(\frac{\Phi^{-1}(PD)-\sqrt R M}{\sqrt{1-R}}\big)$. El peor 0,1 % corresponde a $M=-\Phi^{-1}(0{,}999)$, y al sustituir aparece la fórmula.</p>
+<p><b>Intuición de la derivación:</b> se supone que cada deudor tiene un «estado financiero» $Z_i=\sqrt R\,M+\sqrt{1-R}\,e_i$, con $M$ la economía y $e_i$ lo propio, ambos normales estándar. Incumple si $Z_i\lt\Phi^{-1}(PD)$. Fijando la economía en un valor $M$, despejando $e_i$ se obtiene $P(\text{incumple}\mid M)=\Phi\big(\frac{\Phi^{-1}(PD)-\sqrt R M}{\sqrt{1-R}}\big)$. El peor 0.1 % corresponde a $M=-\Phi^{-1}(0.999)$, y al sustituir aparece la fórmula.</p>
 <div class="ejemplo"><b class="t">Ejemplo: EAD 8 000, PD 5 %, LGD 60 %, R = 4 %</b>
-<p>$PD_{estrés}=14{,}73\%$. Pérdida bajo estrés $=0{,}1473\times0{,}6\times8\,000=707$. Capital $=707-240=$ <b>S/ 467</b>.</p></div>
+<p>$PD_{estrés}=14.73\%$. Pérdida bajo estrés $=0.1473\times0.6\times8\,000=707$. Capital $=707-240=$ <b>S/ 467</b>.</p></div>
 <p>El capital <b>no es un gasto del P&amp;L</b>: no se descuenta como la pérdida esperada. Entra al denominador de los indicadores (RAROC) y al flujo (se inmoviliza y se libera).</p>
 
 <h3 id="c2-opex">6. Módulo de costos operativos</h3>
 <p>Costo de originación como porcentaje del desembolso en M1 y costo fijo por mes con saldo vivo. Ejemplo de la clase: 3 % de 8 000 = 240, más S/ 12 durante 12 meses = 144. Total de vida: <b>S/ 384</b>.</p>
 <p><b>Efecto del tamaño del crédito:</b> el costo fijo no cambia con el monto, así que un crédito pequeño no lo puede diluir. En el modelo base (24 meses, ROA objetivo 5 %, costo directo 5 % y S/ 35 al mes), la tasa necesaria según el monto es:</p>
 <div class="scroll"><table><tr><th class="n">Monto (S/)</th><th class="n">1 000</th><th class="n">2 000</th><th class="n">5 000</th><th class="n">10 000</th><th class="n">50 000</th></tr>
-<tr><td>TEA necesaria</td><td class="n">143,0 %</td><td class="n">78,8 %</td><td class="n">43,7 %</td><td class="n">33,3 %</td><td class="n">25,4 %</td></tr></table></div>
+<tr><td>TEA necesaria</td><td class="n">143.0 %</td><td class="n">78.8 %</td><td class="n">43.7 %</td><td class="n">33.3 %</td><td class="n">25.4 %</td></tr></table></div>
 <p>(Cálculo propio replicando la plantilla.) Por eso los créditos chicos piden tasas altas y algunos no son viables bajo el tope.</p>
 
 <h3 id="c2-modelo">7. El modelo completo, en números<small>plantilla de la clase</small></h3>
-<p>S/ 8 000, TEA 36 %, TT 6 %, 24 meses, PD 5 %, sin garantía, desgravamen 0,115 %, impuesto 29,5 %, costo directo 5 % y S/ 35 al mes, R = 4 %, confianza 99,9 %. La cuota es S/ 452,03.</p>
+<p>S/ 8 000, TEA 36 %, TT 6 %, 24 meses, PD 5 %, sin garantía, desgravamen 0.115 %, impuesto 29.5 %, costo directo 5 % y S/ 35 al mes, R = 4 %, confianza 99.9 %. La cuota es S/ 452.03.</p>
 <div class="ejemplo"><b class="t">Primeros dos meses</b>
 <div class="scroll"><table><tr><th>S/</th><th class="n">M1</th><th class="n">M2</th></tr>
 <tr><td>Saldo inicial</td><td class="n">8 000</td><td class="n">7 681</td></tr>
-<tr><td>Ingreso financiero</td><td class="n">207,64</td><td class="n">199,36</td></tr>
-<tr><td>Fondeo</td><td class="n">−38,94</td><td class="n">−37,39</td></tr>
-<tr><td>Pérdida esperada</td><td class="n">−11,46</td><td class="n">−14,27</td></tr>
-<tr><td>Seguro</td><td class="n">9,20</td><td class="n">8,83</td></tr>
+<tr><td>Ingreso financiero</td><td class="n">207.64</td><td class="n">199.36</td></tr>
+<tr><td>Fondeo</td><td class="n">−38.94</td><td class="n">−37.39</td></tr>
+<tr><td>Pérdida esperada</td><td class="n">−11.46</td><td class="n">−14.27</td></tr>
+<tr><td>Seguro</td><td class="n">9.20</td><td class="n">8.83</td></tr>
 <tr><td>Costos</td><td class="n">−435</td><td class="n">−35</td></tr>
-<tr><td>Impuesto</td><td class="n">0</td><td class="n">−35,85</td></tr>
-<tr><td><b>Utilidad neta</b></td><td class="n"><b>−268,56</b></td><td class="n"><b>85,68</b></td></tr></table></div></div>
+<tr><td>Impuesto</td><td class="n">0</td><td class="n">−35.85</td></tr>
+<tr><td><b>Utilidad neta</b></td><td class="n"><b>−268.56</b></td><td class="n"><b>85.68</b></td></tr></table></div></div>
 <p>Acumulando los 24 meses:</p>
 <div class="scroll"><table><tr><th>Línea</th><th class="n">S/</th><th class="n">% del saldo (anual)</th></tr>
-<tr><td>Ingreso financiero</td><td class="n">2 391</td><td class="n">31,15 %</td></tr>
-<tr><td>Fondeo</td><td class="n">−448</td><td class="n">−5,84 %</td></tr>
-<tr><td>Pérdida esperada</td><td class="n">−220</td><td class="n">−2,87 %</td></tr>
-<tr><td>Servicios</td><td class="n">106</td><td class="n">1,38 %</td></tr>
-<tr><td>Costos operativos</td><td class="n">−1 135</td><td class="n">−14,78 %</td></tr>
-<tr><td>Impuesto</td><td class="n">−302</td><td class="n">−3,93 %</td></tr>
-<tr><td><b>Utilidad neta / ROA</b></td><td class="n"><b>392</b></td><td class="n"><b>5,10 %</b></td></tr></table></div>
-<p>Los porcentajes son «suma de la línea × 12 / suma de saldos mensuales». Esta descomposición responde qué componente pesa más: aquí los costos operativos, por ser un crédito chico. El 31,15 % es la tasa implícita (TIF), menor que la TEA 36 %. Con prepagos y cancelaciones el crédito se agota antes del mes 24; sin ellos la utilidad sería 558 en vez de 392.</p>
+<tr><td>Ingreso financiero</td><td class="n">2 391</td><td class="n">31.15 %</td></tr>
+<tr><td>Fondeo</td><td class="n">−448</td><td class="n">−5.84 %</td></tr>
+<tr><td>Pérdida esperada</td><td class="n">−220</td><td class="n">−2.87 %</td></tr>
+<tr><td>Servicios</td><td class="n">106</td><td class="n">1.38 %</td></tr>
+<tr><td>Costos operativos</td><td class="n">−1 135</td><td class="n">−14.78 %</td></tr>
+<tr><td>Impuesto</td><td class="n">−302</td><td class="n">−3.93 %</td></tr>
+<tr><td><b>Utilidad neta / ROA</b></td><td class="n"><b>392</b></td><td class="n"><b>5.10 %</b></td></tr></table></div>
+<p>Los porcentajes son «suma de la línea × 12 / suma de saldos mensuales». Esta descomposición responde qué componente pesa más: aquí los costos operativos, por ser un crédito chico. El 31.15 % es la tasa implícita (TIF), menor que la TEA 36 %. Con prepagos y cancelaciones el crédito se agota antes del mes 24; sin ellos la utilidad sería 558 en vez de 392.</p>
 
 <h3 id="c2-metricas">8. Indicadores de rentabilidad<small>ROA, ROE, RAROC, VAN, TIR</small></h3>
 <div class="scroll"><table>
@@ -114,22 +114,22 @@
 <tr><td>TIR</td><td>Tasa que hace VAN = 0</td><td>¿Qué rentabilidad implícita tiene el flujo?</td><td>Muy volátil si el desembolso propio es pequeño.</td></tr>
 </table></div>
 <p>El <b>hurdle rate</b> es la rentabilidad mínima exigida sobre el capital; el piso de precio pide RAROC ≥ hurdle (o VAN ≥ 0, o TIR ≥ $k$). En clase se prefiere fijar precios con <b>ROA objetivo</b> porque es estable y el negocio lo entiende. Se elige <b>un</b> objetivo y lo demás se deja como restricción: con una sola tasa no se pueden fijar a la vez dos metas.</p>
-<p>En el ejemplo: RAROC = $(391{,}89/24\times12)/212{,}31=92{,}3\%$ (212,31 es el capital promedio de los 24 meses) y TIR 116 %. Para el <b>VAN</b>: la plantilla descuenta el flujo con capital (utilidad menos el capital que se inmoviliza y más el que se libera) y da S/ 326,61; descontando solo la utilidad neta saldría S/ 364,64. Son dos definiciones distintas, así que hay que decir cuál se usa.</p>
+<p>En el ejemplo: RAROC = $(391.89/24\times12)/212.31=92.3\%$ (212.31 es el capital promedio de los 24 meses) y TIR 116 %. Para el <b>VAN</b>: la plantilla descuenta el flujo con capital (utilidad menos el capital que se inmoviliza y más el que se libera) y da S/ 326.61; descontando solo la utilidad neta saldría S/ 364.64. Son dos definiciones distintas, así que hay que decir cuál se usa.</p>
 <h4>¿Cuánto mueve la tasa cada insumo?</h4>
 <p>TEA necesaria para ROA 3 % y 5 % (cálculo propio, cambiando una cosa a la vez):</p>
 <div class="scroll"><table><tr><th>Escenario</th><th class="n">ROA 3 %</th><th class="n">ROA 5 %</th></tr>
-<tr><td>Base</td><td class="n">32,39 %</td><td class="n">35,82 %</td></tr>
-<tr><td>PD 10 %</td><td class="n">35,94 %</td><td class="n">39,45 %</td></tr>
-<tr><td>TT 8 %</td><td class="n">34,78 %</td><td class="n">38,26 %</td></tr>
-<tr><td>Costo mensual S/ 45</td><td class="n">36,05 %</td><td class="n">39,51 %</td></tr>
-<tr><td>Con garantía</td><td class="n">30,83 %</td><td class="n">34,21 %</td></tr>
-<tr><td>Monto S/ 4 000</td><td class="n">45,53 %</td><td class="n">49,17 %</td></tr>
-<tr><td>Plazo 12 meses</td><td class="n">39,71 %</td><td class="n">43,26 %</td></tr>
-<tr><td>Plazo 36 meses</td><td class="n">30,39 %</td><td class="n">33,79 %</td></tr></table></div>
+<tr><td>Base</td><td class="n">32.39 %</td><td class="n">35.82 %</td></tr>
+<tr><td>PD 10 %</td><td class="n">35.94 %</td><td class="n">39.45 %</td></tr>
+<tr><td>TT 8 %</td><td class="n">34.78 %</td><td class="n">38.26 %</td></tr>
+<tr><td>Costo mensual S/ 45</td><td class="n">36.05 %</td><td class="n">39.51 %</td></tr>
+<tr><td>Con garantía</td><td class="n">30.83 %</td><td class="n">34.21 %</td></tr>
+<tr><td>Monto S/ 4 000</td><td class="n">45.53 %</td><td class="n">49.17 %</td></tr>
+<tr><td>Plazo 12 meses</td><td class="n">39.71 %</td><td class="n">43.26 %</td></tr>
+<tr><td>Plazo 36 meses</td><td class="n">30.39 %</td><td class="n">33.79 %</td></tr></table></div>
 
 <h3 id="c2-prec">Precisiones<small>supuestos del modelo</small></h3>
 <div class="caja ojo"><b class="t">Matices que conviene saber</b><ul>
-<li><b>Correlación R = 4 %:</b> es la de Basilea para consumo <i>revolvente</i>. Este préstamo no es revolvente; la fórmula de «otro minorista» da $R\approx5{,}3\%$ con PD 5 %, que eleva la PD estresada a 16,8 % y el capital a ≈ S/ 567. (Comentario mío.)</li>
+<li><b>Correlación R = 4 %:</b> es la de Basilea para consumo <i>revolvente</i>. Este préstamo no es revolvente; la fórmula de «otro minorista» da $R\approx5.3\%$ con PD 5 %, que eleva la PD estresada a 16.8 % y el capital a ≈ S/ 567. (Comentario mío.)</li>
 <li>El modelo anualiza la PD condicional de cada mes para calcular capital; es una aproximación del modelo de la clase, no la norma literal.</li>
 <li>ROE y RAROC aparecen juntos en una tabla de clase, pero usan capital distinto (contable y económico).</li>
 <li>La plantilla toma todo el seguro como ingreso; en la realidad el banco suele quedarse solo con una comisión de la prima.</li>
@@ -139,7 +139,7 @@
 
 <h3 id="c2-preg">Comprueba que entendiste</h3>
 <details class="ejemplo"><summary>1. ¿Qué diferencia a CLV de PLV?</summary><p>El PLV valora una operación o producto; el CLV, al cliente completo (suma de sus productos).</p></details>
-<details class="ejemplo"><summary>2. Con PD 8 %, LGD 50 % y EAD S/ 20 000, ¿cuál es la EL?</summary><p>$0{,}08\times0{,}5\times20\,000=$ S/ 800.</p></details>
+<details class="ejemplo"><summary>2. Con PD 8 %, LGD 50 % y EAD S/ 20 000, ¿cuál es la EL?</summary><p>$0.08\times0.5\times20\,000=$ S/ 800.</p></details>
 <details class="ejemplo"><summary>3. ¿PD marginal o condicional?: «incumplir en el mes 6 dado que llegó sano al 5».</summary><p>Condicional. La marginal es la probabilidad vista desde el inicio, $F(6)-F(5)$.</p></details>
 <details class="ejemplo"><summary>4. ¿Por qué el capital económico resta la pérdida esperada?</summary><p>Porque esa parte ya se cobra en el precio como costo; el capital solo cubre lo que excede el promedio.</p></details>
 <details class="ejemplo"><summary>5. ¿Por qué un crédito de S/ 1 000 exige una tasa altísima?</summary><p>El costo fijo mensual es el mismo que en uno grande y se reparte sobre muy poco saldo.</p></details>

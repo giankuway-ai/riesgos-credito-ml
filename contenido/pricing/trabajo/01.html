@@ -40,21 +40,21 @@
 <li><b>TCEA (tasa de costo efectivo anual):</b> la tasa anual que resume <b>todos</b> los pagos del cliente, incluidos seguros y comisiones.</li>
 </ul>
 <div class="formula">$$TEM=(1+TEA)^{1/12}-1$$</div>
-<p><b>De dónde sale:</b> si cada mes la deuda se multiplica por $(1+TEM)$, al cabo de 12 meses se multiplica por $(1+TEM)^{12}$, y por definición eso es $1+TEA$. Despejando se llega a la fórmula. Error típico: dividir la TEA entre 12. Con TEA 30 %, $30/12=2{,}5\%$ mensual, que compuesto da 34,5 % anual y no 30 %.</p>
+<p><b>De dónde sale:</b> si cada mes la deuda se multiplica por $(1+TEM)$, al cabo de 12 meses se multiplica por $(1+TEM)^{12}$, y por definición eso es $1+TEA$. Despejando se llega a la fórmula. Error típico: dividir la TEA entre 12. Con TEA 30 %, $30/12=2.5\%$ mensual, que compuesto da 34.5 % anual y no 30 %.</p>
 <h4>La cuota fija (sistema francés)</h4>
 <p>Si el cliente paga una cuota constante $C$ durante $n$ meses, el préstamo $P$ es igual al valor presente de las cuotas:</p>
 <div class="formula">$$P=\sum_{t=1}^{n}\frac{C}{(1+i)^t}=C\,\frac{1-(1+i)^{-n}}{i}\;\Rightarrow\; C=\frac{P\,i}{1-(1+i)^{-n}}$$</div>
 <p>$P$ = monto desembolsado, $i$ = TEM, $n$ = número de cuotas. El paso intermedio es la suma de una serie geométrica de razón $1/(1+i)$. Cada mes: interés = saldo × $i$; capital amortizado = cuota − interés; saldo nuevo = saldo − capital.</p>
-<div class="ejemplo"><b class="t">Ejemplo: S/ 10 000, TEA 30 %, 12 meses, seguro de desgravamen 0,115 % mensual</b>
-<p>$TEM=1{,}30^{1/12}-1=2{,}2104\%$. Cuota sin seguro: S/ 957,86. Mes 1: interés $10\,000\times0{,}022104=221{,}04$; capital $957{,}86-221{,}04=736{,}82$; seguro $10\,000\times0{,}00115=11{,}50$; pago total 969,36.</p>
+<div class="ejemplo"><b class="t">Ejemplo: S/ 10 000, TEA 30 %, 12 meses, seguro de desgravamen 0.115 % mensual</b>
+<p>$TEM=1.30^{1/12}-1=2.2104\%$. Cuota sin seguro: S/ 957.86. Mes 1: interés $10\,000\times0.022104=221.04$; capital $957.86-221.04=736.82$; seguro $10\,000\times0.00115=11.50$; pago total 969.36.</p>
 <div class="scroll"><table>
 <tr><th>Mes</th><th class="n">Saldo inicial</th><th class="n">Interés</th><th class="n">Capital</th><th class="n">Seguro</th><th class="n">Pago total</th><th class="n">Saldo final</th></tr>
-<tr><td>1</td><td class="n">10 000,00</td><td class="n">221,04</td><td class="n">736,82</td><td class="n">11,50</td><td class="n">969,36</td><td class="n">9 263,18</td></tr>
-<tr><td>2</td><td class="n">9 263,18</td><td class="n">204,76</td><td class="n">753,10</td><td class="n">10,65</td><td class="n">968,51</td><td class="n">8 510,08</td></tr>
-<tr><td>3</td><td class="n">8 510,08</td><td class="n">188,11</td><td class="n">769,75</td><td class="n">9,79</td><td class="n">967,65</td><td class="n">7 740,33</td></tr>
-<tr><td>12</td><td class="n">937,14</td><td class="n">20,72</td><td class="n">937,14</td><td class="n">1,08</td><td class="n">958,94</td><td class="n">0,00</td></tr>
+<tr><td>1</td><td class="n">10 000.00</td><td class="n">221.04</td><td class="n">736.82</td><td class="n">11.50</td><td class="n">969.36</td><td class="n">9 263.18</td></tr>
+<tr><td>2</td><td class="n">9 263.18</td><td class="n">204.76</td><td class="n">753.10</td><td class="n">10.65</td><td class="n">968.51</td><td class="n">8 510.08</td></tr>
+<tr><td>3</td><td class="n">8 510.08</td><td class="n">188.11</td><td class="n">769.75</td><td class="n">9.79</td><td class="n">967.65</td><td class="n">7 740.33</td></tr>
+<tr><td>12</td><td class="n">937.14</td><td class="n">20.72</td><td class="n">937.14</td><td class="n">1.08</td><td class="n">958.94</td><td class="n">0.00</td></tr>
 </table></div>
-<p><b>TCEA:</b> es la tasa mensual $r$ que cumple $10\,000=\sum_{t=1}^{12}\frac{\text{pago}_t}{(1+r)^t}$, llevada a un año: $(1+r)^{12}-1$. Con estos pagos da <b>31,77 %</b>. Es mayor que la TEA porque el seguro también lo paga el cliente. (La diapositiva muestra 34,35 %; ver Precisiones.)</p>
+<p><b>TCEA:</b> es la tasa mensual $r$ que cumple $10\,000=\sum_{t=1}^{12}\frac{\text{pago}_t}{(1+r)^t}$, llevada a un año: $(1+r)^{12}-1$. Con estos pagos da <b>31.77 %</b>. Es mayor que la TEA porque el seguro también lo paga el cliente. (La diapositiva muestra 34.35 %; ver Precisiones.)</p>
 </div>
 <p><b>Otros cargos que entran en la TCEA:</b> hipotecario (desgravamen y seguro del inmueble), vehicular (desgravamen y seguro del vehículo), tarjeta (membresía, transacciones en el extranjero, desgravamen, entre otros).</p>
 
@@ -70,7 +70,7 @@
 <tr><td>+ Ingreso por servicio</td><td>Seguros, comisiones.</td></tr>
 <tr><td>− Costo operativo</td><td>Vender, evaluar, administrar y cobrar el crédito.</td></tr>
 <tr><td><b>= UAI</b> (utilidad antes de impuestos)</td><td></td></tr>
-<tr><td>− Impuesto a la renta</td><td>29,5 % en los ejemplos.</td></tr>
+<tr><td>− Impuesto a la renta</td><td>29.5 % en los ejemplos.</td></tr>
 <tr><td><b>= Utilidad neta</b></td><td>Debe alcanzar el retorno que el banco exige.</td></tr>
 </table></div>
 <p>Calcular la tasa para que esa última línea llegue a un objetivo se llama <b>Cost Based Pricing</b> o <b>Profitability Based Pricing</b> (precio basado en costos o rentabilidad). Los ingresos financieros más los de servicio son, en el fondo, el mismo dinero que el cliente resume en la TCEA.</p>
@@ -83,7 +83,7 @@
 <li><b>Referencia de mercado:</b> bonos soberanos para plazos largos, tasa de referencia del BCRP para plazos cortos.</li>
 <li><b>Metodología de Tesorería:</b> una curva interna según moneda, plazo y liquidez.</li>
 </ol>
-<p><b>Cuánto pesa:</b> como referencia didáctica, la TT puede ser 60–70 % de la tasa final de un hipotecario y menos de 15 % en un crédito personal. No es una regla universal. Consecuencia: en un hipotecario, un cambio de pocos puntos básicos en la TT (1 punto básico = 0,01 %) decide la rentabilidad; en un personal pesan más el riesgo y el costo operativo. El área que mira el balance completo (gestión estratégica de balance) es la que ve el resultado de Tesorería.</p>
+<p><b>Cuánto pesa:</b> como referencia didáctica, la TT puede ser 60–70 % de la tasa final de un hipotecario y menos de 15 % en un crédito personal. No es una regla universal. Consecuencia: en un hipotecario, un cambio de pocos puntos básicos en la TT (1 punto básico = 0.01 %) decide la rentabilidad; en un personal pesan más el riesgo y el costo operativo. El área que mira el balance completo (gestión estratégica de balance) es la que ve el resultado de Tesorería.</p>
 
 <h3 id="c1-opex">5. Costos operativos<small>directos e indirectos</small></h3>
 <p><b>Directos:</b> se pueden asignar a una operación concreta. Comisión de la fuerza de ventas, consultas a centrales de riesgo, tasaciones y peritajes, gastos notariales y registrales, cobranza externa, fabricación y envío de tarjetas.</p>
@@ -108,7 +108,7 @@
 <p>Menos saldo significa menos intereses (y menos fondeo y riesgo). Por eso la <b>tasa implícita financiera</b>, $TIF=$ ingreso financiero anualizado / saldo promedio, sirve para medir lo que realmente rindió el crédito; no tiene por qué coincidir con la TEA.</p>
 
 <h3 id="c1-ejemplos">7. Dos flujos completos<small>sin y con prepago</small></h3>
-<p>Datos: S/ 10 000, TEA 30 %, TT 5 %, 12 meses, desgravamen 0,115 % mensual sobre saldo, costo directo S/ 310 en P0, indirecto S/ 10 al mes, impuesto 29,5 % (solo sobre UAI positiva), provisión de 1 % del desembolso en M1 que se libera a medida que baja el saldo. Primer ejemplo, sin prepagos ni default. Mes a mes:</p>
+<p>Datos: S/ 10 000, TEA 30 %, TT 5 %, 12 meses, desgravamen 0.115 % mensual sobre saldo, costo directo S/ 310 en P0, indirecto S/ 10 al mes, impuesto 29.5 % (solo sobre UAI positiva), provisión de 1 % del desembolso en M1 que se libera a medida que baja el saldo. Primer ejemplo, sin prepagos ni default. Mes a mes:</p>
 <div class="scroll"><table>
 <tr><th>Concepto (S/)</th><th class="n">P0</th><th class="n">M1</th><th class="n">M2</th><th class="n">M3</th><th class="n">M12</th><th class="n">Total 12 m</th></tr>
 <tr><td>Ingreso financiero</td><td class="n">—</td><td class="n">221</td><td class="n">205</td><td class="n">188</td><td class="n">21</td><td class="n">1 494</td></tr>
@@ -119,15 +119,15 @@
 <tr><td>Impuesto</td><td class="n">—</td><td class="n">−24</td><td class="n">−52</td><td class="n">−47</td><td class="n">−8</td><td class="n">−347</td></tr>
 <tr><td><b>Utilidad neta</b></td><td class="n">−310</td><td class="n">58</td><td class="n">123</td><td class="n">113</td><td class="n">19</td><td class="n"><b>520</b></td></tr>
 </table></div>
-<p>Las 12 utilidades mensuales son: 58, 123, 113, 103, 93, 82, 71, 60, 48, 36, 24 y 19. Saldo promedio S/ 5 634. Entonces $ROA=520/5\,634=9{,}2\%$ (como el flujo dura 12 meses, ya es anual).</p>
+<p>Las 12 utilidades mensuales son: 58, 123, 113, 103, 93, 82, 71, 60, 48, 36, 24 y 19. Saldo promedio S/ 5 634. Entonces $ROA=520/5\,634=9.2\%$ (como el flujo dura 12 meses, ya es anual).</p>
 <p><b>Detalle de la provisión:</b> en M1 se reconoce 1 % de S/ 10 000 = 100. Después se libera 1 % de lo amortizado, con un mes de rezago; el M12 libera lo de M11 y M12 juntos. Suma cero: sin default, todo lo provisionado se devuelve, pero <b>importa cuándo</b> (un sol hoy vale más que un sol en un año).</p>
-<p><b>Detalle del impuesto:</b> la UAI total es 867, y 29,5 % de 867 sería 256. La tabla cobra 347 porque el costo de P0 (−310) no genera crédito fiscal: se aplica 29,5 % solo a los meses positivos (1 177). Es un supuesto conservador.</p>
+<p><b>Detalle del impuesto:</b> la UAI total es 867, y 29.5 % de 867 sería 256. La tabla cobra 347 porque el costo de P0 (−310) no genera crédito fiscal: se aplica 29.5 % solo a los meses positivos (1 177). Es un supuesto conservador.</p>
 <p><b>Segundo ejemplo: prepago y cancelación.</b> En M3 el cliente prepaga dos cuotas (reduce la cuota, mantiene el vencimiento) y en M8 cancela. El saldo promedio baja a S/ 4 237, el ingreso financiero cae de 1 494 a 1 124, el egreso a 207, el costo operativo a 390, y la utilidad neta baja de 520 a 321 (las mensuales: −310, 58, 123, 132, 72, 68, 60, 52, 67). Se gana menos porque hay menos saldo por menos tiempo, mientras el costo de originación ya se pagó entero.</p>
 
 <h3 id="c1-van">8. Lifetime frente a valor presente<small>costo de capital y VAN</small></h3>
 <p><b>Utilidad lifetime</b> es la suma simple de las utilidades de toda la vida del crédito. Su defecto: trata igual un sol de hoy y uno de dentro de un año. El <b>VAN</b> (valor actual neto) corrige eso descontando cada flujo con el <b>costo de capital</b> $k$: la rentabilidad mínima que el banco exige al dinero de sus accionistas.</p>
 <div class="formula">$$VAN=\sum_{t=0}^{n}\frac{UN_t}{(1+k)^{t/12}}$$</div>
-<p>$UN_t$ = utilidad neta del mes $t$; $k$ = tasa de descuento anual; $t/12$ convierte meses en años. P0 usa $t=0$ (factor 1). Con $k=10\%$, M1 aporta $58/1{,}1^{1/12}=57$ y M12 aporta $19/1{,}1=17$.</p>
+<p>$UN_t$ = utilidad neta del mes $t$; $k$ = tasa de descuento anual; $t/12$ convierte meses en años. P0 usa $t=0$ (factor 1). Con $k=10\%$, M1 aporta $58/1.1^{1/12}=57$ y M12 aporta $19/1.1=17$.</p>
 <div class="scroll"><table>
 <tr><th></th><th class="n">P0</th><th class="n">M1</th><th class="n">M2</th><th class="n">M3</th><th class="n">M4</th><th class="n">M5</th><th class="n">M6</th><th class="n">M9</th><th class="n">M12</th></tr>
 <tr><td>Utilidad acumulada</td><td class="n">−310</td><td class="n">−252</td><td class="n">−129</td><td class="n">−16</td><td class="n">87</td><td class="n">180</td><td class="n">262</td><td class="n">440</td><td class="n">520</td></tr>
@@ -136,22 +136,22 @@
 <p>Lectura: la utilidad se recupera entre M3 y M4; <b>lifetime = 520</b> y <b>VAN = 487</b>. El crédito crea valor si VAN &gt; 0, es decir, si rinde más que el costo de capital.</p>
 
 <h3 id="c1-caso">9. Caso guiado, resuelto<small>S/ 8 000</small></h3>
-<p>Datos de la plantilla: S/ 8 000, TEA 24 %, TT 6 %, 12 meses, amortización constante de S/ 666,67 (dada, no es cuota francesa), desgravamen 0,115 % sobre saldo inicial, costo S/ 240 en P0 y S/ 12 por mes, provisión 1 % (−80 en M1, +6,67 de M2 a M11, +13,33 en M12), impuesto 29,5 %, descuento 10 %.</p>
+<p>Datos de la plantilla: S/ 8 000, TEA 24 %, TT 6 %, 12 meses, amortización constante de S/ 666.67 (dada, no es cuota francesa), desgravamen 0.115 % sobre saldo inicial, costo S/ 240 en P0 y S/ 12 por mes, provisión 1 % (−80 en M1, +6.67 de M2 a M11, +13.33 en M12), impuesto 29.5 %, descuento 10 %.</p>
 <div class="ejemplo"><b class="t">Mes 1 paso a paso</b>
-<p>$TEM_{activa}=1{,}24^{1/12}-1=1{,}809\%$; $TEM_{TT}=1{,}06^{1/12}-1=0{,}487\%$.</p>
-<p>Ingreso 144,7; fondeo −38,9; provisión −80; seguro 9,2; costo −12. UAI = 144,7 − 38,9 − 80 + 9,2 − 12 = 23,0; impuesto −6,8; utilidad neta <b>16,2</b>.</p></div>
+<p>$TEM_{activa}=1.24^{1/12}-1=1.809\%$; $TEM_{TT}=1.06^{1/12}-1=0.487\%$.</p>
+<p>Ingreso 144.7; fondeo −38.9; provisión −80; seguro 9.2; costo −12. UAI = 144.7 − 38.9 − 80 + 9.2 − 12 = 23.0; impuesto −6.8; utilidad neta <b>16.2</b>.</p></div>
 <div class="scroll"><table>
 <tr><th>Mes</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">9</th><th class="n">10</th><th class="n">11</th><th class="n">12</th></tr>
 <tr><td>UN</td><td class="n">−240</td><td class="n">16</td><td class="n">71</td><td class="n">64</td><td class="n">57</td><td class="n">50</td><td class="n">44</td><td class="n">37</td><td class="n">30</td><td class="n">23</td><td class="n">17</td><td class="n">10</td><td class="n">8</td></tr>
 <tr><td>Acumulada</td><td class="n">−240</td><td class="n">−224</td><td class="n">−153</td><td class="n">−89</td><td class="n">−32</td><td class="n">18</td><td class="n">61</td><td class="n">98</td><td class="n">128</td><td class="n">151</td><td class="n">168</td><td class="n">178</td><td class="n">185</td></tr>
 <tr><td>VAN acum.</td><td class="n">−240</td><td class="n">−224</td><td class="n">−154</td><td class="n">−92</td><td class="n">−37</td><td class="n">11</td><td class="n">53</td><td class="n">88</td><td class="n">116</td><td class="n">137</td><td class="n">153</td><td class="n">162</td><td class="n">169</td></tr>
 </table></div>
-<p><b>Resultado:</b> utilidad neta acumulada ≈ S/ 185, VAN ≈ S/ 169, saldo promedio S/ 4 333, ROA ≈ 4,3 %.</p>
+<p><b>Resultado:</b> utilidad neta acumulada ≈ S/ 185, VAN ≈ S/ 169, saldo promedio S/ 4 333, ROA ≈ 4.3 %.</p>
 
 <h3 id="c1-prec">Precisiones<small>lo que conviene no repetir tal cual</small></h3>
 <div class="caja ojo"><b class="t">Errores o matices detectados</b>
 <ul>
-<li><b>TCEA del ejemplo:</b> con TEA 30 %, desgravamen 0,115 % mensual y los pagos de la propia tabla (969,36 … 958,94), la TCEA es <b>31,77 %</b>, no 34,35 %. Recalculada como la tasa interna de esos 12 pagos.</li>
+<li><b>TCEA del ejemplo:</b> con TEA 30 %, desgravamen 0.115 % mensual y los pagos de la propia tabla (969.36 … 958.94), la TCEA es <b>31.77 %</b>, no 34.35 %. Recalculada como la tasa interna de esos 12 pagos.</li>
 <li>Un gráfico de la clase termina el VAN acumulado en S/ 420; la tabla y el cálculo dan S/ 487.</li>
 <li>La tabla usa utilidades redondeadas; por eso las sumas acumuladas pueden diferir en 1 sol.</li>
 <li>Los porcentajes de peso de la TT y la vida conductual de un hipotecario son referencias del curso; no los verifiqué en una fuente externa.</li>
@@ -159,7 +159,7 @@
 </ul></div>
 
 <h3 id="c1-preg">Comprueba que entendiste</h3>
-<details class="ejemplo"><summary>1. ¿Por qué la TEM de una TEA de 30 % no es 2,5 %?</summary><p>Porque el interés se compone: $(1{,}025)^{12}-1=34{,}5\%$. La TEM correcta es $1{,}30^{1/12}-1=2{,}21\%$.</p></details>
+<details class="ejemplo"><summary>1. ¿Por qué la TEM de una TEA de 30 % no es 2.5 %?</summary><p>Porque el interés se compone: $(1.025)^{12}-1=34.5\%$. La TEM correcta es $1.30^{1/12}-1=2.21\%$.</p></details>
 <details class="ejemplo"><summary>2. ¿Qué diferencia hay entre TEA y TCEA?</summary><p>La TEA solo refleja el interés; la TCEA incluye todos los pagos (seguros, comisiones) y es la que sirve para comparar el costo entre ofertas.</p></details>
 <details class="ejemplo"><summary>3. ¿Por qué la TT depende del plazo conductual y no del contractual?</summary><p>Porque el banco necesita fondear el dinero el tiempo que realmente estará prestado; los prepagos acortan esa vida.</p></details>
 <details class="ejemplo"><summary>4. La provisión suma cero en 12 meses. ¿Por qué igual importa?</summary><p>Porque se carga al inicio y se devuelve después: con descuento, el cargo temprano pesa más que las liberaciones tardías y baja el VAN.</p></details>

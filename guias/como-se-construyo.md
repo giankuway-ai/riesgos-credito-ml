@@ -30,6 +30,7 @@ El material del curso y los libros no se publican aquí.
 | 4. Animar<br>23 dic | clases | **Animar:** dibujar ejemplos con las cifras de las clases | Python; [`banner.py`](../scripts/banner.py), [`animaciones.py`](../scripts/animaciones.py) | 8 animaciones |
 | 5. Mapear<br>24 dic | clases revisadas, Bellini y lecturas | **Mapear:** buscar qué sigue a cada clase y por dónde empezar | Claude y Python; [`mapa.py`](../scripts/mapa.py) | [mapa de 12 temas](../MAS-ALLA.md) |
 | 5. Mapear<br>24 dic | cifras de seis clases y lecturas | **Desarrollar un tema:** partir de números de la clase, simular una cartera con respuesta conocida y ver si el método acierta | Claude y Python; [`salidas.py`](../scripts/salidas.py) | [6 temas extra](../README.md#más-allá-del-curso), dos por módulo |
+| 5. Mapear<br>24 dic | arXiv, revistas y sitios de los autores | **Buscar papers:** comprobar que cada uno existe, leer su resumen y ubicarlo en una clase | Claude y Python; [`papers.py`](../scripts/papers.py) | [35 papers](../PAPERS.md) |
 | 6. Armar<br>21 al 24 dic | clases, fuentes y temas | **Armar y comprobar:** unir cada módulo con sus estilos y fórmulas, adaptarlo al celular y probarlo | Python; [`construir.py`](../scripts/construir.py) | [3 módulos en HTML](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) |
 | 7. Guiar<br>24 dic | módulos y temas | **Guiar:** contar los temas y explicar símbolos, siglas y colores | Claude y Python; [`inventario.py`](../scripts/inventario.py) | [cómo leer](como-leer.md) y [cuánto hay para estudiar](../README.md#cuánto-hay-para-estudiar) |
 
@@ -39,7 +40,6 @@ La etapa 6 se repitió con cada cambio. Las fechas salen del historial de cambio
 
 - **Contrastar Proyecto:** sus lecturas se añadieron después y las clases no se han comparado línea por línea con ellas.
 - **Nueva norma de la SBS:** está en consulta un reglamento que reemplazaría al que usan las clases. Si se aprueba, hay que revisarlas.
-- **Decimales iguales:** Pricing usa coma y los otros dos módulos, punto.
 
 Este diagrama sale de [`proceso.py`](../scripts/proceso.py).
 

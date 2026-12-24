@@ -10,14 +10,14 @@
 <tr><td>PD</td><td>A mayor PD, mayor TEA.</td></tr>
 <tr><td>Monto</td><td>A mayor monto, menor TEA (se diluyen costos).</td></tr>
 <tr><td>Plazo</td><td>Sin regla directa: mayor plazo encarece el fondeo, pero la mezcla de montos y el reparto de costos pueden bajar la tasa.</td></tr>
-<tr><td>Tope regulatorio</td><td>La tasa necesaria no debe pasar el máximo (113,16 % de enero a abril y 114,13 % de mayo a octubre de 2026 en la base).</td></tr></table></div>
+<tr><td>Tope regulatorio</td><td>La tasa necesaria no debe pasar el máximo (113.16 % de enero a abril y 114.13 % de mayo a octubre de 2026 en la base).</td></tr></table></div>
 <div class="ejemplo"><b class="t">Base del ejercicio: 10 000 ventas (enero a junio 2026)</b>
 <div class="scroll"><table><tr><th>Segmento</th><th class="n">Créditos</th><th class="n">TEA ponderada</th></tr>
-<tr><td>PD ≤ 5 %</td><td class="n">3 104</td><td class="n">23,30 %</td></tr><tr><td>PD 5–10 %</td><td class="n">3 446</td><td class="n">28,44 %</td></tr><tr><td>PD &gt; 10 %</td><td class="n">3 450</td><td class="n">31,11 %</td></tr>
-<tr><td>Monto ≤ 10 mil</td><td class="n">910</td><td class="n">44,52 %</td></tr><tr><td>10–50 mil</td><td class="n">4 039</td><td class="n">29,03 %</td></tr><tr><td>&gt; 50 mil</td><td class="n">5 051</td><td class="n">27,15 %</td></tr>
-<tr><td>Plazo 12 / 24 / 36 / 48</td><td class="n">—</td><td class="n">31,51 / 27,45 / 26,36 / 25,86 %</td></tr></table></div></div>
+<tr><td>PD ≤ 5 %</td><td class="n">3 104</td><td class="n">23.30 %</td></tr><tr><td>PD 5–10 %</td><td class="n">3 446</td><td class="n">28.44 %</td></tr><tr><td>PD &gt; 10 %</td><td class="n">3 450</td><td class="n">31.11 %</td></tr>
+<tr><td>Monto ≤ 10 mil</td><td class="n">910</td><td class="n">44.52 %</td></tr><tr><td>10–50 mil</td><td class="n">4 039</td><td class="n">29.03 %</td></tr><tr><td>&gt; 50 mil</td><td class="n">5 051</td><td class="n">27.15 %</td></tr>
+<tr><td>Plazo 12 / 24 / 36 / 48</td><td class="n">—</td><td class="n">31.51 / 27.45 / 26.36 / 25.86 %</td></tr></table></div></div>
 <p>PD y monto se comportan como se esperaba. Los casos raros (tasas enormes) salen de montos muy pequeños, por el costo fijo.</p>
-<p><b>Sobre el plazo:</b> en clase se explicó que a más plazo la tasa baja porque los montos son mayores. En esta base los montos promedio por plazo son casi iguales (entre 49,6 y 51,1 mil), así que esa no puede ser la razón. Lo que sí explica el patrón: el costo de originación se paga una vez y, a más meses, se reparte entre más saldo-mes. Comprobado con el modelo (monto fijo S/ 50 000, ROA 5 %): 31,93 % a 12 meses, 25,45 % a 24, 23,29 % a 36 y 22,20 % a 48.</p>
+<p><b>Sobre el plazo:</b> en clase se explicó que a más plazo la tasa baja porque los montos son mayores. En esta base los montos promedio por plazo son casi iguales (entre 49.6 y 51.1 mil), así que esa no puede ser la razón. Lo que sí explica el patrón: el costo de originación se paga una vez y, a más meses, se reparte entre más saldo-mes. Comprobado con el modelo (monto fijo S/ 50 000, ROA 5 %): 31.93 % a 12 meses, 25.45 % a 24, 23.29 % a 36 y 22.20 % a 48.</p>
 
 <h3 id="c3-tarifario">3. Tarifario por segmentos<small>cuando no se puede cotizar uno a uno</small></h3>
 <p>Si el canal no puede calcular una tasa por cliente, se publica una tabla (<b>tarifario</b> o «pizarra»). Pasos:</p>
@@ -28,7 +28,7 @@
 <li>Revisar, por celda, el ROA resultante y qué porcentaje de créditos queda en pérdida.</li>
 <li>Forzar <b>monotonía</b>: a mayor PD no puede bajar la tasa y a mayor monto no puede subir.</li>
 </ol>
-<p>Ejemplos: ≤ 10 mil, PD ≤ 5 %, 24 meses: 36,94 % → 37 %. &gt; 50 mil, PD ≤ 5 %, 48 meses: 20,45 % → 20,5 %. La celda PD &gt; 10 %, ≤ 10 mil, 24 meses salía 44,9 % y se subió a 51,5 % para respetar el orden. El promedio ponderado de las tasas individuales fue 26,98 %.</p>
+<p>Ejemplos: ≤ 10 mil, PD ≤ 5 %, 24 meses: 36.94 % → 37 %. &gt; 50 mil, PD ≤ 5 %, 48 meses: 20.45 % → 20.5 %. La celda PD &gt; 10 %, ≤ 10 mil, 24 meses salía 44.9 % y se subió a 51.5 % para respetar el orden. El promedio ponderado de las tasas individuales fue 26.98 %.</p>
 <p><b>Costo del promedio:</b> dentro de una celda, unos clientes pagan más de lo que necesitan y otros menos (subsidio cruzado). Los que pagan de más son los primeros en irse a la competencia.</p>
 
 <h3 id="c3-descuentos">4. Autonomía de descuentos<small>cuánto puede rebajar el funcionario</small></h3>
@@ -38,41 +38,41 @@
 <tr><td>Resultado</td><td>TEA mínima por operación</td><td>Una TEA común y un descuento en puntos</td></tr>
 <tr><td>Condición</td><td>ROA de cada crédito ≥ 3 %</td><td>ROA agregado ≥ 3 %</td></tr>
 <tr><td>Riesgo</td><td>Más protector, más complejo de operar</td><td>Sencillo, pero deja créditos en pérdida dentro de la celda</td></tr></table></div>
-<div class="ejemplo"><b class="t">Ejemplo (piso de grupo)</b><p>Celda ≤ 10 mil, PD ≤ 5 %, 12 meses: tarifa 46 %; la tasa que deja ROA 3 % es 44,54 %, así que el descuento máximo es <b>1,46 puntos</b>. El grupo queda en 3,00 % de ROA, pero <b>38 % de sus créditos quedan con ROA negativo</b>. Otra celda (10–50 mil, PD ≤ 5 %, 24 meses): de 22,5 % a 21,53 %, 0,97 puntos.</p></div>
+<div class="ejemplo"><b class="t">Ejemplo (piso de grupo)</b><p>Celda ≤ 10 mil, PD ≤ 5 %, 12 meses: tarifa 46 %; la tasa que deja ROA 3 % es 44.54 %, así que el descuento máximo es <b>1.46 puntos</b>. El grupo queda en 3.00 % de ROA, pero <b>38 % de sus créditos quedan con ROA negativo</b>. Otra celda (10–50 mil, PD ≤ 5 %, 24 meses): de 22.5 % a 21.53 %, 0.97 puntos.</p></div>
 
 <h3 id="c3-originacion">5. Caso B: rentabilidad de la originación<small>lo que ya se prestó</small></h3>
-<p>Se aplica el PLV a las ventas con sus tasas reales. En la base: utilidad neta de vida S/ 32,23 millones, ROA 5,635 %, 0,3 % de operaciones en pérdida (30 de 10 000), VAN S/ 22,21 millones.</p>
+<p>Se aplica el PLV a las ventas con sus tasas reales. En la base: utilidad neta de vida S/ 32.23 millones, ROA 5.635 %, 0.3 % de operaciones en pérdida (30 de 10 000), VAN S/ 22.21 millones.</p>
 <h4>Diagnóstico de una operación</h4>
 <div class="scroll"><table><tr><th>Operación</th><th>Datos</th><th>Resultado</th><th>Lección</th></tr>
-<tr><td>Rentable</td><td>S/ 51 087, 24 m, PD 7,17 %, TEA 27,35 %</td><td>ROA 5,63 %, UN 2 728, VAN 1 923, RAROC 71,0 %, TIR 82,2 %</td><td>Operación sana.</td></tr>
-<tr><td>Utilidad &gt; 0, VAN &lt; 0</td><td>S/ 65 602, 12 m</td><td>ROA 1,0 %, VAN −16,71</td><td>Gana dinero, pero menos que el costo de capital.</td></tr>
-<tr><td>Pérdida por escala</td><td>S/ 1 005, 36 m, PD 3,73 %</td><td>ROA −9,26 %, VAN −97,39</td><td>Buen riesgo y aun así pierde: el monto no paga el costo.</td></tr></table></div>
-<p>Detalle del primer caso (S/; % del saldo anualizado): ingreso 11 835 (24,42 %), fondeo −2 600 (−5,37 %), pérdida esperada −1 981 (−4,09 %), servicios 668,7 (1,38 %), costos −3 289 (−6,79 %), impuesto −1 906 (−3,93 %), utilidad 2 728. Saldo promedio 27 690; costos/ingresos 26,3 %.</p>
+<tr><td>Rentable</td><td>S/ 51 087, 24 m, PD 7.17 %, TEA 27.35 %</td><td>ROA 5.63 %, UN 2 728, VAN 1 923, RAROC 71.0 %, TIR 82.2 %</td><td>Operación sana.</td></tr>
+<tr><td>Utilidad &gt; 0, VAN &lt; 0</td><td>S/ 65 602, 12 m</td><td>ROA 1.0 %, VAN −16.71</td><td>Gana dinero, pero menos que el costo de capital.</td></tr>
+<tr><td>Pérdida por escala</td><td>S/ 1 005, 36 m, PD 3.73 %</td><td>ROA −9.26 %, VAN −97.39</td><td>Buen riesgo y aun así pierde: el monto no paga el costo.</td></tr></table></div>
+<p>Detalle del primer caso (S/; % del saldo anualizado): ingreso 11 835 (24.42 %), fondeo −2 600 (−5.37 %), pérdida esperada −1 981 (−4.09 %), servicios 668.7 (1.38 %), costos −3 289 (−6.79 %), impuesto −1 906 (−3.93 %), utilidad 2 728. Saldo promedio 27 690; costos/ingresos 26.3 %.</p>
 <h4>Cosechas y segmentos</h4>
-<p>Una <b>cosecha</b> es el conjunto desembolsado en un mes. ROA de enero a junio: 5,61; 5,59; 5,64; 5,70; 5,67; 5,60 %: estable. Por monto:</p>
+<p>Una <b>cosecha</b> es el conjunto desembolsado en un mes. ROA de enero a junio: 5.61; 5.59; 5.64; 5.70; 5.67; 5.60 %: estable. Por monto:</p>
 <div class="scroll"><table><tr><th>Monto</th><th class="n">ROA</th><th>Señal</th></tr>
-<tr><td>S/ 1–2 mil (99 operaciones)</td><td class="n">1,91 %</td><td>Alerta: 30,3 % en pérdida y costos/ingresos 74,6 %, pese a TEA 92,8 %</td></tr>
-<tr><td>S/ 2–5 mil</td><td class="n">4,47 %</td><td></td></tr><tr><td>S/ 5–10 mil</td><td class="n">5,74 %</td><td></td></tr><tr><td>S/ 10–100 mil</td><td class="n">5,64 %</td><td></td></tr></table></div>
-<p>Umbrales de alerta del ejercicio: ROA menor a 2 % o más de 5 % de operaciones en pérdida (en TEA &gt; 50 % había 8,6 %). Sirve además para la <b>retención en compras de deuda</b>: saber hasta dónde bajar la tasa antes de perder valor.</p>
+<tr><td>S/ 1–2 mil (99 operaciones)</td><td class="n">1.91 %</td><td>Alerta: 30.3 % en pérdida y costos/ingresos 74.6 %, pese a TEA 92.8 %</td></tr>
+<tr><td>S/ 2–5 mil</td><td class="n">4.47 %</td><td></td></tr><tr><td>S/ 5–10 mil</td><td class="n">5.74 %</td><td></td></tr><tr><td>S/ 10–100 mil</td><td class="n">5.64 %</td><td></td></tr></table></div>
+<p>Umbrales de alerta del ejercicio: ROA menor a 2 % o más de 5 % de operaciones en pérdida (en TEA &gt; 50 % había 8.6 %). Sirve además para la <b>retención en compras de deuda</b>: saber hasta dónde bajar la tasa antes de perder valor.</p>
 <div class="caja ojo"><b class="t">Límite importante</b><p>Este PLV es de <b>originación</b>: usa la PD, la TT y el saldo del momento del desembolso. No sirve para valorar un crédito a mitad de camino; para eso hace falta un PLV de cartera (saldo remanente, riesgo actualizado). Al re-cotizar, se usa la PD más reciente disponible en ese momento.</p></div>
 
 <h3 id="c3-estres">6. Caso C: escenarios de estrés<small>¿qué pasa si el mundo cambia?</small></h3>
-<p>Se fija la TEA que da ROA 5 % en el escenario base y se cambian las condiciones. Producto: S/ 25 000 a 24 meses; TEA base 26,76 %.</p>
+<p>Se fija la TEA que da ROA 5 % en el escenario base y se cambian las condiciones. Producto: S/ 25 000 a 24 meses; TEA base 26.76 %.</p>
 <div class="scroll"><table><tr><th>Escenario</th><th>Cambia</th><th class="n">Utilidad (S/)</th><th class="n">ROA</th><th class="n">RAROC</th><th class="n">TEA para volver a 5 %</th></tr>
-<tr><td>Base</td><td>PD 5 %, TT 5,5 %, costo 5 % y S/ 35</td><td class="n">1 184</td><td class="n">5,00 %</td><td class="n">79,2 %</td><td class="n">26,76 %</td></tr>
-<tr><td>Riesgo</td><td>PD 8 %</td><td class="n">893</td><td class="n">3,77 %</td><td class="n">44,5 %</td><td class="n">28,82 %</td></tr>
-<tr><td>Fondeo</td><td>TT 7,5 %</td><td class="n">856</td><td class="n">3,61 %</td><td class="n">57,2 %</td><td class="n">29,09 %</td></tr>
-<tr><td>Combinado</td><td>PD 10 %, TT 8,5 %, costo 6 % y S/ 45</td><td class="n">−201</td><td class="n">−0,85 %</td><td class="n">−8,8 %</td><td class="n">36,77 %</td></tr>
-<tr><td>Combinado con garantía</td><td>lo anterior + garantía</td><td class="n">233</td><td class="n">0,98 %</td><td class="n">18,3 %</td><td class="n">33,57 %</td></tr></table></div>
-<p>(Cifras calculadas replicando la plantilla a 24 meses; las tasas de la última columna son un añadido mío.) Con la TEA fija, el escenario combinado pierde dinero; la garantía baja la LGD y recupera parte. El Excel trae guardada la versión a <b>36 meses</b> (TEA 24,64 %), con ROA 5,00 / 3,74 / 3,63 / −0,58 / 1,31 %.</p>
-<h4>Matriz de ROA con TEA fija 26,76 % (24 meses)</h4>
+<tr><td>Base</td><td>PD 5 %, TT 5.5 %, costo 5 % y S/ 35</td><td class="n">1 184</td><td class="n">5.00 %</td><td class="n">79.2 %</td><td class="n">26.76 %</td></tr>
+<tr><td>Riesgo</td><td>PD 8 %</td><td class="n">893</td><td class="n">3.77 %</td><td class="n">44.5 %</td><td class="n">28.82 %</td></tr>
+<tr><td>Fondeo</td><td>TT 7.5 %</td><td class="n">856</td><td class="n">3.61 %</td><td class="n">57.2 %</td><td class="n">29.09 %</td></tr>
+<tr><td>Combinado</td><td>PD 10 %, TT 8.5 %, costo 6 % y S/ 45</td><td class="n">−201</td><td class="n">−0.85 %</td><td class="n">−8.8 %</td><td class="n">36.77 %</td></tr>
+<tr><td>Combinado con garantía</td><td>lo anterior + garantía</td><td class="n">233</td><td class="n">0.98 %</td><td class="n">18.3 %</td><td class="n">33.57 %</td></tr></table></div>
+<p>(Cifras calculadas replicando la plantilla a 24 meses; las tasas de la última columna son un añadido mío.) Con la TEA fija, el escenario combinado pierde dinero; la garantía baja la LGD y recupera parte. El Excel trae guardada la versión a <b>36 meses</b> (TEA 24.64 %), con ROA 5.00 / 3.74 / 3.63 / −0.58 / 1.31 %.</p>
+<h4>Matriz de ROA con TEA fija 26.76 % (24 meses)</h4>
 <div class="scroll"><table><tr><th>TT \ PD</th><th class="n">2 %</th><th class="n">5 %</th><th class="n">8 %</th><th class="n">11 %</th><th class="n">14 %</th></tr>
-<tr><td>4 %</td><td class="n">7,29</td><td class="n">6,05</td><td class="n">4,83</td><td class="n">3,61</td><td class="n">2,40</td></tr>
-<tr><td>5,5 %</td><td class="n">6,24</td><td class="n"><b>5,00</b></td><td class="n">3,77</td><td class="n">2,55</td><td class="n">1,35</td></tr>
-<tr><td>7 %</td><td class="n">5,20</td><td class="n">3,96</td><td class="n">2,73</td><td class="n">1,51</td><td class="n">0,30</td></tr>
-<tr><td>8,5 %</td><td class="n">4,17</td><td class="n">2,93</td><td class="n">1,70</td><td class="n">0,48</td><td class="n">−0,74</td></tr>
-<tr><td>10 %</td><td class="n">3,15</td><td class="n">1,91</td><td class="n">0,68</td><td class="n">−0,55</td><td class="n">−1,76</td></tr></table></div>
-<p>Cómo leerla: cada 3 puntos más de PD restan unos 1,2 puntos de ROA; cada 1,5 puntos más de TT, alrededor de 1,05. La matriz muestra cuánto margen de maniobra tiene el producto antes de cruzar cero.</p>
+<tr><td>4 %</td><td class="n">7.29</td><td class="n">6.05</td><td class="n">4.83</td><td class="n">3.61</td><td class="n">2.40</td></tr>
+<tr><td>5.5 %</td><td class="n">6.24</td><td class="n"><b>5.00</b></td><td class="n">3.77</td><td class="n">2.55</td><td class="n">1.35</td></tr>
+<tr><td>7 %</td><td class="n">5.20</td><td class="n">3.96</td><td class="n">2.73</td><td class="n">1.51</td><td class="n">0.30</td></tr>
+<tr><td>8.5 %</td><td class="n">4.17</td><td class="n">2.93</td><td class="n">1.70</td><td class="n">0.48</td><td class="n">−0.74</td></tr>
+<tr><td>10 %</td><td class="n">3.15</td><td class="n">1.91</td><td class="n">0.68</td><td class="n">−0.55</td><td class="n">−1.76</td></tr></table></div>
+<p>Cómo leerla: cada 3 puntos más de PD restan unos 1.2 puntos de ROA; cada 1.5 puntos más de TT, alrededor de 1.05. La matriz muestra cuánto margen de maniobra tiene el producto antes de cruzar cero.</p>
 <h4>Cuando cambia el modelo de PD</h4>
 <p>Una recalibración que sube la PD se puede <b>trasladar a la tasa</b> o <b>absorber</b> bajando la meta de ROA. La importancia depende del producto: 100 puntos básicos son muchísimo en un hipotecario (margen delgado) y menos en un consumo de tasa alta.</p>
 
@@ -81,7 +81,7 @@
 <li>Las diapositivas usan el producto a 24 meses; el Excel entregado quedó en 36 meses. Ambos son correctos para su plazo, pero no se deben mezclar.</li>
 <li>La explicación «menor tasa a más plazo por mayores montos» no se sostiene con la base del ejercicio (montos casi iguales); ver sección 2.</li>
 <li>El VAN de la plantilla se calcula sobre el flujo con capital, igual que en la clase 2.</li>
-<li>El RAROC no se calcula igual en las dos clases: aquí el capital se promedia solo en los meses con saldo (en el producto a 24 meses son 21, por los prepagos); la plantilla de la clase 2 divide entre los 24. Con esa otra definición, el 79,2 % de la tabla sería 90,5 %.</li>
+<li>El RAROC no se calcula igual en las dos clases: aquí el capital se promedia solo en los meses con saldo (en el producto a 24 meses son 21, por los prepagos); la plantilla de la clase 2 divide entre los 24. Con esa otra definición, el 79.2 % de la tabla sería 90.5 %.</li>
 <li>Los topes de tasa son los que figuran en el ejercicio; verificar el vigente.</li>
 </ul></div>
 
@@ -90,4 +90,4 @@
 <details class="ejemplo"><summary>2. ¿Qué diferencia hay entre piso individual y de grupo?</summary><p>El individual exige ROA mínimo a cada crédito; el de grupo, al promedio, y permite pérdidas dentro de la celda.</p></details>
 <details class="ejemplo"><summary>3. Un crédito tiene utilidad positiva y VAN negativo. ¿Qué significa?</summary><p>Rinde menos que el costo de capital: contablemente gana, económicamente destruye valor.</p></details>
 <details class="ejemplo"><summary>4. ¿Sirve este PLV para decidir sobre un crédito con un año de vida?</summary><p>No: es de originación. Se necesita un PLV de cartera con saldo y riesgo actuales.</p></details>
-<details class="ejemplo"><summary>5. En la matriz, ¿cuál es el ROA con TT 7 % y PD 8 %?</summary><p>2,73 %, por debajo de la meta de 5 %.</p></details>
+<details class="ejemplo"><summary>5. En la matriz, ¿cuál es el ROA con TT 7 % y PD 8 %?</summary><p>2.73 %, por debajo de la meta de 5 %.</p></details>
