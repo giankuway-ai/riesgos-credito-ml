@@ -85,7 +85,7 @@ El material parte de un curso y de lo que este cita: el libro de Bellini (2019),
 <a href="guias/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, escribir, calcular, armar, ajustar a celular, publicar, animar, contrastar y ampliar">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir y 2 guías. Al final, lo que falta">
 </picture>
 </a>
 

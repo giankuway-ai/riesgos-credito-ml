@@ -2,36 +2,45 @@
 
 <picture>
 <source media="(max-width: 600px)" srcset="../assets/proceso-celular.svg">
-<img src="../assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, escribir, calcular, armar, ajustar a celular, publicar, animar, contrastar y ampliar">
+<img src="../assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir y 2 guías. Al final, lo que falta">
 </picture>
 
 **Lo que ya puedes abrir:** [los tres módulos](../README.md#módulos) · [las descargas](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) · [12 temas más allá del curso](../MAS-ALLA.md) · [las fuentes](../FUENTES.md)
 
-## De dónde salió
+## Las entradas y qué aportó cada una
 
 | Fuente | Qué aportó |
 |---|---|
-| Diapositivas, cuadernos y hojas de cálculo del curso | las 20 clases y las cifras de su cartera |
-| Bellini (2019), libro base de Provisiones | contraste de los ejemplos revisados y páginas para profundizar |
-| NIIF 9, reglamento de la SBS y marco de Basilea | contraste de lo que las clases dicen de cada norma |
-| Lecturas gratuitas | el origen de los métodos de Proyecto y los 12 temas para seguir |
+| Diapositivas del curso (7 archivos, 146 láminas) | la teoría de Pricing y de las dos primeras clases de Provisiones |
+| Cuadernos en Python (13), con sus datos | los modelos de Provisiones y de Proyecto, y las cifras de su cartera |
+| Hojas de cálculo (15) | los ejemplos paso a paso y los casos de Pricing |
+| [Normas y guías oficiales](../FUENTES.md): NIIF 9, SBS, Basilea y otras | el texto original de lo que las clases citan |
+| [Bellini (2019)](../FUENTES.md#provisiones), libro base de Provisiones | el contraste de los ejemplos revisados y las páginas para profundizar |
+| [Lecturas gratuitas](../MAS-ALLA.md) | el origen de los métodos de Proyecto y por dónde empezar cada tema para seguir |
 
-El material del curso y los libros no se publican aquí. Cada fuente, con su enlace, está en [Fuentes](../FUENTES.md).
+El material del curso y los libros no se publican aquí.
 
-## Paso por paso
+## Etapa por etapa: qué entró, cómo se procesó y qué salió
 
-| Paso | Entra | Qué se hizo | Con qué | Sale |
+| Etapa | Entra | Cómo se procesó | Con qué | Sale |
 |---|---|---|---|---|
-| 1. Reunir | material del curso | ordenarlo por clase | en la PC | no se publica |
-| 2. Escribir | ese material | explicar cada concepto con su ejemplo y sus preguntas | Claude, con las reglas de [`GUIA.md`](../scripts/GUIA.md) | [20 clases](../README.md#módulos) |
-| 3. Calcular | los ejemplos | calcular los números antes de escribirlos | Python, sin script publicado | las cifras de las clases |
-| 4. Armar | las 20 clases | unir cada módulo, con estilos y fórmulas dentro del archivo | [`construir.py`](../scripts/construir.py) | un HTML por módulo |
-| 5. Ajustar a celular | los tres HTML | índice plegable, tablas en tarjetas y diagramas deslizables | [`construir.py`](../scripts/construir.py) | los mismos, legibles en el celular |
-| 6. Publicar | los tres HTML | subirlos para leer en línea o descargar | GitHub | [descargas](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) |
-| 7. Animar | ejemplos de las clases | dibujar la cabecera, la idea central y dos animaciones por módulo | [`banner.py`](../scripts/banner.py), [`animaciones.py`](../scripts/animaciones.py) | 8 animaciones |
-| 8. Contrastar | clases, normas y libro | comparar lo que se cita con el texto original y corregir | Claude, sobre los textos oficiales | [fuentes con enlaces](../FUENTES.md) y precisiones |
-| 9. Ampliar | clases y lecturas | buscar qué sigue a cada clase y por dónde empezar | Claude; [`mapa.py`](../scripts/mapa.py), [`inventario.py`](../scripts/inventario.py) | [12 temas](../MAS-ALLA.md) |
+| 1. Ordenar<br>hasta el 21 dic | diapositivas, cuadernos y hojas | **Ordenar:** juntar lo de cada clase y ver qué cubre | Claude | material por clase; no se publica |
+| 2. Escribir<br>21 al 23 dic | material por clase | **Escribir:** explicar cada concepto, calcular sus ejemplos antes de escribirlos y cerrar con preguntas | Claude, con las reglas de [`GUIA.md`](../scripts/GUIA.md), y Python | [20 clases](../README.md#módulos) con 105 preguntas |
+| 3. Contrastar<br>23 dic | clases, normas, Bellini y lecturas | **Contrastar:** comparar lo que se cita con el texto original y corregir | Claude | [22 fuentes con enlace](../FUENTES.md) y precisiones en las clases |
+| 4. Animar<br>23 dic | clases | **Animar:** dibujar ejemplos con las cifras de las clases | Python; [`banner.py`](../scripts/banner.py), [`animaciones.py`](../scripts/animaciones.py) | 8 animaciones |
+| 5. Mapear<br>24 dic | clases revisadas, Bellini y lecturas | **Mapear:** buscar qué sigue a cada clase y por dónde empezar | Claude y Python; [`mapa.py`](../scripts/mapa.py) | [mapa de 12 temas](../MAS-ALLA.md) |
+| 6. Armar<br>21 al 24 dic | clases, fuentes y temas | **Armar y comprobar:** unir cada módulo con sus estilos y fórmulas, adaptarlo al celular y probarlo | Python; [`construir.py`](../scripts/construir.py) | [3 módulos en HTML](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) |
+| 7. Guiar<br>24 dic | módulos y temas | **Guiar:** contar los temas y explicar símbolos, siglas y colores | Claude y Python; [`inventario.py`](../scripts/inventario.py) | [cómo leer](como-leer.md) y [cuánto hay para estudiar](../README.md#cuánto-hay-para-estudiar) |
 
-Las clases se publicaron el 21 de diciembre de 2026; la versión para celular, el 22; las animaciones y las fuentes, el 23, y los temas para seguir, el 24. En Proyecto, las lecturas se añadieron después y sus clases no se contrastaron línea por línea con ellas.
+La etapa 6 se repitió con cada cambio. Las fechas salen del historial de cambios.
+
+## Lo que falta
+
+- **Un tema extra:** desarrollar aquí uno de los 12 temas del mapa; por ahora todos llevan a su lectura.
+- **Contrastar Proyecto:** sus lecturas se añadieron después y las clases no se han comparado línea por línea con ellas.
+- **Nueva norma de la SBS:** está en consulta un reglamento que reemplazaría al que usan las clases. Si se aprueba, hay que revisarlas.
+- **Decimales iguales:** Pricing usa coma y los otros dos módulos, punto.
+
+Este diagrama sale de [`proceso.py`](../scripts/proceso.py).
 
 [Inicio](../README.md) · [Cómo leer](como-leer.md)
