@@ -274,22 +274,39 @@ def tarjetas(cuerpo):
     return re.sub(r"<h3([^>]*)>\s*(\d+)\.\s+", r'<h3\1 class="connum"><span class="num">\2</span> ', "".join(sal))
 
 
-def fuentes(mod):
-    """La sección del módulo en FUENTES.md, pasada a HTML. Así la lista se escribe una sola vez."""
+def seccion(archivo, mod):
+    """La sección del módulo en un .md de la raíz, con negritas, cursivas y enlaces en HTML. Así cada lista se escribe una sola vez."""
     nombre = {"provisiones": "Provisiones", "pricing": "Pricing", "proyecto": "Proyecto"}[mod]
-    t = H.escape(leer(AQUI, "FUENTES.md").split(f"## {nombre}\n")[1].split("\n## ")[0], quote=False)
-    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = H.escape(leer(AQUI, archivo).split(f"## {nombre}\n")[1].split("\n## ")[0], quote=False)
+    def enlace(m):
+        propio = f"https://giankuway-ai.github.io/riesgos-credito-ml/{mod}.html#"
+        if m.group(2).startswith(propio):
+            return f'<a href="#{m.group(2)[len(propio):]}">{m.group(1)}</a>'
+        return f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>'
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", enlace, t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
-    t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
-    items = "".join(f"<li>{x[2:]}</li>" for x in t.strip().splitlines() if x.startswith("- "))
+    return re.sub(r"\*(.+?)\*", r"<i>\1</i>", t).strip().splitlines()
+
+
+def fuentes(mod):
+    items = "".join(f"<li>{x[2:]}</li>" for x in seccion("FUENTES.md", mod) if x.startswith("- "))
     return f'<h2 id="fuentes">Fuentes<small>De dónde sale este módulo</small></h2><section><ul class="fuentes">{items}</ul></section>'
+
+
+def mas_alla(mod):
+    filas = [[c.strip() for c in x.strip("|").split("|")] for x in seccion("MAS-ALLA.md", mod) if x.startswith("|") and not x.startswith("|---")]
+    tabla = "".join("<tr>" + "".join(f"<{e}>{c}</{e}>" for c in f) + "</tr>" for e, f in zip(["th"] + ["td"] * len(filas), filas))
+    nota = " Bellini es el libro de pago que figura en Fuentes." if any("Bellini" in c for f in filas for c in f) else ""
+    return ('<h2 id="mas-alla">Más allá del curso<small>Temas que siguen a estas clases</small></h2><section>'
+            f'<p>El curso no los desarrolla; la selección es de este repositorio. Las lecturas para empezar son gratuitas y están en inglés.{nota}</p>'
+            f'<div class="scroll"><table>{tabla}</table></div></section>')
 
 
 def armar(mod):
     partes = sorted(glob.glob(os.path.join(AQUI, "contenido", mod, "*.html")))
     if not partes:
         return
-    cuerpo = "\n".join(leer(p) for p in partes) + "\n" + fuentes(mod)
+    cuerpo = "\n".join(leer(p) for p in partes) + "\n" + mas_alla(mod) + "\n" + fuentes(mod)
     ids = re.findall(r'\sid="([^"]+)"', cuerpo)
     rep = sorted({i for i in ids if ids.count(i) > 1})
     if rep:

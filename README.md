@@ -8,6 +8,7 @@
 <a href="#módulos"><b>Módulos</b></a> ·
 <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1"><b>Todas las descargas</b></a> ·
 <a href="#la-idea-central"><b>La idea central</b></a> ·
+<a href="#más-allá-del-curso"><b>Más allá del curso</b></a> ·
 <a href="FUENTES.md"><b>Fuentes</b></a>
 </p>
 
@@ -47,6 +48,15 @@ Cada módulo es un solo archivo HTML. Puedes leerlo en línea o descargarlo y ab
 </table>
 
 En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados.
+
+## Más allá del curso
+
+<a href="MAS-ALLA.md"><picture>
+<source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
+<img src="assets/mapa.svg" width="100%" alt="Mapa de 12 temas: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
+</picture></a>
+
+12 temas que siguen al curso, la clase de la que sale cada uno y una lectura gratuita para empezar. **[Ver la lista con enlaces](MAS-ALLA.md)**; también está al final de cada módulo.
 
 ## Fuentes
 
