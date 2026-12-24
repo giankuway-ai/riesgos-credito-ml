@@ -86,7 +86,7 @@ nav.toc a.clase{font-weight:600}nav.toc a.clase::before{content:"▸ ";font-size
 .etapa i{align-self:center;color:var(--su);font-style:normal}
 .paso{text-align:center;color:var(--ac);padding:4px 0}.paso span{font-size:.82rem;color:var(--su)}
 @media(max-width:700px){.etapa>div{flex-direction:column}.etapa i{transform:rotate(90deg)}}
-nav.toc a.clase[href="#mapa"]::before{content:none}
+nav.toc a.clase.mapa::before{content:none}
 svg{max-width:100%;height:auto}
 main details,main details.ejemplo{display:block;background:#fff;border:1px solid var(--li);border-radius:10px;padding:0;margin:10px 0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
 main details:hover{border-color:#9fd3ca}
@@ -140,7 +140,7 @@ nav.toc{height:100vh;background:#fbfaf7;border-right:1px solid var(--li);padding
 nav.toc label{font:700 17px var(--titulo);letter-spacing:0;text-transform:none;color:var(--tx);margin:0 8px 14px}
 nav.toc a,nav.toc a.clase{border:0;border-radius:8px;padding:6px 10px;color:#4b505c;font-weight:400;margin:1px 0}
 nav.toc a.clase{display:grid;grid-template-columns:20px 1fr;font-weight:500}
-nav.toc a.clase::before,nav.toc a.clase.abierta::before,nav.toc a.clase[href="#mapa"]::before{content:attr(data-n);color:#6a6f7c;font-size:1em}
+nav.toc a.clase::before,nav.toc a.clase.abierta::before,nav.toc a.clase.mapa::before{content:attr(data-n);color:#6a6f7c;font-size:1em}
 nav.toc a:hover{background:#efede6;color:var(--tx)}
 nav.toc a.sub{padding:4px 10px 4px 30px;font-size:12.5px;color:var(--su)}
 nav.toc a.clase.abierta{background:var(--ac);color:#fff}nav.toc a.clase.abierta::before{color:#c3c7d3}

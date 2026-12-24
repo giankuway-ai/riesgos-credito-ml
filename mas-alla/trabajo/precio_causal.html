@@ -1,0 +1,90 @@
+<h2 id="hoja">Antes de empezar</h2>
+<h3 id="h-que">Qué vas a poder hacer</h3>
+<p>La <a href="../pricing.html#c4">clase 4 de Pricing</a> termina con una advertencia: la curva de aceptación describe lo <b>observado</b>, no lo que pasa si <b>cambias</b> la tasa. Este tema muestra qué tan grave puede ser confundirlas y cómo medir lo segundo.</p>
+<p><b>Decimales:</b> aquí se usa punto (0.5), como en el código; en el módulo de Pricing, coma.</p>
+<div class="caja ojo"><b class="t">Material extra</b><p>No lo enseña el curso. La cartera de los ejemplos es <b>simulada</b>, no de un banco. Así conocemos la respuesta verdadera y podemos ver si cada método acierta. No demuestra cómo le iría con datos reales.</p></div><h3 id="h-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#s-confusion">Confusión</a></td><td>El banco cobra más a quien ya estaba más dispuesto a aceptar.</td></tr>
+<tr><td><a href="#s-ajuste">Ajustar</a></td><td>Comparar clientes parecidos ayuda, pero solo con lo que está registrado.</td></tr>
+<tr><td><a href="#s-azar">Experimento</a></td><td>Si el azar decide la tasa, la diferencia se debe a la tasa.</td></tr>
+<tr><td><a href="#s-tamano">Tamaño</a></td><td>Media diferencia de tasa pide unas cuatro veces más clientes.</td></tr>
+<tr><td><a href="#s-decidir">Decidir</a></td><td>Un efecto mal medido lleva a una tasa equivocada.</td></tr>
+</table></div>
+<p><b>Para ejecutar el código:</b> <a href="https://github.com/giankuway-ai/riesgos-credito-ml/blob/main/mas-alla/precio_causal.py">precio_causal.py</a> lo tiene completo, en el mismo orden. Usa numpy, pandas y statsmodels.</p>
+
+<h2 id="problema">Por qué engaña el historial</h2>
+<h3 id="s-c4">1. De dónde partimos</h3>
+<p>En la clase 4, el segmento S1 acepta una oferta de S/ 25 000 a 24 meses según una logística cuyo coeficiente para la tasa es −0.2746 por punto:</p>
+<!-- py:clase4 -->
+<p>Son las cifras de la clase (14.1% y 8.7%; la segunda difiere en el último decimal por redondeo de los coeficientes). Usaremos <b>ese mismo efecto</b> como la verdad de una cartera simulada.</p>
+
+<h3 id="s-confusion">2. Quién recibe cada tasa</h3>
+<p>En el historial, la tasa no cae del cielo. El banco cobra más a los clientes con más <b>riesgo</b>, y el ejecutivo sube un poco más la tasa si nota <b>urgencia</b>. Esos mismos clientes tienen menos alternativas, así que aceptan más. La urgencia no queda registrada.</p>
+<svg viewBox="0 0 640 190" role="img" font-family="system-ui,sans-serif" font-size="15"><title>El riesgo y la urgencia influyen en la tasa y también en la aceptación</title><g fill="none" stroke="#4b505c" stroke-width="2"><path d="M255,52L150,122"/><path d="M160,116l-10,6l5,-11"/><path d="M385,52L490,122"/><path d="M480,116l10,6l-5,-11"/></g><path d="M205,146H430M419,140l11,6l-11,6" fill="none" stroke="#1d4ed8" stroke-width="3"/><g text-anchor="middle"><rect x="195" y="12" width="250" height="40" rx="10" fill="#fff4d6" stroke="#d97706"/><text x="320" y="37">riesgo y urgencia del cliente</text><rect x="65" y="126" width="140" height="40" rx="10" fill="#fff" stroke="#4b505c"/><text x="135" y="151">tasa ofrecida</text><rect x="435" y="126" width="140" height="40" rx="10" fill="#fff" stroke="#4b505c"/><text x="505" y="151">acepta o no</text><text x="318" y="136" fill="#1d4ed8" font-weight="600">el efecto que buscamos</text></g></svg>
+<!-- py:datos -->
+<p>Lee la tabla: a mayor tasa, <b>más</b> aceptación. ¿A los clientes les gusta pagar más? No. En la última columna se ve que quienes recibieron tasas altas eran otros clientes. Eso es <b>confusión</b>: algo empuja a la vez la causa y el resultado.</p>
+
+<h3 id="s-verdad">3. Dos preguntas distintas</h3>
+<div class="formula">$$\underbrace{P(\text{acepta}\mid \text{tasa}=27\%)}_{\text{los que recibieron 27\%}}\qquad\text{no es}\qquad\underbrace{P(\text{acepta si a todos les ofrezco }27\%)}_{\text{lo que necesitas para fijar precios}}$$</div>
+<p>Como la cartera es simulada, podemos calcular la segunda: ofrecer 23% a todos, luego 27% a los mismos, y restar.</p>
+<!-- py:verdad -->
+<p>Ese es el <b>efecto causal promedio</b>: {{real}} puntos. En la vida real nunca ves al mismo cliente, en el mismo momento, con las dos tasas. Por eso hay que estimarlo.</p>
+
+<h2 id="medir">Cómo medirlo</h2>
+<h3 id="s-ajuste">4. Comparar clientes parecidos</h3>
+<p>La primera idea es ajustar: comparar tasas distintas <b>entre clientes con el mismo riesgo</b>. En una regresión, eso es agregar el riesgo como variable.</p>
+<!-- py:modelos -->
+<p>Solo con la tasa, el efecto sale {{ingenuo}} puntos: ¡con el signo al revés! Al comparar clientes de igual riesgo sale {{ajustado}}: el signo ya es correcto, pero sigue siendo un tercio del real. Falta la urgencia, y no la puedes agregar porque nadie la anotó.</p>
+<div class="caja ojo"><b class="t">Más datos no lo arreglan</b><p>Con un millón de ofertas tendrías el mismo sesgo, con un intervalo más angosto. Tampoco lo arregla un modelo más complejo. Y <b>nada en los datos te avisa</b> de que falta una variable. La fuerza de la confusión la elegimos nosotros para que se vea; en tu cartera puede ser menor o mayor.</p></div>
+
+<h3 id="s-azar">5. Que decida el azar</h3>
+<p>Si la tasa se asigna por sorteo, los dos grupos se parecen en todo lo demás: en el riesgo, en la urgencia y en lo que no se te ocurrió. Es la «siembra de precios» de la clase 4.</p>
+<!-- py:experimento -->
+<p>El riesgo medio es casi igual en los dos grupos: el sorteo funcionó. El efecto estimado es {{exp}} puntos, con un intervalo de {{lo}} a {{hi}} que contiene la verdad ({{real}}). Con 4 000 clientes bien asignados aprendiste más que con 20 000 del historial.</p>
+<div class="formula">$$\hat\Delta=\hat p_{27}-\hat p_{23}\qquad ee=\sqrt{\frac{\hat p_{23}(1-\hat p_{23})}{n_{23}}+\frac{\hat p_{27}(1-\hat p_{27})}{n_{27}}}$$</div>
+<p>El intervalo de 95% es $\hat\Delta\pm1.96\cdot ee$.</p>
+{{fig_curvas}}
+<p>La curva del historial es casi plana y hasta sube. La del experimento sigue a la verdad, aunque solo probó 23% y 27%: lo que dice fuera de ese rango depende de la forma supuesta.</p>
+
+<h3 id="s-tamano">6. ¿Cuántos clientes necesito?</h3>
+<p>Se calcula <b>antes</b> de empezar. Con 5% de probabilidad de falsa alarma y 80% de detectar la diferencia si existe:</p>
+<div class="formula">$$n=\frac{(1.96+0.84)^2\,\big[p_1(1-p_1)+p_2(1-p_2)\big]}{(p_1-p_2)^2}\quad\text{por grupo}$$</div>
+<!-- py:tamano -->
+<p>La diferencia está al cuadrado en el denominador: detectar la mitad cuesta unas cuatro veces más clientes. Para medir un cambio de medio punto harían falta {{n255}} por grupo.</p>
+
+<h2 id="usar">Usarlo para decidir</h2>
+<h3 id="s-decidir">7. Lo que cuesta equivocarse</h3>
+<p>Con la utilidad de la clase 4 (S/ 1 600 a 23%, S/ 2 000 a 25% y S/ 2 400 a 27%, extendida en línea recta), se elige la tasa que maximiza $E[U]=UN(r)\times p(r)$ entre 15% y 35.5%:</p>
+<!-- py:decidir -->
+<p>El historial cree que nadie se va, así que elige {{th}}%, la tasa más alta de la lista, y gana S/ {{gh}} por oferta. El experimento elige {{te}}% y gana S/ {{ge}}, casi el máximo posible.</p>
+<div class="caja ojo"><b class="t">Dos cuidados</b><p>{{te}}% está <b>fuera</b> de lo que se probó: antes de usarla, conviene un segundo experimento con esa tasa. Además, esta utilidad supone el mismo riesgo a cualquier tasa. Si una tasa alta espanta a los buenos y se quedan los riesgosos (<b>selección adversa</b>), hay que medir también el default, y eso tarda meses.</p></div>
+
+<h3 id="s-segmentos">8. No todos reaccionan igual</h3>
+<p>Otra prueba, ahora con dos segmentos de la clase 4: S1, elástico, y S4, inelástico.</p>
+<!-- py:segmentos -->
+<p>A S1 le conviene 23% y a S4, 27%. Coincide con la clase. Decide los segmentos <b>antes</b> de ver los resultados: si pruebas veinte cortes, alguno parecerá distinto por azar.</p>
+
+<h2 id="cuidado">Cuándo falla</h2>
+<h3 id="s-limites">9. Límites</h3>
+<ul>
+<li><b>Nadie respeta el sorteo.</b> Si el ejecutivo puede cambiar la tasa asignada, vuelve la confusión. Compara según la tasa <b>asignada</b>, no la cobrada.</li>
+<li><b>Mirar cada día y parar cuando sale bien.</b> Aumenta mucho las falsas alarmas. Fija el tamaño y respétalo, o usa un método hecho para mirar en el camino.</li>
+<li><b>Los clientes se hablan.</b> Si dos compañeros de trabajo comparan ofertas, un grupo contamina al otro.</li>
+<li><b>Trato justo.</b> Dos clientes iguales reciben tasas distintas por sorteo. Antes de probar, valida con cumplimiento qué permite la norma y pon un rango razonable.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios<small>Inténtalos antes de abrir la solución</small></h2>
+<h3 id="e-lista">Con solución</h3>
+<details class="ejemplo"><summary>1. Las sucursales que ofrecen descuentos venden menos que las que no. ¿El descuento reduce las ventas?</summary><p>No se puede concluir. Quizá se dieron descuentos justo donde se vendía poco. La causa puede ir al revés o haber un factor común, como la zona.</p></details>
+<details class="ejemplo"><summary>2. En un experimento, 300 de 1 500 aceptan con 24% y 240 de 1 500 con 26%. ¿Efecto e intervalo?</summary><p>20% y 16%: −4 puntos. $ee=\sqrt{0.20\times0.80/1500+0.16\times0.84/1500}=0.0140$. El intervalo va de −6.7 a −1.3 puntos: no incluye el cero.</p></details>
+<details class="ejemplo"><summary>3. Con esos datos, la utilidad es S/ 1 800 a 24% y S/ 2 200 a 26%. ¿Qué tasa conviene?</summary><p>$0.20\times1\,800=360$ contra $0.16\times2\,200=352$. Gana 24%, pero por muy poco: con ese intervalo, no está demostrado que sea mejor.</p></details>
+<details class="ejemplo"><summary>4. Detectar una diferencia de 4 puntos pide 1 500 por grupo. ¿Cuántos, más o menos, para una de 2 puntos?</summary><p>Unos 6 000 por grupo: la mitad de diferencia pide cuatro veces más.</p></details>
+<details class="ejemplo"><summary>5. Un modelo de machine learning predice muy bien quién acepta. ¿Sirve para fijar la tasa?</summary><p>No por eso. Predecir bien es acertar con clientes tratados <b>como siempre</b>. Fijar la tasa pregunta qué pasa si los tratas <b>distinto</b>.</p></details>
+<details class="ejemplo"><summary>6. En el experimento, el grupo de 27% tiene riesgo medio claramente mayor. ¿Qué haces?</summary><p>Primero, revisar el sorteo y si faltan clientes de algún grupo: suele ser un error de ejecución. Si el sorteo fue correcto y la diferencia es pequeña, se puede ajustar por riesgo, decidido de antemano.</p></details>
+<h2 id="lecturas">Lecturas</h2>
+<h3 id="l-lista">De dónde sale y por dónde seguir</h3>
+<ul>
+<li><b>Facure</b>, <i>Causal Inference for the Brave and True</i>: <a href="https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html" target="_blank" rel="noopener">capítulo 2, experimentos</a>, y <a href="https://matheusfacure.github.io/python-causality-handbook/18-Heterogeneous-Treatment-Effects-and-Personalization.html" target="_blank" rel="noopener">capítulo 18, efectos distintos por cliente</a>. Gratuito, en inglés, con código en Python.</li>
+<li><b>Phillips (2013)</b>, <a href="https://business.columbia.edu/sites/default/files-efs/imce-uploads/CPRM/2013-1_Price_Opt_for_Cons_Credit.pdf" target="_blank" rel="noopener">Optimizing Prices for Consumer Credit</a>: el artículo que cita el curso sobre precios de crédito. Gratuito, en inglés.</li>
+</ul>
+<p>El efecto de la tasa, los segmentos S1 y S4 y la utilidad por contrato usan cifras de la clase 4. Los clientes, el riesgo, la urgencia y los ejercicios son de este repositorio.</p>

@@ -1,0 +1,97 @@
+<h2 id="hoja">Antes de empezar</h2>
+<h3 id="h-que">Qué vas a poder hacer</h3>
+<p>En la <a href="../provisiones.html#c7">clase 7 de Provisiones</a> la LGD salía de una tabla por tramos de LTV, y se mencionó la regresión como alternativa. El problema quedó dicho ahí: la LGD tiene <b>dos jorobas</b>. Muchos créditos no pierden casi nada y otros pierden mucho. Este tema muestra cómo modelarla con varias variables a la vez sin que esa forma te engañe.</p>
+<div class="caja ojo"><b class="t">Material extra</b><p>No lo enseña el curso. La cartera de los ejemplos es <b>simulada</b>, no de un banco. Así conocemos la respuesta verdadera y podemos ver si cada método acierta. No demuestra cómo le iría con datos reales.</p></div><h3 id="h-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#s-forma">La forma</a></td><td>La LGD está entre 0 y 1 y se amontona en 0.</td></tr>
+<tr><td><a href="#s-lineal">Regresión lineal</a></td><td>Da un promedio útil, pero puede predecir pérdidas negativas.</td></tr>
+<tr><td><a href="#s-beta">Regresión beta</a></td><td>Respeta el rango, pero no admite ceros.</td></tr>
+<tr><td><a href="#s-dos">Dos partes</a></td><td>Primero, ¿pierde algo? Después, ¿cuánto? Es la micro-estructura de la clase 7.</td></tr>
+<tr><td><a href="#s-fracc">Logística fraccional</a></td><td>Una sola ecuación para la LGD media; admite ceros y unos.</td></tr>
+<tr><td><a href="#s-compara">Comparar</a></td><td>Mira el promedio por tramo, no solo el error de cada crédito.</td></tr>
+</table></div>
+<p><b>Para ejecutar el código:</b> <a href="https://github.com/giankuway-ai/riesgos-credito-ml/blob/main/mas-alla/lgd.py">lgd.py</a> lo tiene completo, en el mismo orden. Usa numpy, pandas y statsmodels.</p>
+
+<h2 id="problema">El problema</h2>
+<h3 id="s-c7">1. De dónde partimos</h3>
+<p>La clase 7 junta dos piezas:</p>
+<div class="formula">$$LGD=P_{cura}\cdot LGD_{cura}+(1-P_{cura})\cdot\text{severidad}$$</div>
+<p>y propone una recta para la severidad: $0.0756+0.5668\cdot\max(0,\,LTV-39\%)$. Con esos números se recupera lo de la clase:</p>
+<!-- py:clase7 -->
+<p>Son el 16.64% de la tabla (aquí difiere en el último decimal porque se parte de cifras redondeadas) y el 14.6% de la regresión con LTV 69%.</p>
+
+<h3 id="s-forma">2. Una cartera donde sabemos la verdad</h3>
+<p>Son 4 000 defaults. Quien tiene ingreso formal se cura más. Para simplificar, quien se cura no pierde <b>nada</b>; en la clase perdía 5.19% en promedio. Quien no se cura pierde, en promedio, lo que dice la recta de la clase 7, con mucha variación alrededor.</p>
+<!-- py:datos -->
+{{fig_hist}}
+<p>El promedio es {{media}}, pero <b>casi ningún crédito pierde eso</b>: el {{cero}} pierde cero y los demás se reparten hasta más de 90%. Un modelo de LGD no adivina cada crédito; estima bien el <b>promedio de créditos parecidos</b>, que es lo que entra al ECL.</p>
+
+<h2 id="modelos">Cuatro formas de modelarla</h2>
+<h3 id="s-lineal">3. Regresión lineal</h3>
+<p>Es lo primero que se prueba. Se ajusta con el 70% de los créditos; el resto queda para la prueba.</p>
+<!-- py:lineal -->
+<p>Los signos son los esperados: más LTV, más pérdida; con ingreso formal, menos. Pero llega a predecir una LGD de <b>{{minimo}}</b>: que el banco gana con el default. Una recta no sabe que la LGD no baja de cero.</p>
+<p>El $R^2$ de {{r2}} parece malo. No lo es tanto: la clase 7 ya decía que entre 10% y 40% es común. La mayor parte de la variación entre créditos es azar.</p>
+
+<h3 id="s-beta">4. Regresión beta, y su trampa</h3>
+<p>La distribución <b>beta</b> vive entre 0 y 1 y puede tomar muchas formas. La regresión beta modela su media $\mu_i$ con la misma curva de la logística, y suma un parámetro de precisión $\phi$: cuanto mayor es, más juntos están los valores alrededor de la media.</p>
+<div class="formula">$$\ln\frac{\mu_i}{1-\mu_i}=\beta_0+\beta_1\,LTV_i+\beta_2\,formal_i$$</div>
+<p>El problema: la beta <b>no admite exactamente 0 ni 1</b>, y aquí más de la mitad son ceros. Un arreglo muy usado es cambiarlos por un número pequeño. Mira lo que pasa según cuál elijas:</p>
+<!-- py:beta -->
+<div class="caja ojo"><b class="t">El resultado depende de un número inventado</b><p>La LGD media cambia unos dos puntos solo por la elección del reemplazo, y nada en los datos dice cuál es el correcto. Con pocos ceros el truco es inofensivo; con la mitad de la cartera en cero, no.</p></div>
+
+<h3 id="s-dos">5. Dos partes: ¿pierde algo?, ¿cuánto?</h3>
+<p>Si los ceros vienen de otro proceso, la cura, se modelan aparte. Es la micro-estructura de la clase 7, con variables:</p>
+<div class="formula">$$E[LGD_i]=P(\text{pierde}_i)\times E[LGD_i\mid\text{pierde}_i]$$</div>
+<ul><li><b>Primera parte:</b> una logística con todos los créditos, que predice si pierde algo.</li><li><b>Segunda parte:</b> una regresión beta <b>solo con los que perdieron</b>. Ahí ya no hay ceros.</li></ul>
+<!-- py:dos_partes -->
+<p>La ventaja se ve en los coeficientes: el ingreso formal actúa sobre <b>si</b> pierde y casi nada sobre <b>cuánto</b>; el LTV, al revés. Así se construyó la cartera, y el modelo lo descubrió. Una sola ecuación mezcla los dos efectos.</p>
+
+<h3 id="s-fracc">6. Logística fraccional: una sola ecuación</h3>
+<p>Si solo necesitas la LGD media, hay un atajo: usar la fórmula de la logística aunque la respuesta sea una fracción y no un sí o no. Admite ceros y unos sin trucos, y no predice fuera del rango.</p>
+<!-- py:fraccional -->
+<p>Los errores estándar de la logística común no valen aquí, porque la LGD no es un sí o no; se piden <b>robustos</b> (<code class="i">HC1</code>). Lo que no te da es la distribución: sirve para el promedio, no para preguntar qué probabilidad hay de perder más de 50%.</p>
+
+<h2 id="usar">Comparar y usar</h2>
+<h3 id="s-compara">7. ¿Cuál acierta?</h3>
+<p>Con los créditos de prueba, LGD media por tramo de LTV, en %:</p>
+<!-- py:comparar -->
+{{fig_curvas}}
+<p>El promedio único falla en los dos extremos: cobra de más a los créditos seguros y de menos a los riesgosos. Las tres regresiones siguen la forma. Fíjate en el tramo de 70 a 85%: lo observado se aleja de la verdad por azar, y ningún modelo debe perseguirlo.</p>
+<!-- py:error -->
+<p>Contra lo observado, todos parecen casi iguales, incluido el promedio: el azar de cada crédito tapa la diferencia. Contra la verdad, el promedio se equivoca en {{r_pro}} puntos y el de dos partes en {{r_ver}}. <b>Con datos reales solo tienes la primera columna.</b> Por eso la LGD se valida por grupos, como en la clase 7, y no por el error de cada crédito.</p>
+<div class="caja"><b class="t">Cuál elegir</b><p>Dos partes, si quieres explicar por qué se pierde o si las curas pesan mucho. Fraccional, si basta el promedio. La lineal sirve de referencia. La tabla por tramos sigue siendo válida cuando una sola variable manda, y es la más fácil de auditar.</p></div>
+
+<h3 id="s-cliente">8. Dos créditos con el mismo LTV</h3>
+<!-- py:cliente -->
+<p>Con una tabla por LTV, los dos tendrían la misma LGD. Con el modelo, {{l_si}} y {{l_no}}: {{veces}} veces más, solo porque uno se cura más que el otro. La severidad es casi idéntica.</p>
+
+<h3 id="s-caida">9. ¿Y si bajan los precios de las garantías?</h3>
+<p>La clase 7 dejó pendiente proyectar el valor de la garantía. Con una regresión es directo: si la garantía vale 20% menos, el LTV se divide entre 0.80.</p>
+<!-- py:caida -->
+<p>Mira la última columna. Con la caída de 20%, parte de los créditos queda con un LTV mayor que cualquiera de los vistos al ajustar. Ahí el modelo <b>extrapola</b>, y hay que decirlo. Además, aquí la caída solo cambia el LTV: en una crisis también bajarían las curas.</p>
+
+<h2 id="cuidado">Cuándo falla</h2>
+<h3 id="s-limites">10. Límites</h3>
+<ul>
+<li><b>Procesos abiertos.</b> Si ajustas solo con los cerrados, arrastras el sesgo que viste en la clase 7. Ninguna regresión lo corrige.</li>
+<li><b>Pérdidas de 100% o más.</b> Si muchos créditos pierden todo, hace falta una tercera parte para los unos. Los costos pueden llevar la LGD sobre 100%; ahí ni la beta ni la fraccional sirven sin acotar.</li>
+<li><b>Tobit.</b> Bellini empieza por este modelo: supone que hay una pérdida «latente» que se corta en 0 y en 1. Usa los mismos coeficientes para los ceros y para la severidad, así que falla cuando los mueven variables distintas, como aquí.</li>
+<li><b>Pocos defaults.</b> La LGD solo se aprende de quienes cayeron. Con 200 casos, dos o tres variables son el máximo razonable.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios<small>Inténtalos antes de abrir la solución</small></h2>
+<h3 id="e-lista">Con solución</h3>
+<details class="ejemplo"><summary>1. Un crédito tiene 45% de probabilidad de perder algo y, si pierde, se espera 32%. ¿Cuál es su LGD?</summary><p>$0.45\times 0.32=14.4\%$.</p></details>
+<details class="ejemplo"><summary>2. Con esa LGD, una PD de 4% y una EAD de S/ 20 000, ¿cuál es la pérdida esperada, sin descontar?</summary><p>$0.04\times 0.144\times 20\,000=115.2$ soles.</p></details>
+<details class="ejemplo"><summary>3. Un modelo predice 12% de LGD para mil créditos. Ninguno pierde entre 10% y 14%. ¿Está mal?</summary><p>No necesariamente. Predice el promedio. Si unos 600 pierden cero y 400 pierden alrededor de 30%, el promedio es 12% y nadie está cerca de él.</p></details>
+<details class="ejemplo"><summary>4. ¿Por qué no basta quitar los ceros y ajustar una beta?</summary><p>Porque estimas la pérdida de quienes pierden, no la de todos. Sobrestimas. Hay que multiplicar por la probabilidad de perder algo: esa es la primera parte.</p></details>
+<details class="ejemplo"><summary>5. Un colega muestra que su modelo de LGD tiene $R^2$ de 12% y pide descartarlo. ¿Qué revisas antes?</summary><p>La media predicha contra la observada por grupos. Aquí el modelo casi verdadero también tiene un error alto contra cada crédito: el $R^2$ bajo viene de la variación natural de la LGD.</p></details>
+<details class="ejemplo"><summary>6. El LTV sube de 80% a 100% porque bajó la garantía. En la recta de la clase 7, ¿cuánto sube la severidad?</summary><p>$0.5668\times 0.20=11.3$ puntos: de 30.8% a 42.1%.</p></details>
+<h2 id="lecturas">Lecturas</h2>
+<h3 id="l-lista">De dónde sale y por dónde seguir</h3>
+<ul>
+<li><b>Bellini (2019)</b>, sección 4.4, p. 182 a 191: Tobit, beta, mixturas y validación, con ejemplos en R. Es el libro base del módulo; es de pago.</li>
+<li><b>Regresión beta en R</b>: <a href="https://cran.r-project.org/web/packages/betareg/vignettes/betareg.html" target="_blank" rel="noopener">guía del paquete betareg</a>. Gratuita, en inglés.</li>
+</ul>
+<p>La sección 1 y la recta de la severidad usan cifras de la clase 7. La cartera y los ejercicios son de este repositorio.</p>

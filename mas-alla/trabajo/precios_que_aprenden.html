@@ -1,0 +1,90 @@
+<h2 id="hoja">Antes de empezar</h2>
+<h3 id="h-que">Qué vas a poder hacer</h3>
+<p>En la <a href="../pricing.html#c5">clase 5 de Pricing</a> la curva de aceptación ya se conocía y solo había que buscar el máximo. ¿Y si no la conoces? Probar tasas cuesta: cada cliente al que le ofreces una mala tasa es dinero que dejas de ganar. Este tema trata de <b>aprender mientras vendes</b>.</p>
+<p><b>Decimales:</b> aquí se usa punto (0.5), como en el código; en el módulo de Pricing, coma.</p>
+<div class="caja ojo"><b class="t">Material extra</b><p>No lo enseña el curso. La clientela de los ejemplos es <b>simulada</b>, no de un banco. Así conocemos la respuesta verdadera y podemos ver si cada método acierta. No demuestra cómo le iría con datos reales.</p></div><h3 id="h-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#s-dilema">El dilema</a></td><td>Usar la tasa que parece mejor, o probar otra por si lo es.</td></tr>
+<tr><td><a href="#s-lamento">Lamento</a></td><td>Lo que dejaste de ganar por no ofrecer siempre la mejor tasa.</td></tr>
+<tr><td><a href="#s-fijas">Probar y elegir</a></td><td>Simple y claro, pero sigues probando tasas malas hasta el final de la prueba.</td></tr>
+<tr><td><a href="#s-thompson">Thompson</a></td><td>Ofrece cada tasa según la probabilidad de que sea la mejor.</td></tr>
+<tr><td><a href="#s-cambia">Si el mercado cambia</a></td><td>Un método demasiado seguro tarda en darse cuenta.</td></tr>
+</table></div>
+<p><b>Para ejecutar el código:</b> <a href="https://github.com/giankuway-ai/riesgos-credito-ml/blob/main/mas-alla/precios_que_aprenden.py">precios_que_aprenden.py</a> lo tiene completo, en el mismo orden. Usa numpy y pandas.</p>
+
+<h2 id="problema">El problema</h2>
+<h3 id="s-dilema">1. De dónde partimos</h3>
+<p>El lead A de la clase 5 pide S/ 10 000. Su utilidad crece unos 60 soles por punto de tasa y su aceptación baja con una logística de pendiente −0.13. Con seis tasas:</p>
+<!-- py:clase5 -->
+<p>Son los valores de la clase, con diferencias de redondeo: el máximo está en 24.9%, con unos S/ 480 por oferta. Ahora imagina que <b>no conoces la columna p</b>. Llegan 6 000 clientes parecidos, de uno en uno, y debes ofrecerle una tasa a cada uno.</p>
+<p>Este problema se llama <b>multi-armed bandit</b>, por las máquinas tragamonedas: varias palancas, cada una con un premio medio desconocido. El dilema es <b>explorar</b> (probar para aprender) o <b>explotar</b> (usar lo que parece mejor).</p>
+
+<h3 id="s-lamento">2. Cómo se mide</h3>
+<div class="formula">$$\text{lamento}=\sum_{t=1}^{T}\Big(\max_r\,UN(r)\,p(r)-UN(r_t)\,p(r_t)\Big)$$</div>
+<p>$r_t$ es la tasa que ofreciste al cliente $t$. El <b>lamento</b> (<i>regret</i>) suma lo que dejaste de ganar frente a quien supiera la mejor tasa desde el inicio. Ofrecer 39.9% cuesta unos S/ 247 por cliente; ofrecer 24.9%, cero. En la práctica no lo puedes calcular, porque no sabes cuál es la mejor; en una simulación, sí.</p>
+
+<h2 id="formas">Tres formas de resolverlo</h2>
+<h3 id="s-fijas">3. Probar y elegir</h3>
+<p>Es la prueba A/B de siempre: repartes los primeros clientes por igual entre las seis tasas, calculas cuál ganó y la ofreces a todos los demás. El problema es cuánto probar:</p>
+<ul><li>Si pruebas <b>poco</b>, puedes quedarte para siempre con una tasa equivocada.</li><li>Si pruebas <b>mucho</b>, ofreces miles de veces tasas que ya se veían malas.</li></ul>
+
+<h3 id="s-eps">4. Un poco al azar, siempre</h3>
+<p>Ofrece la mejor hasta ahora al 90% y una al azar al 10% restante. Se llama <b>ε-greedy</b>. Nunca se queda atrapado del todo, pero tampoco deja de probar tasas malas, ni cuando ya sabe que lo son.</p>
+
+<h3 id="s-thompson">5. Muestreo de Thompson</h3>
+<p>La idea: prueba más lo que <b>todavía podría ser lo mejor</b>. Para cada tasa guarda cuántos aceptaron ($s$) y cuántos no ($f$). Lo que sabes de su aceptación se resume en una distribución</p>
+<div class="formula">$$p_r\sim \text{Beta}(1+s_r,\;1+f_r)$$</div>
+<p>ancha si hay pocos datos y angosta si hay muchos. (Los unos equivalen a no preferir ningún valor al comienzo.) Con cada cliente:</p>
+<ol><li>Sortea un valor creíble de $p_r$ para cada tasa.</li><li>Multiplícalo por su utilidad $UN(r)$.</li><li>Ofrece la tasa que gane <b>ese sorteo</b>.</li><li>Anota si aceptó.</li></ol>
+<div class="ejemplo"><b class="t">Un paso, con tres tasas</b>
+<!-- py:paso -->
+<p>La tasa de 19.9% es la más aceptada, pero no la que más gana: con lo observado, $654\times0.667=436$ contra $954\times0.5=477$ de 24.9%. El sorteo también favorece a 24.9%, y esa se ofrece. Con 10 ofertas, 29.9% también gana a veces; con 500, solo ganaría si de verdad fuera buena.</p></div>
+<p>Nadie decide cuánto explorar: la exploración se apaga sola a medida que las distribuciones se angostan.</p>
+
+<h3 id="s-codigo">6. El código de las tres</h3>
+<!-- py:politicas -->
+
+<h2 id="usar">Qué tan bien funcionan</h2>
+<h3 id="s-resultados">7. Seis mil clientes, trescientas veces</h3>
+<p>Una sola simulación puede salir bien por suerte. Se repite 300 veces y se promedia:</p>
+<!-- py:resultados -->
+{{fig_regret}}
+<ul>
+<li><b>Probar con 600</b> deja de ganar S/ {{c6}} mil, pero varía muchísimo (±{{c6_de}}): a veces elige mal y lo paga hasta el final.</li>
+<li><b>Probar con 1 800</b> elige bien casi siempre, pero la prueba en sí cuesta más: S/ {{c18}} mil.</li>
+<li><b>Thompson</b> deja de ganar S/ {{th}} mil, el {{th_p}} del máximo, y es el que menos varía.</li>
+</ul>
+<p>En la figura, las líneas rectas del comienzo son la prueba pareja. La de Thompson se aplana sola: ya casi no se equivoca.</p>
+<!-- py:reparto -->
+<p>En los primeros mil clientes ya casi no ofrece 14.9%; al final, más de nueve de cada diez reciben 24.9%.</p>
+<div class="caja"><b class="t">Lo que no te da</b><p>Thompson gana más, pero mide <b>peor</b> las tasas que descartó: a 39.9% casi no la probó. Si necesitas la curva completa, o un informe con la misma precisión para todas las tasas, conviene la prueba pareja del tema <a href="precio_causal.html">Efecto causal del precio</a>.</p></div>
+
+<h3 id="s-cambia">8. ¿Y si cambia el mercado?</h3>
+<p>En el cliente 3 000 la competencia baja sus tasas y la clientela se vuelve más sensible. La mejor tasa pasa de 24.9% a 19.9%.</p>
+<!-- py:cambia -->
+<p>Thompson, tan bueno antes, después pierde casi lo mismo que una prueba que ya no aprende: acumuló miles de datos viejos y tarda en dudar de ellos. La versión que <b>olvida</b> multiplica sus conteos por 0.998 con cada cliente, así que solo recuerda unos 500. Pierde más mientras nada cambia y mucho menos cuando cambia. <b>Es un seguro: cuesta algo siempre.</b></p>
+
+<h2 id="cuidado">Cuándo falla</h2>
+<h3 id="s-limites">9. Límites en crédito</h3>
+<ul>
+<li><b>La utilidad tarda.</b> Aquí se supone conocida $UN(r)$ y solo se aprende la aceptación, que se ve en días. El default se ve en meses. Si una tasa alta atrae a peores clientes, el método no se entera a tiempo.</li>
+<li><b>Los clientes no son iguales.</b> Aquí todos son como el lead A. Con segmentos distintos se usa uno por segmento, o una versión que mira las características de cada cliente (<i>contextual bandit</i>).</li>
+<li><b>Respuestas atrasadas.</b> Si el cliente contesta en una semana, hay que decidir muchas ofertas sin saber la respuesta de las anteriores.</li>
+<li><b>Control.</b> Un precio que cambia solo necesita límites: un rango aprobado, un registro de cada decisión y alguien que pueda detenerlo. La clase 5 lo pide también para recalibrar.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios<small>Inténtalos antes de abrir la solución</small></h2>
+<h3 id="e-lista">Con solución</h3>
+<details class="ejemplo"><summary>1. Ofreces 34.9% a 100 clientes como el lead A. ¿Cuál es el lamento?</summary><p>La mejor tasa gana S/ 479.9 y 34.9% gana S/ 336.0: $143.9\times100=$ S/ 14 390.</p></details>
+<details class="ejemplo"><summary>2. Una tasa lleva 3 aceptaciones y 7 rechazos; otra, 30 y 70. ¿Cuál se sorteará con valores más variados?</summary><p>La primera. Las dos tienen 30% observado, pero Beta(4, 8) es mucho más ancha que Beta(31, 71). Por eso se prueba más lo que se conoce menos.</p></details>
+<details class="ejemplo"><summary>3. ¿Qué pasa si siempre ofreces la mejor hasta ahora, sin explorar?</summary><p>Puedes quedarte atrapado. Si la mejor tasa tuvo mala suerte en sus primeras ofertas, no la vuelves a probar y nunca corriges el error.</p></details>
+<details class="ejemplo"><summary>4. Con ε = 10% y seis tasas, ¿qué parte de los clientes recibe al final una tasa que no es la mejor, si ya sabes cuál es?</summary><p>$10\%\times 5/6=8.3\%$, para siempre. Se arregla bajando ε con el tiempo.</p></details>
+<details class="ejemplo"><summary>5. Multiplicas los conteos por 0.99 con cada cliente. ¿Cuántos clientes recuerda, más o menos?</summary><p>$1/(1-0.99)=100$. Reacciona rápido, pero con tan pocos datos se equivoca más cuando nada cambia.</p></details>
+<details class="ejemplo"><summary>6. Tu jefe quiere saber cuánto baja la aceptación entre 24.9% y 29.9%, con un intervalo. ¿Bandit o experimento?</summary><p>Experimento con reparto fijo. El bandit deja pocos datos en la tasa que descarta, y además decide el reparto según los resultados, así que el intervalo habitual ya no vale.</p></details>
+<h2 id="lecturas">Lecturas</h2>
+<h3 id="l-lista">De dónde sale y por dónde seguir</h3>
+<ul>
+<li><b>Slivkins</b>, <a href="https://arxiv.org/abs/1904.07272" target="_blank" rel="noopener"><i>Introduction to Multi-Armed Bandits</i></a>: el capítulo 1 trata probar y elegir y ε-greedy; el 3, Thompson. Gratuito, en inglés.</li>
+<li><b>Phillips (2013)</b>, <a href="https://business.columbia.edu/sites/default/files-efs/imce-uploads/CPRM/2013-1_Price_Opt_for_Cons_Credit.pdf" target="_blank" rel="noopener">Optimizing Prices for Consumer Credit</a>: el artículo que cita el curso sobre precios de crédito. Gratuito, en inglés.</li>
+</ul>
+<p>La utilidad y la aceptación aproximan las del lead A de la clase 5. Los clientes, el cambio de mercado y los ejercicios son de este repositorio.</p>

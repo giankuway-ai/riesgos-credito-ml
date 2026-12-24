@@ -2,7 +2,7 @@
 
 <picture>
 <source media="(max-width: 600px)" srcset="../assets/proceso-celular.svg">
-<img src="../assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir y 2 guías. Al final, lo que falta">
+<img src="../assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir, 6 de ellos desarrollados, y 2 guías. Al final, lo que falta">
 </picture>
 
 **Lo que ya puedes abrir:** [los tres módulos](../README.md#módulos) · [las descargas](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) · [12 temas más allá del curso](../MAS-ALLA.md) · [las fuentes](../FUENTES.md)
@@ -28,7 +28,8 @@ El material del curso y los libros no se publican aquí.
 | 2. Escribir<br>21 al 23 dic | material por clase | **Escribir:** explicar cada concepto, calcular sus ejemplos antes de escribirlos y cerrar con preguntas | Claude, con las reglas de [`GUIA.md`](../scripts/GUIA.md), y Python | [20 clases](../README.md#módulos) con 105 preguntas |
 | 3. Contrastar<br>23 dic | clases, normas, Bellini y lecturas | **Contrastar:** comparar lo que se cita con el texto original y corregir | Claude | [22 fuentes con enlace](../FUENTES.md) y precisiones en las clases |
 | 4. Animar<br>23 dic | clases | **Animar:** dibujar ejemplos con las cifras de las clases | Python; [`banner.py`](../scripts/banner.py), [`animaciones.py`](../scripts/animaciones.py) | 8 animaciones |
-| 5. Mapear<br>24 dic | clases revisadas, Bellini y lecturas | **Mapear:** buscar qué sigue a cada clase y por dónde empezar | Claude y Python; [`mapa.py`](../scripts/mapa.py) | [mapa de 12 temas](../MAS-ALLA.md) y [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html), desarrollado aquí |
+| 5. Mapear<br>24 dic | clases revisadas, Bellini y lecturas | **Mapear:** buscar qué sigue a cada clase y por dónde empezar | Claude y Python; [`mapa.py`](../scripts/mapa.py) | [mapa de 12 temas](../MAS-ALLA.md) |
+| 5. Mapear<br>24 dic | cifras de seis clases y lecturas | **Desarrollar un tema:** partir de números de la clase, simular una cartera con respuesta conocida y ver si el método acierta | Claude y Python; [`salidas.py`](../scripts/salidas.py) | [6 temas extra](../README.md#más-allá-del-curso), dos por módulo |
 | 6. Armar<br>21 al 24 dic | clases, fuentes y temas | **Armar y comprobar:** unir cada módulo con sus estilos y fórmulas, adaptarlo al celular y probarlo | Python; [`construir.py`](../scripts/construir.py) | [3 módulos en HTML](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) |
 | 7. Guiar<br>24 dic | módulos y temas | **Guiar:** contar los temas y explicar símbolos, siglas y colores | Claude y Python; [`inventario.py`](../scripts/inventario.py) | [cómo leer](como-leer.md) y [cuánto hay para estudiar](../README.md#cuánto-hay-para-estudiar) |
 
@@ -36,7 +37,6 @@ La etapa 6 se repitió con cada cambio. Las fechas salen del historial de cambio
 
 ## Lo que falta
 
-- **Más temas extra:** llegar a dos por módulo. Por ahora está [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html).
 - **Contrastar Proyecto:** sus lecturas se añadieron después y las clases no se han comparado línea por línea con ellas.
 - **Nueva norma de la SBS:** está en consulta un reglamento que reemplazaría al que usan las clases. Si se aprueba, hay que revisarlas.
 - **Decimales iguales:** Pricing usa coma y los otros dos módulos, punto.

@@ -1,0 +1,89 @@
+<h2 id="hoja">Antes de empezar</h2>
+<h3 id="h-que">Qué vas a poder hacer</h3>
+<p>El modelo de admisión del <a href="../proyecto.html#c1">módulo Proyecto</a> aprende de créditos que se otorgaron, porque solo de ellos se sabe si pagaron. Pero se usa para decidir sobre <b>todos los que solicitan</b>. Este tema muestra cuándo eso hace daño, qué se puede corregir con los datos que ya tienes y qué no.</p>
+<div class="caja ojo"><b class="t">Material extra</b><p>No lo enseña el curso. La cartera de solicitudes es <b>simulada</b>, no de un banco. Así conocemos la respuesta verdadera y podemos ver si cada método acierta. No demuestra cómo le iría con datos reales.</p></div><h3 id="h-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#s-dos">Dos mundos</a></td><td>Importa por qué se rechazó: por algo registrado o por algo que nadie anotó.</td></tr>
+<tr><td><a href="#s-gini">Gini</a></td><td>Medido en aprobados sale más bajo que en todos.</td></tr>
+<tr><td><a href="#s-arreglos">Repesar y suponer</a></td><td>No crean información: dependen de un supuesto que no puedes comprobar.</td></tr>
+<tr><td><a href="#s-siembra">Siembra</a></td><td>Aprobar al azar a unos pocos rechazados: la única forma de saber.</td></tr>
+</table></div>
+<p><b>Para ejecutar el código:</b> <a href="https://github.com/giankuway-ai/riesgos-credito-ml/blob/main/mas-alla/rechazados.py">rechazados.py</a> lo tiene completo, en el mismo orden. Usa numpy, pandas, statsmodels y scikit-learn.</p>
+
+<h2 id="problema">El problema</h2>
+<h3 id="s-c3">1. De dónde partimos</h3>
+<p>El modelo de la <a href="../proyecto.html#c3">clase 3</a> usa variables en WOE, donde más alto es mejor cliente. Con dos de ellas, cantidad de bancos y atraso máximo, da los ejemplos de la clase:</p>
+<!-- py:clase3 -->
+<p>Tomamos esos coeficientes como la verdad de una cartera simulada y agregamos algo más: una <b>señal</b> que el analista nota en la entrevista (no sabe explicar sus ingresos, duda) y que <b>no queda registrada</b>.</p>
+
+<h3 id="s-dos">2. Dos maneras de rechazar</h3>
+<p>Son 40 000 solicitudes y se aprueba al 60%. Comparamos dos políticas:</p>
+<ul>
+<li><b>Solo con lo registrado:</b> decide un puntaje hecho con bancos y atraso, más algo de azar.</li>
+<li><b>Con ojo del analista:</b> también pesa la señal que nadie anota.</li>
+</ul>
+<!-- py:datos -->
+<p>En los dos casos, los rechazados caen mucho más. Es lo que se espera de una buena política. En la vida real <b>no verías la columna de rechazados</b>: aquí sí, porque es una simulación.</p>
+
+<h3 id="s-sesgo">3. Qué aprende el modelo en cada caso</h3>
+<!-- py:aprobados -->
+<ul>
+<li><b>Rechazo por lo registrado:</b> los coeficientes salen casi iguales a los ideales y acierta la PD de los rechazados. No hay sesgo: entre dos clientes con los mismos bancos y atraso, ser aprobado no dice nada más.</li>
+<li><b>Rechazo con ojo del analista:</b> los efectos salen a la mitad y predice {{pb}} para rechazados que caen {{d_re}}. Quien fue aprobado <b>a pesar</b> de tener muchos bancos dio una muy buena impresión. El modelo ve que esos pagan y concluye que tener muchos bancos no es tan malo.</li>
+</ul>
+<div class="caja"><b class="t">La pregunta que decide todo</b><p>¿La decisión de aprobar usó algo que <b>no está en tus datos</b>? Si no, el problema es menor. Si sí, los aprobados son una muestra engañosa. En estadística, el primer caso se llama <i>missing at random</i> y el segundo, <i>missing not at random</i>.</p></div>
+
+<h3 id="s-gini">4. El Gini también engaña</h3>
+<p>Aun en el caso sin sesgo, el Gini cambia según dónde lo midas:</p>
+<!-- py:gini -->
+<p>El modelo es el mismo. Entre los aprobados ya se quitó a los peores, así que quedan clientes parecidos y es más difícil ordenarlos. Por eso un modelo nuevo medido en aprobados puede parecer peor que el anterior sin serlo, y <b>no se pueden comparar</b> Ginis de poblaciones distintas.</p>
+
+<h2 id="arreglar">Qué se puede hacer</h2>
+<h3 id="s-arreglos">5. Arreglos sin datos nuevos</h3>
+<p>Son los dos más usados. Los probamos en el caso difícil, el del analista:</p>
+<ul>
+<li><b>Repesar.</b> Dar más peso a los aprobados que se parecen a los rechazados: $w_i=1/P(\text{aprobado}_i)$.</li>
+<li><b>Suponer el resultado</b> (<i>parceling</i>). Agregar a los rechazados con un default supuesto: el que predice el modelo, multiplicado por un factor que tú eliges.</li>
+</ul>
+<!-- py:arreglos -->
+<p>Repesar no ayuda: da más voz a los aprobados con malos datos, que son justo los que el analista vio excelentes. Suponer con factor 1 devuelve el mismo modelo: <b>aprende de su propia predicción</b>. Con factor 2 se acerca, pero el factor necesario era {{factor}}, y ningún dato de los aprobados te lo dice.</p>
+<div class="caja ojo"><b class="t">No hay magia</b><p>Si la información sobre los rechazados no está en los datos, ningún algoritmo la crea. Estos métodos reemplazan el dato que falta por un <b>supuesto</b>. Se pueden usar, pero hay que escribir el supuesto y mostrar cómo cambia el resultado al moverlo.</p></div>
+
+<h3 id="s-siembra">6. Siembra: aprobar a unos pocos al azar</h3>
+<p>Se elige al azar al 5% de los que se iban a rechazar, se les aprueba y se espera. Cada uno representa a 20, así que entra al modelo con peso 20.</p>
+<!-- py:siembra -->
+<p>Ahora sabes cuánto caen: el intervalo contiene el {{d_re}} real. El modelo mejora de {{pb}} a {{ps}}, pero no llega. ¿Por qué? Porque sigue sin ver la señal del analista. Con esas dos variables, <b>ni siquiera un modelo que viera a todos</b> pasaría de {{pi}} (es la primera fila de la sección 3). La siembra quita el sesgo; la variable que falta solo se arregla <b>registrándola</b>.</p>
+{{fig_pd}}
+<p>La figura muestra a todas las solicitudes. Con los aprobados, la PD sube demasiado poco al pasar a grupos más riesgosos. Con siembra, el modelo sigue a lo que ocurre.</p>
+
+<h3 id="s-costo">7. Cuánto cuesta</h3>
+<p>Supuestos: créditos de S/ 5 000, LGD de 60% y margen de 12% en los que pagan.</p>
+<!-- py:costo -->
+<p>El costo es S/ {{neto}}. Se compara con lo que evita. Con un corte de PD de 10%:</p>
+<!-- py:decidir -->
+<p>El modelo de aprobados abriría la puerta a casi todos los que el analista rechazó. El de siembra es más prudente, aunque los que acepta todavía caen por encima del corte: otra vez, la señal que falta. Conclusión práctica: <b>no reemplaces la decisión del analista por el modelo sin registrar antes qué miraba</b>.</p>
+
+<h2 id="cuidado">Cuándo falla</h2>
+<h3 id="s-limites">8. Límites</h3>
+<ul>
+<li><b>Hay rechazos que no se siembran.</b> Fraude, documentos falsos o topes legales quedan fuera. La siembra solo informa sobre los rechazos por riesgo.</li>
+<li><b>Pocos sembrados.</b> Con 100 créditos y 18 caídas, el intervalo iría de 10% a 26%. Calcula el tamaño antes.</li>
+<li><b>Usar la competencia.</b> Si el rechazado tomó un crédito en otro banco, su comportamiento en la central de riesgos da una pista. No es lo mismo: otro monto, otra tasa, y solo se ve a quienes alguien aprobó.</li>
+<li><b>Los que no aceptan la oferta.</b> También faltan en tus datos, por otro motivo: el precio.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios<small>Inténtalos antes de abrir la solución</small></h2>
+<h3 id="e-lista">Con solución</h3>
+<details class="ejemplo"><summary>1. Un banco aprueba solo con un puntaje automático y guarda todas sus variables. ¿Le preocupa este problema?</summary><p>Poco, en cuanto a sesgo, si incluye en el modelo las variables que decidieron. Le queda otro: si nunca aprueba por debajo de cierto puntaje, ahí no tiene ningún dato y extrapola.</p></details>
+<details class="ejemplo"><summary>2. Tu modelo nuevo tiene Gini de 34% en aprobados y el de desarrollo tenía 45% en una muestra con más clientes riesgosos. ¿Empeoró?</summary><p>No se sabe. Al filtrar a los riesgosos, el Gini baja aunque el modelo sea el mismo. Compara los dos modelos sobre las <b>mismas</b> solicitudes.</p></details>
+<details class="ejemplo"><summary>3. Rechazaste a 6 000 y siembras al 4%. Caen 48. ¿Qué default estimas para los rechazados y con qué intervalo?</summary><p>240 sembrados; $48/240=20\%$. $ee=\sqrt{0.20\times0.80/240}=2.6\%$. De 14.9% a 25.1%.</p></details>
+<details class="ejemplo"><summary>4. ¿Con qué peso entran al modelo esos 240?</summary><p>$1/0.04=25$ cada uno. Sin el peso, el modelo creería que los rechazados son una parte muy pequeña de quienes solicitan.</p></details>
+<details class="ejemplo"><summary>5. Un proveedor ofrece inferencia de rechazados «con inteligencia artificial, sin siembra ni supuestos». ¿Qué le preguntas?</summary><p>Qué supone sobre los rechazados y cómo lo comprobó. Sin datos de rechazados siempre hay un supuesto. Pide una prueba con créditos sembrados.</p></details>
+<details class="ejemplo"><summary>6. El analista rechazó por una corazonada. ¿Qué cambio barato mejora el próximo modelo?</summary><p>Que elija el motivo de una lista corta y que quede guardado. Así la señal pasa a ser una variable, y se puede medir si de verdad predice.</p></details>
+<h2 id="lecturas">Lecturas</h2>
+<h3 id="l-lista">De dónde sale y por dónde seguir</h3>
+<ul>
+<li><b>Chen y Åstebro</b>, <a href="https://cer.business-school.ed.ac.uk/wp-content/uploads/sites/55/2017/03/chen-astebro.pdf" target="_blank" rel="noopener">sobre inferencia de rechazados</a>. Gratuito, en inglés.</li>
+<li><b><i>Fighting Sampling Bias</i> (2024)</b>, <a href="https://arxiv.org/abs/2407.13009" target="_blank" rel="noopener">arXiv 2407.13009</a>: entrenar y evaluar un scorecard con este sesgo. Gratuito, en inglés.</li>
+</ul>
+<p>Los coeficientes de bancos y atraso son los de la clase 3. Las solicitudes, la señal del analista, los costos y los ejercicios son de este repositorio.</p>

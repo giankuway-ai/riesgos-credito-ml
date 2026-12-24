@@ -1,0 +1,55 @@
+{
+ "bloques": {
+  "clase3": {
+   "codigo": "import numpy as np\nimport pandas as pd\n\nlogis = lambda z: 1 / (1 + np.exp(-z))\n\ndef pd_clase(bancos, atraso):\n    \"\"\"Modelo de la clase 3 con dos de sus variables, en WOE; las demás, en cero.\"\"\"\n    return logis(-2.8869 - 0.8755 * bancos - 0.9354 * atraso)\n\nprint(\"ambas en -0.5:\", f\"{pd_clase(-0.5, -0.5):.1%}\", \"  ambas en +0.5:\", f\"{pd_clase(0.5, 0.5):.1%}\")",
+   "salida": "ambas en -0.5: 12.1%   ambas en +0.5: 2.2%"
+  },
+  "datos": {
+   "codigo": "rng = np.random.default_rng(2026)\nn = 40000\ns = pd.DataFrame({\"bancos\": rng.normal(0, 0.8, n), \"atraso\": rng.normal(0, 0.8, n)})\nseñal = rng.normal(0, 1, n)                                    # lo que nota el analista y no queda registrado\ns[\"pd_real\"] = logis(-2.8869 - 0.8755 * s.bancos - 0.9354 * s.atraso - 0.8 * señal)\ns[\"cae\"] = rng.binomial(1, s.pd_real)                          # en la vida real, solo se ve en los aprobados\n\npuntaje = 0.8755 * s.bancos + 0.9354 * s.atraso\ndef aprueba(nota, parte=0.60):\n    return nota >= np.quantile(nota, 1 - parte)\n\npoliticas = {\"solo con lo registrado\": aprueba(puntaje + rng.normal(0, 0.3, n)),\n             \"con ojo del analista\": aprueba(puntaje + 1.0 * señal)}\nfor nombre, ok in politicas.items():\n    print(f\"{nombre:24s} default de aprobados {s.cae[ok].mean():.1%}   de rechazados {s.cae[~ok].mean():.1%}   de todos {s.cae.mean():.1%}\")",
+   "salida": "solo con lo registrado   default de aprobados 4.4%   de rechazados 16.2%   de todos 9.1%\ncon ojo del analista     default de aprobados 2.9%   de rechazados 18.3%   de todos 9.1%"
+  },
+  "aprobados": {
+   "codigo": "import statsmodels.api as sm\nimport statsmodels.formula.api as smf\n\nformula = \"cae ~ bancos + atraso\"\ndef ajusta(datos, peso=None):\n    return smf.glm(formula, datos, family=sm.families.Binomial(), freq_weights=peso).fit()\n\nideal = ajusta(s)                                              # imposible en la práctica: ve a todos\nno_ok = ~politicas[\"con ojo del analista\"]\nfilas = [(\"todos (ideal)\", *ideal.params, ideal.predict(s[no_ok]).mean(), s.cae[no_ok].mean())]\nfor nombre, ok in politicas.items():\n    m = ajusta(s[ok])\n    filas.append((nombre, *m.params, m.predict(s[~ok]).mean(), s.cae[~ok].mean()))\nprint(pd.DataFrame(filas, columns=[\"aprende de\", \"constante\", \"b_bancos\", \"b_atraso\", \"PD predicha a rechazados\", \"la que ocurre\"]).round(3).to_string(index=False))",
+   "salida": "            aprende de  constante  b_bancos  b_atraso  PD predicha a rechazados  la que ocurre\n         todos (ideal)     -2.650    -0.843    -0.851                     0.144          0.183\nsolo con lo registrado     -2.661    -0.847    -0.879                     0.163          0.162\n  con ojo del analista     -3.342    -0.448    -0.454                     0.052          0.183"
+  },
+  "gini": {
+   "codigo": "from sklearn.metrics import roc_auc_score\n\nok = politicas[\"solo con lo registrado\"]\nm = ajusta(s[ok]).predict(s)\ngini = lambda y, p: 2 * roc_auc_score(y, p) - 1\nprint(f\"el mismo modelo: Gini en aprobados {gini(s.cae[ok], m[ok]):.1%}   en todos los que solicitan {gini(s.cae, m):.1%}\")",
+   "salida": "el mismo modelo: Gini en aprobados 32.3%   en todos los que solicitan 48.6%"
+  },
+  "arreglos": {
+   "codigo": "ok = politicas[\"con ojo del analista\"]\nbase = ajusta(s[ok])\nap, rz = s[ok], s[~ok]\nreal = rz.cae.mean()\n\np_ok = smf.logit(\"ok ~ bancos + atraso\", s.assign(ok=ok.astype(int))).fit(disp=0).predict(ap)\npesos = ajusta(ap, 1 / p_ok.clip(0.02))                        # 1. pesar más a los aprobados que se parecen a rechazados\n\ndef parcelas(factor):                                          # 2. suponer que caen \"factor\" veces más que lo predicho\n    p = (base.predict(rz) * factor).clip(0, 1)\n    junta = pd.concat([ap.assign(w=1.0), rz.assign(cae=1, w=p), rz.assign(cae=0, w=1 - p)])\n    return ajusta(junta, junta.w)\n\nprint(f\"{'':28s}PD predicha a rechazados\")\nprint(f\"{'solo aprobados':28s}{base.predict(rz).mean():.1%}\")\nprint(f\"{'repesar aprobados':28s}{pesos.predict(rz).mean():.1%}\")\nfor f in (1.0, 1.5, 2.0): print(f\"{f'suponer {f} veces más':28s}{parcelas(f).predict(rz).mean():.1%}\")\nprint(f\"{'lo que ocurre':28s}{real:.1%}\")",
+   "salida": "                            PD predicha a rechazados\nsolo aprobados              5.2%\nrepesar aprobados           4.1%\nsuponer 1.0 veces más       5.2%\nsuponer 1.5 veces más       6.9%\nsuponer 2.0 veces más       8.7%\nlo que ocurre               18.3%"
+  },
+  "siembra": {
+   "codigo": "azar = rng.random(len(rz)) < 0.05                              # se aprueba al azar a 5% de los rechazados\nsembrados = rz[azar]\njunta = pd.concat([ap.assign(w=1.0), sembrados.assign(w=1 / 0.05)])   # cada uno representa a 20\nsiembra = ajusta(junta, junta.w)\nobs = sembrados.cae.mean(); ee = np.sqrt(obs * (1 - obs) / len(sembrados))\nprint(f\"sembrados {len(sembrados)}   cayeron {sembrados.cae.sum()} ({obs:.1%}, intervalo {obs - 1.96 * ee:.1%} a {obs + 1.96 * ee:.1%})\")\nprint(f\"PD predicha a rechazados: {siembra.predict(rz).mean():.1%}   lo que ocurre: {real:.1%}\")",
+   "salida": "sembrados 802   cayeron 146 (18.2%, intervalo 15.5% a 20.9%)\nPD predicha a rechazados: 14.4%   lo que ocurre: 18.3%"
+  },
+  "costo": {
+   "codigo": "credito, lgd, margen = 5000, 0.60, 0.12\nperdida = sembrados.cae.sum() * credito * lgd\ningreso = (len(sembrados) - sembrados.cae.sum()) * credito * margen\nprint(f\"pierde S/ {perdida:,.0f}   gana S/ {ingreso:,.0f}   costo neto S/ {perdida - ingreso:,.0f}\")",
+   "salida": "pierde S/ 438,000   gana S/ 393,600   costo neto S/ 44,400"
+  },
+  "decidir": {
+   "codigo": "corte = 0.10\nfor nombre, mod in ((\"solo aprobados\", base), (\"con siembra\", siembra)):\n    pasa = mod.predict(rz) <= corte\n    print(f\"{nombre:16s} aceptaría a {pasa.mean():.0%} de los rechazados; de ellos caen {rz.cae[pasa].mean():.1%}\")",
+   "salida": "solo aprobados   aceptaría a 97% de los rechazados; de ellos caen 17.4%\ncon siembra      aceptaría a 41% de los rechazados; de ellos caen 12.2%"
+  }
+ },
+ "valores": {
+  "d_ap": "2.9%",
+  "d_re": "18.3%",
+  "d_to": "9.1%",
+  "pb": "5.2%",
+  "pi": "14.4%",
+  "pw": "4.1%",
+  "p2": "8.7%",
+  "ps": "14.4%",
+  "nsem": "802",
+  "csem": "146",
+  "factor": "3.6",
+  "g_ap": "32.3%",
+  "g_to": "48.6%",
+  "perdida": "438 000",
+  "ingreso": "393 600",
+  "neto": "44 400",
+  "fig_pd": "<svg viewBox=\"0 0 640 300\" role=\"img\" font-family=\"system-ui,sans-serif\" font-size=\"13\"><title>PD por grupo de solicitudes</title><path d=\"M48,260.0H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"264.0\" text-anchor=\"end\" fill=\"#6a6f7c\">0%</text><path d=\"M48,219.3H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"223.3\" text-anchor=\"end\" fill=\"#6a6f7c\">5%</text><path d=\"M48,178.7H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"182.7\" text-anchor=\"end\" fill=\"#6a6f7c\">10%</text><path d=\"M48,138.0H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"142.0\" text-anchor=\"end\" fill=\"#6a6f7c\">15%</text><path d=\"M48,97.3H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"101.3\" text-anchor=\"end\" fill=\"#6a6f7c\">20%</text><path d=\"M48,56.7H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"60.7\" text-anchor=\"end\" fill=\"#6a6f7c\">25%</text><path d=\"M48,16.0H458\" stroke=\"#e5e1d6\"/><text x=\"40\" y=\"20.0\" text-anchor=\"end\" fill=\"#6a6f7c\">30%</text><text x=\"48.0\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">1</text><text x=\"93.6\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">2</text><text x=\"139.1\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">3</text><text x=\"184.7\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">4</text><text x=\"230.2\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">5</text><text x=\"275.8\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">6</text><text x=\"321.3\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">7</text><text x=\"366.9\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">8</text><text x=\"412.4\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">9</text><text x=\"458.0\" y=\"280\" text-anchor=\"middle\" fill=\"#6a6f7c\">10</text><text x=\"253.0\" y=\"296\" text-anchor=\"middle\" fill=\"#6a6f7c\">grupo de solicitudes, de menor a mayor riesgo registrado</text><path d=\"M48.0,248.2L93.6,243.4L139.1,240.1L184.7,237.0L230.2,233.9L275.8,230.5L321.3,226.4L366.9,221.2L412.4,213.6L458.0,194.1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><path d=\"M48.0,250.1L93.6,241.3L139.1,233.2L184.7,224.5L230.2,214.6L275.8,202.5L321.3,186.3L366.9,164.0L412.4,127.4L458.0,24.9\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><path d=\"M48.0,250.2L93.6,241.7L139.1,229.1L184.7,220.1L230.2,216.5L275.8,199.2L321.3,180.1L366.9,160.2L412.4,125.0L458.0,37.6\" fill=\"none\" stroke=\"#4b505c\" stroke-width=\"2.4\" stroke-dasharray=\"6 5\"/><text x=\"466\" y=\"28.9\" fill=\"#1d4ed8\" font-weight=\"600\">con siembra</text><text x=\"466\" y=\"45.9\" fill=\"#4b505c\" font-weight=\"600\">lo que ocurre</text><text x=\"466\" y=\"198.1\" fill=\"#c2410c\" font-weight=\"600\">solo aprobados</text></svg>"
+ }
+}

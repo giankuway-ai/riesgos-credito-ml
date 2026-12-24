@@ -40,9 +40,10 @@ ETAPAS = [
 HOY = [('#2dd4bf', 'Para ver', N_ANIM, 'animaciones', 'En la portada y', 'en cada módulo'),
        ('#22d3ee', 'Para leer o descargar', 3, 'módulos en HTML', f'{N_CLASES} clases y', f'{N_PREG} preguntas'),
        ('#60a5fa', 'Para consultar', N_FUENTES, 'fuentes', 'Libros, normas y', 'guías, con enlace'),
-       ('#f87171', 'Para explorar', N_TEMAS, 'temas para seguir', 'Con su lectura;', f'{N_AQUI} para leer aquí'),
+       ('#f87171', 'Para explorar', N_TEMAS, 'temas para seguir', 'Con mapa y una', 'lectura gratuita'),
+       ('#f87171', 'Para estudiar más', N_AQUI, 'temas extra', 'Con código y', 'ejercicios resueltos'),
        ('#a3e635', 'Para ubicarte', 2, 'guías', 'Cómo leer y cómo', 'se construyó')]
-PROXIMOS = [('Más temas extra', 'Llegar a dos', 'por módulo'), ('Contrastar Proyecto', 'Línea por línea, con', 'sus lecturas'),
+PROXIMOS = [('Contrastar Proyecto', 'Línea por línea, con', 'sus lecturas'),
             ('Nueva norma SBS', 'Revisar las clases', 'cuando se apruebe'), ('Decimales iguales', 'Pricing usa coma;', 'el resto, punto')]
 CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 E = {x[0]: x for x in ETAPAS}
@@ -129,7 +130,7 @@ def escritorio():
     une(cx[3] - 60, SAL + 78, 485, ARM, E[3][3], 6)
     une(cx[5] - 70, SAL + 78, 550, ARM, E[5][3], 6)
     une(cx[5] + 30, SAL + 78, cx[7], ARM, E[5][3], 7)
-    ancho = (fin - x0 - 28 - 4 * 12) / 5
+    ancho = (fin - x0 - 28 - 5 * 12) / 6
     caj.append(f'<rect x="{x0}" y="{REPO}" width="{fin-x0}" height="{ALTO}" rx="16" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>')
     meta = []
     for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
@@ -142,10 +143,11 @@ def escritorio():
     une(cx[6], ARM + P, meta[1], tope, E[6][3], 6, mas=.8)
     une(cx[3] + 20, SAL + 78, meta[2] + 20, tope, E[3][3], 3, pasa, 1.2)
     une(868, SAL + 78, meta[3] + 20, tope, E[5][3], 5, pasa, 1.2)
-    une(cx[7], ARM + P, meta[4], tope, E[7][3], 7, mas=.8)
+    une(880, SAL + 78, meta[4] - 20, tope, E[5][3], 5, pasa, 1.2)
+    une(cx[7], ARM + P, meta[5], tope, E[7][3], 7, mas=.8)
     pw = 226
     for k, (n, a, b) in enumerate(PROXIMOS):
-        x = x0 + k * (fin - x0 - pw) / 3; x1, m, y1 = (x0 + fin) / 2 + (k - 1.5) * 90, x + pw / 2, REPO + ALTO
+        x = x0 + k * (fin - x0 - pw) / (len(PROXIMOS) - 1); x1, m, y1 = (x0 + fin) / 2 + (k - (len(PROXIMOS) - 1) / 2) * 110, x + pw / 2, REPO + ALTO
         lin.append(futura(f'M{x1},{y1}C{x1},{y1+36} {m:.1f},{PROX-36} {m:.1f},{PROX}'))
         caj += [f'<rect x="{x:.1f}" y="{PROX}" width="{pw}" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
                 t(m, PROX + 26, n, TXT, 16, True), t(m, PROX + 48, a, GRIS), t(m, PROX + 66, b, GRIS)]

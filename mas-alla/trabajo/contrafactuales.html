@@ -1,0 +1,82 @@
+<h2 id="hoja">Antes de empezar</h2>
+<h3 id="h-que">Qué vas a poder hacer</h3>
+<p>En el módulo Proyecto, <a href="../proyecto.html#c4">SHAP</a> y <a href="../proyecto.html#c5">LIME</a> responden <b>por qué</b> el modelo dio esa PD. Pero el cliente rechazado pregunta otra cosa: <b>¿qué tendría que cambiar para que me aprueben?</b> Eso es una explicación contrafactual. Este tema enseña a buscarla y, sobre todo, a no prometer lo que el modelo no sabe.</p>
+<div class="caja ojo"><b class="t">Material extra</b><p>No lo enseña el curso. La clientela de los ejemplos es <b>simulada</b>, no de un banco. Así conocemos la respuesta verdadera y podemos ver si cada método acierta. No demuestra cómo le iría con datos reales.</p></div><h3 id="h-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#s-mano">A mano</a></td><td>En una logística se despeja: cuánto falta para llegar al corte.</td></tr>
+<tr><td><a href="#s-buscar">Buscar</a></td><td>En un modelo complejo se prueban cambios posibles y se elige el más fácil.</td></tr>
+<tr><td><a href="#s-opciones">Varias opciones</a></td><td>Ofrece caminos distintos: cada cliente puede hacer cosas diferentes.</td></tr>
+<tr><td><a href="#s-causal">No es causal</a></td><td>Cambiar el dato puede bajar la PD del modelo sin bajar el riesgo.</td></tr>
+<tr><td><a href="#s-robusto">Que aguante</a></td><td>Un cambio justo en el corte puede no servir con el próximo modelo.</td></tr>
+</table></div>
+<p><b>Para ejecutar el código:</b> <a href="https://github.com/giankuway-ai/riesgos-credito-ml/blob/main/mas-alla/contrafactuales.py">contrafactuales.py</a> lo tiene completo, en el mismo orden. Usa numpy, pandas, lightgbm y scikit-learn.</p>
+
+<h2 id="problema">La idea</h2>
+<h3 id="s-mano">1. A mano, con la logística de la clase 3</h3>
+<p>El cliente de la <a href="../proyecto.html#c3">clase 3</a> con WOE −0.5 en cantidad de bancos y en atraso tiene una PD de 12.1%. El banco aprueba hasta 8%. En log-odds:</p>
+<div class="formula">$$z=\ln\frac{PD}{1-PD}\qquad\text{falta}=z_{hoy}-z_{corte}=-1.981-(-2.442)=0.461$$</div>
+<p>Como el puntaje es una suma, si solo cambia una variable basta dividir: $\Delta x=0.461/0.8755=0.526$ para bancos.</p>
+<!-- py:clase3 -->
+<p>Hay dos caminos, casi igual de largos. SHAP te diría cuánto pesó cada variable; esto dice <b>hasta dónde hay que moverla</b>. Falta traducir el WOE a algo que el cliente entienda: «deber en dos bancos en vez de cuatro».</p>
+
+<h3 id="s-datos">2. Una cartera donde sabemos la verdad</h3>
+<p>Ahora con variables sin transformar. La cartera tiene un secreto: un <b>apuro económico</b> que nadie registra hace que la persona deba en más bancos, se atrase más <b>y</b> caiga en default. La cuota y el atraso también suben el riesgo por sí mismos; la <b>cantidad de bancos, no</b>: solo delata el apuro.</p>
+<!-- py:datos -->
+<p>Quien debe en más bancos cae mucho más. Es verdad y sirve para predecir. Guarda esta tabla en la memoria para la sección 6.</p>
+
+<h3 id="s-modelo">3. El modelo que decide</h3>
+<p>Un LightGBM, como en la clase 4, con una restricción: la PD nunca baja si suben los bancos, el atraso o la cuota (<code class="i">monotone_constraints</code>). Sin ella podría aparecer un consejo absurdo, como «atrásate más».</p>
+<!-- py:modelo -->
+
+<h2 id="buscar">Buscar el cambio</h2>
+<h3 id="s-buscar">4. El cambio más fácil que alcanza</h3>
+<p>Ya no se puede despejar, así que se busca. El problema se escribe así:</p>
+<div class="formula">$$\min_{x'}\;\sum_j\frac{|x'_j-x_j|}{s_j}\qquad\text{con}\quad PD(x')\le 8\%\quad\text{y}\quad x'\text{ posible}$$</div>
+<p>$x$ es el cliente hoy, $x'$ el cliente con cambios y $s_j$ la desviación típica de la variable $j$, para poder sumar días de atraso con puntos de cuota. Lo más importante es <b>«posible»</b>: la edad no se toca, y los bancos, el atraso y la cuota solo pueden bajar.</p>
+<!-- py:buscar -->
+<p>El cliente tiene hoy una PD de {{hoy}}. Lo más fácil, según esta medida, es bajar el atraso máximo a {{at1}} días y la cuota a {{cu1}} del ingreso. Pero «fácil» lo definimos nosotros: para el cliente, un atraso pasado no se borra. Solo sale de la ventana de 12 meses <b>esperando</b>.</p>
+
+<h3 id="s-opciones">5. Dar varias opciones</h3>
+<!-- py:opciones -->
+{{fig_pd}}
+<p>Cada camino pide algo distinto. Pedir un monto menor, hasta que la cuota sea {{solo_cu}} del ingreso, lo puede hacer <b>hoy</b>. Ponerse al día toma meses. Cerrar deudas no alcanza por sí solo. Un solo consejo, el «más corto», habría escondido el único camino inmediato.</p>
+
+<h2 id="cuidado">Lo que no hay que prometer</h2>
+<h3 id="s-causal">6. Cambiar el dato no es cambiar el riesgo</h3>
+<p>Tomamos a los clientes parecidos y simulamos que <b>de verdad</b> hacen cada cambio:</p>
+<!-- py:causal -->
+<ul>
+<li><b>Bancos a 1:</b> el modelo baja la PD de {{m_n}} a {{m_b}}. El riesgo real no se mueve: {{r_b}}. Consolidar deudas en un banco no quita el apuro.</li>
+<li><b>Atraso a 0:</b> baja de verdad, pero cerca de un tercio de lo que dice el modelo. Una parte del atraso era causa y otra, síntoma.</li>
+<li><b>Cuota a 24%:</b> aquí el modelo y la verdad se parecen, {{m_c}} y {{r_c}}. Pagar menos cada mes sí reduce el riesgo.</li>
+</ul>
+<div class="caja ojo"><b class="t">Las dos promesas</b><p>«Con este cambio, <b>el modelo te aprobaría</b>» es cierto. «Con este cambio, <b>serías menos riesgoso</b>» puede ser falso. Si muchos siguen el consejo de los bancos, el banco aprobará a clientes igual de riesgosos que antes, y la variable dejará de predecir. Es la misma diferencia del tema <a href="precio_causal.html">Efecto causal del precio</a>.</p></div>
+
+<h3 id="s-robusto">7. ¿Y si el modelo cambia?</h3>
+<p>El cliente vuelve en seis meses con todo cumplido, y el banco ya reentrenó su modelo. Tomamos 100 clientes rechazados, buscamos para cada uno el cambio más fácil y miramos si lo aprobarían 20 modelos reentrenados con muestras distintas de los mismos datos:</p>
+<!-- py:robusto -->
+<p>El cambio más fácil llega raspando al corte, y solo se mantiene el {{m0}} de las veces. Si la búsqueda exige una PD un punto menor que el corte, sube a {{m1}}; con dos puntos, a {{m2}}. A cambio, pide un esfuerzo algo mayor. Es un promedio: para un cliente en particular, el margen puede no ayudar. Conviene también decir hasta cuándo vale la respuesta.</p>
+
+<h3 id="s-limites">8. Reglas para usarlo</h3>
+<ul>
+<li><b>Que sea posible.</b> Nada de edad, sexo o lugar de nacimiento. Tampoco combinaciones que no existen: más ingreso con menos antigüedad laboral.</li>
+<li><b>Que sea poco.</b> Uno o dos cambios. Una lista de cinco no ayuda a nadie.</li>
+<li><b>Que sea honesto.</b> Es una condición para el modelo, no una garantía de aprobación: hay otras reglas, además de la PD.</li>
+<li><b>Que revele algo.</b> Si para aprobar a alguien el modelo pide cambiar la zona donde vive, el problema no es el cliente: es el modelo.</li>
+<li><b>Que no sea un manual.</b> Si publicas la receta exacta, alguien maquillará el dato en vez de mejorar.</li>
+</ul>
+<h2 id="ejercicios">Ejercicios<small>Inténtalos antes de abrir la solución</small></h2>
+<h3 id="e-lista">Con solución</h3>
+<details class="ejemplo"><summary>1. Un cliente tiene PD de 10% y el corte es 6%. ¿Cuánto debe bajar su puntaje en log-odds?</summary><p>$\ln(0.10/0.90)=-2.197$ y $\ln(0.06/0.94)=-2.752$. Debe bajar 0.554.</p></details>
+<details class="ejemplo"><summary>2. Con el coeficiente de atraso de la clase 3, −0.9354, ¿cuánto debe subir su WOE de atraso?</summary><p>$0.554/0.9354=0.592$. Sube, porque un WOE más alto es un mejor cliente.</p></details>
+<details class="ejemplo"><summary>3. SHAP dice que la edad es lo que más sube la PD de un cliente. ¿Es un buen consejo contrafactual?</summary><p>No: no la puede cambiar. SHAP explica la predicción; el contrafactual solo puede usar lo que está en manos del cliente. Además, conviene preguntarse si la edad debe estar en el modelo.</p></details>
+<details class="ejemplo"><summary>4. ¿Por qué dividir cada cambio entre la desviación típica?</summary><p>Porque 10 días de atraso y 0.10 de cuota no se pueden sumar. Dividir los pone en una escala común. No mide el esfuerzo real: eso hay que decidirlo con quien conoce a los clientes.</p></details>
+<details class="ejemplo"><summary>5. El modelo dice que tener cuenta de ahorros baja la PD. ¿Recomiendas abrir una?</summary><p>Sirve para el modelo, pero quizá quienes ahorran ya eran distintos. Abrir una cuenta vacía no cambia el riesgo. Para saberlo haría falta un experimento.</p></details>
+<details class="ejemplo"><summary>6. Dos cambios llegan a 7.9% y 6.9% de PD, con corte de 8%. El segundo pide un poco más. ¿Cuál das?</summary><p>El segundo, o los dos explicando la diferencia. El primero puede fallar con cualquier ajuste pequeño del modelo.</p></details>
+<h2 id="lecturas">Lecturas</h2>
+<h3 id="l-lista">De dónde sale y por dónde seguir</h3>
+<ul>
+<li><b>Molnar</b>, <i>Interpretable Machine Learning</i>, <a href="https://christophm.github.io/interpretable-ml-book/counterfactual.html" target="_blank" rel="noopener">capítulo 15, explicaciones contrafactuales</a>. Gratuito, en inglés.</li>
+</ul>
+<p>La sección 1 usa los coeficientes de la clase 3; el corte de 8% es un supuesto. La cartera, el cliente y los ejercicios son de este repositorio.</p>

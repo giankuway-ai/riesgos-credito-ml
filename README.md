@@ -18,22 +18,22 @@
 <a href="MAS-ALLA.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
-<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 1 extra para leer aquí y 11 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 1 y 5; Pricing: 5, 0 y 3; Proyecto: el modelo: 5, 0 y 3">
+<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 6 extra para leer aquí y 6 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 2 y 4; Pricing: 5, 2 y 1; Proyecto: el modelo: 5, 2 y 1">
 </picture>
 </a>
 
 - **Del profesor (20):** lo que enseña el curso. Es lo primero.
-- **Extra, para leer aquí (1):** con explicación o casos resueltos.
-- **Extra, con enlace a su fuente (11):** aquí está la pregunta que responde y dónde estudiarla.
+- **Extra, para leer aquí (6):** con explicación o casos resueltos.
+- **Extra, con enlace a su fuente (6):** aquí está la pregunta que responde y dónde estudiarla.
 
 <details>
 <summary><b>Qué material extra hay en cada módulo</b></summary>
 
 | Módulo | Material extra para leer aquí |
 |---|---|
-| 1. Provisiones y NIIF 9 | [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html) |
-| 2. Pricing | todavía nada |
-| 3. Proyecto: el modelo | todavía nada |
+| 1. Provisiones y NIIF 9 | [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html) · [Regresión para la LGD](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/lgd.html) |
+| 2. Pricing | [Efecto causal del precio](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/precio_causal.html) · [Precios que aprenden](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/precios_que_aprenden.html) |
+| 3. Proyecto: el modelo | [Inferencia de rechazados](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/rechazados.html) · [Explicaciones contrafactuales](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/contrafactuales.html) |
 
 </details>
 <!-- /inventario -->
@@ -84,7 +84,15 @@ En las animaciones de los módulos cada color significa lo mismo: 🟠 probabili
 <img src="assets/mapa.svg" width="100%" alt="Mapa con las 20 clases del curso y 12 temas para seguir: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
 </picture></a>
 
-**Ya puedes leer aquí:** [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html), sobre cuándo cae cada cliente, con código en Python y ejercicios resueltos.
+**Ya puedes leer aquí seis temas**, con código en Python y ejercicios resueltos:
+
+| Módulo | Temas extra |
+|---|---|
+| Provisiones | [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html): cuándo cae cada cliente · [Regresión para la LGD](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/lgd.html): cuánto se pierde |
+| Pricing | [Efecto causal del precio](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/precio_causal.html): qué pasa si cambio la tasa · [Precios que aprenden](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/precios_que_aprenden.html): probar tasas mientras vendes |
+| Proyecto | [Inferencia de rechazados](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/rechazados.html): aprender solo de los aprobados · [Explicaciones contrafactuales](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/contrafactuales.html): qué tendría que cambiar el cliente |
+
+Sus carteras son simuladas: sirven para aprender el método, no como referencia de mercado.
 
 **Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir: relleno, si ya se puede leer aquí; vacío, si lleva a su lectura. «← 1e» dice de qué clase sale.
 
@@ -99,7 +107,7 @@ El material parte de un curso y de lo que este cita: el libro de Bellini (2019),
 <a href="guias/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir y 2 guías. Al final, lo que falta">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir, 6 de ellos desarrollados, y 2 guías. Al final, lo que falta">
 </picture>
 </a>
 

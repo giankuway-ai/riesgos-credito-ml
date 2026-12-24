@@ -110,8 +110,8 @@
     },
     {
      "tema": "Regresión para la LGD",
-     "estado": "enlace",
-     "enlace": "https://cran.r-project.org/web/packages/betareg/vignettes/betareg.html",
+     "estado": "aqui",
+     "enlace": "mas-alla/lgd.html",
      "rama": "Datos difíciles",
      "pregunta": "¿Cómo modelo una pérdida entre 0 y 1 que se amontona en los extremos?",
      "fuentes": [
@@ -169,6 +169,10 @@
     [
      "Supervivencia",
      "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html"
+    ],
+    [
+     "Regresión para la LGD",
+     "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/lgd.html"
     ]
    ]
   },
@@ -215,8 +219,8 @@
     },
     {
      "tema": "Efecto causal del precio",
-     "estado": "enlace",
-     "enlace": "https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html",
+     "estado": "aqui",
+     "enlace": "mas-alla/precio_causal.html",
      "rama": "Efecto del precio",
      "pregunta": "Si subo la tasa un punto, ¿cuántos dejan de aceptar por eso y no por otra cosa?",
      "fuentes": [
@@ -229,8 +233,8 @@
     },
     {
      "tema": "Precios que aprenden",
-     "estado": "enlace",
-     "enlace": "https://arxiv.org/abs/1904.07272",
+     "estado": "aqui",
+     "enlace": "mas-alla/precios_que_aprenden.html",
      "rama": "Efecto del precio",
      "pregunta": "¿Cómo pruebo tasas sin perder tanto mientras aprendo?",
      "fuentes": [
@@ -255,6 +259,16 @@
      ],
      "corto": "Capital y|cartera"
     }
+   ],
+   "material": [
+    [
+     "Efecto causal del precio",
+     "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/precio_causal.html"
+    ],
+    [
+     "Precios que aprenden",
+     "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/precios_que_aprenden.html"
+    ]
    ]
   },
   {
@@ -300,8 +314,8 @@
     },
     {
      "tema": "Inferencia de rechazados",
-     "estado": "enlace",
-     "enlace": "https://cer.business-school.ed.ac.uk/wp-content/uploads/sites/55/2017/03/chen-astebro.pdf",
+     "estado": "aqui",
+     "enlace": "mas-alla/rechazados.html",
      "rama": "A quién no viste",
      "pregunta": "¿Cómo corrijo que solo vi pagar a quienes aprobé?",
      "fuentes": [
@@ -328,8 +342,8 @@
     },
     {
      "tema": "Explicaciones contrafactuales",
-     "estado": "enlace",
-     "enlace": "https://christophm.github.io/interpretable-ml-book/counterfactual.html",
+     "estado": "aqui",
+     "enlace": "mas-alla/contrafactuales.html",
      "rama": "Justo y explicable",
      "pregunta": "¿Qué tendría que cambiar este cliente para que lo aprueben?",
      "fuentes": [
@@ -340,6 +354,16 @@
      ],
      "corto": "Contra-|factuales"
     }
+   ],
+   "material": [
+    [
+     "Inferencia de rechazados",
+     "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/rechazados.html"
+    ],
+    [
+     "Explicaciones contrafactuales",
+     "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/contrafactuales.html"
+    ]
    ]
   }
  ]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arma un HTML autocontenido por módulo con los fragmentos de contenido/<módulo>/trabajo/*.html (en orden).
 
-Uso: python3 scripts/construir.py [provisiones|pricing|proyecto|supervivencia]
+Uso: python3 scripts/construir.py [módulo o tema extra]
 Reutiliza estilos y KaTeX de ../../estadistica-no-parametrica/html.
 """
 import base64, glob, json, os, re, subprocess, sys
@@ -12,7 +12,12 @@ BASE = os.path.join(AQUI, "../../estadistica-no-parametrica/html")
 leer = lambda *p: open(os.path.join(*p), encoding="utf8").read()
 MODULOS = {"provisiones": "Provisiones y NIIF 9", "pricing": "Pricing de créditos",
            "proyecto": "Proyecto: construcción del modelo"}
-EXTRAS = {"supervivencia": "Supervivencia: cuándo cae cada cliente"}
+EXTRAS = {"supervivencia": "Supervivencia: cuándo cae cada cliente",
+          "lgd": "Regresión para la LGD: cuánto se pierde",
+          "precio_causal": "Efecto causal del precio: qué pasa si cambio la tasa",
+          "precios_que_aprenden": "Precios que aprenden: probar tasas mientras vendes",
+          "rechazados": "Inferencia de rechazados: aprender de los aprobados",
+          "contrafactuales": "Explicaciones contrafactuales: qué tendría que cambiar"}
 EXTRA_PY = """
 pre.salida::before{content:"lo que imprime"}
 main details.codigo-py>:not(summary){margin:0}main details.codigo-py pre{border:0;border-radius:0}
@@ -334,7 +339,7 @@ def extra(tema):
         return f'<details class="codigo-py"><summary>Ver el código</summary><pre class="codigo">{H.escape(b["codigo"], quote=False)}</pre></details>{sale}'
     cuerpo = re.sub(r"<!-- py:(\w+) -->", bloque, leer(AQUI, "mas-alla/trabajo", tema + ".html"))
     cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: datos["valores"][m.group(1)], cuerpo)
-    estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA + TEMA + EXTRA_PY
+    estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + (EXTRA + TEMA).replace('[href="#mapa"]', ".mapa") + EXTRA_PY  # sin mapa del curso
     escribir(f"mas-alla/{tema}.html", EXTRAS[tema], "material extra", diagramas(tablas(cuerpo)), estilo)
     print(f"mas-alla/{tema}.html")
 
