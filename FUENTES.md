@@ -1,6 +1,6 @@
 # Fuentes
 
-Las 20 clases parten del material de un curso (diapositivas, cuadernos y hojas de cálculo), que no se publica aquí. Esta lista reúne los libros, normas y guías que ese material cita, y los textos oficiales que se consultaron después para contrastarlo. Se enlaza cada fuente en su sitio de origen; no se copian los documentos. Enlaces revisados el 23 de diciembre de 2026.
+Las 20 clases parten del material de un curso (diapositivas, cuadernos y hojas de cálculo), que no se publica aquí. Esta lista reúne los libros, normas y guías que ese material cita, los textos oficiales que se consultaron después para contrastarlo y, en Proyecto, lecturas añadidas. Se enlaza cada fuente en su sitio de origen; no se copian los documentos. Enlaces revisados el 23 de diciembre de 2026.
 
 ## Provisiones
 
@@ -24,4 +24,12 @@ Las 20 clases parten del material de un curso (diapositivas, cuadernos y hojas d
 
 ## Proyecto
 
-- Los cuadernos de este módulo no citan bibliografía. Las clases salen de esos cuadernos y de lo explicado en el curso; la teoría de WOE, LightGBM, SHAP, LIME y calibración no se contrastó con una fuente externa.
+- **Nota.** Los cuadernos de este módulo no citan bibliografía. Estas lecturas se añadieron después, para quien quiera ir al origen de cada método; las clases no se contrastaron línea por línea con ellas. Todas son de acceso libre y están en inglés.
+- **WOE, IV y tramos.** Navas-Palencia, G. (2020). *Optimal binning: mathematical programming formulation*. [arXiv 2001.08025](https://arxiv.org/abs/2001.08025).
+- **Regresión isotónica.** [Documentación de scikit-learn](https://scikit-learn.org/stable/modules/isotonic.html).
+- **LightGBM.** Ke, G. y otros (2017). *LightGBM: A Highly Efficient Gradient Boosting Decision Tree*. NeurIPS. [Texto completo](https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf) (PDF).
+- **Búsqueda de hiperparámetros (TPE).** Bergstra, J. y otros (2011). *Algorithms for Hyper-Parameter Optimization*. NeurIPS. [Texto completo](https://proceedings.neurips.cc/paper_files/paper/2011/file/86e8f7ab32cfd12577bc2619bc635690-Paper.pdf) (PDF).
+- **Optuna.** Akiba, T. y otros (2019). *Optuna: A Next-generation Hyperparameter Optimization Framework*. [arXiv 1907.10902](https://arxiv.org/abs/1907.10902).
+- **SHAP.** Lundberg, S. y Lee, S. (2017). *A Unified Approach to Interpreting Model Predictions*. [arXiv 1705.07874](https://arxiv.org/abs/1705.07874). Para árboles: Lundberg, S., Erion, G. y Lee, S. (2018). *Consistent Individualized Feature Attribution for Tree Ensembles*. [arXiv 1802.03888](https://arxiv.org/abs/1802.03888).
+- **LIME.** Ribeiro, M., Singh, S. y Guestrin, C. (2016). *"Why Should I Trust You?": Explaining the Predictions of Any Classifier*. [arXiv 1602.04938](https://arxiv.org/abs/1602.04938).
+- **Calibración.** Niculescu-Mizil, A. y Caruana, R. (2005). *Predicting Good Probabilities With Supervised Learning*. ICML. [Texto completo](https://www.cs.cornell.edu/~alexn/papers/calibration.icml05.crc.rev3.pdf) (PDF) · [Guía de scikit-learn](https://scikit-learn.org/stable/modules/calibration.html).
