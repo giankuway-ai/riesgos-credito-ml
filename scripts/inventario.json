@@ -6,6 +6,7 @@
  "paginas": {
   "README.md": "MAS-ALLA.md"
  },
+ "papers": "PAPERS.md",
  "unidades": [
   {
    "nombre": "Provisiones y NIIF 9",

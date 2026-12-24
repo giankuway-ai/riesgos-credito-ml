@@ -1,22 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 476" font-family="system-ui,sans-serif">
-<title>32 temas en 3 módulos: 20 del profesor, 6 extra para leer aquí y 6 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 2 y 4; Pricing: 5, 2 y 1; Proyecto: el modelo: 5, 2 y 1</title>
-<rect width="440" height="476" rx="14" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 550" font-family="system-ui,sans-serif">
+<title>32 temas en 3 módulos: 20 del profesor, 6 extra para leer aquí y 6 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 2 y 4; Pricing: 5, 2 y 1; Proyecto: el modelo: 5, 2 y 1. Aparte, 35 papers de 1996 a 2026</title>
+<rect width="440" height="550" rx="14" fill="#0d1117"/>
 <rect x="20" y="20" width="195" height="102" rx="12" fill="#161b22"/><text x="34" y="64" fill="#e6edf3" font-size="36" text-anchor="start" font-weight="700">3</text><text x="34" y="89" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">módulos</text><text x="34" y="109" fill="#a3acb7" font-size="13" text-anchor="start">del curso</text>
 <rect x="225" y="20" width="195" height="102" rx="12" fill="#161b22"/><text x="239" y="64" fill="#e6edf3" font-size="36" text-anchor="start" font-weight="700">32</text><text x="239" y="89" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">temas</text><text x="239" y="109" fill="#a3acb7" font-size="13" text-anchor="start">para estudiar</text>
 <rect x="20" y="132" width="126" height="102" rx="12" fill="#161b22"/><text x="34" y="176" fill="#4ade80" font-size="36" text-anchor="start" font-weight="700">20</text><text x="34" y="201" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">del profesor</text><text x="34" y="221" fill="#a3acb7" font-size="13" text-anchor="start">62 % del total</text>
 <rect x="157" y="132" width="126" height="102" rx="12" fill="#161b22"/><text x="171" y="176" fill="#60a5fa" font-size="36" text-anchor="start" font-weight="700">6</text><text x="171" y="201" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">para leer aquí</text><text x="171" y="221" fill="#a3acb7" font-size="13" text-anchor="start">19 % del total</text>
 <rect x="294" y="132" width="126" height="102" rx="12" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="308" y="176" fill="#e6edf3" font-size="36" text-anchor="start" font-weight="700">6</text><text x="308" y="201" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">con enlace</text><text x="308" y="221" fill="#a3acb7" font-size="13" text-anchor="start">19 % del total</text>
-<text x="20" y="268" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Módulos del curso</text>
-<text x="20" y="296" fill="#e6edf3" font-size="15" text-anchor="start">1. Provisiones y NIIF 9</text><text x="420" y="296" fill="#a3acb7" font-size="14" text-anchor="end">16 temas</text>
-<rect x="21.0" y="305" width="248.0" height="24" rx="4" fill="#4ade80"/><text x="145" y="322.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">10</text>
-<rect x="271.0" y="305" width="48.0" height="24" rx="4" fill="#60a5fa"/><text x="295" y="322.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">2</text>
-<rect x="321.0" y="305" width="98.0" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="370" y="322.0" fill="#e6edf3" font-size="14" text-anchor="middle" font-weight="700">4</text>
-<text x="20" y="358" fill="#e6edf3" font-size="15" text-anchor="start">2. Pricing</text><text x="420" y="358" fill="#a3acb7" font-size="14" text-anchor="end">8 temas</text>
-<rect x="21.0" y="367" width="123.0" height="24" rx="4" fill="#4ade80"/><text x="82.5" y="384.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">5</text>
-<rect x="146.0" y="367" width="48.0" height="24" rx="4" fill="#60a5fa"/><text x="170" y="384.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">2</text>
-<rect x="196.0" y="367" width="23.0" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="207.5" y="384.0" fill="#e6edf3" font-size="14" text-anchor="middle" font-weight="700">1</text>
-<text x="20" y="420" fill="#e6edf3" font-size="15" text-anchor="start">3. Proyecto: el modelo</text><text x="420" y="420" fill="#a3acb7" font-size="14" text-anchor="end">8 temas</text>
-<rect x="21.0" y="429" width="123.0" height="24" rx="4" fill="#4ade80"/><text x="82.5" y="446.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">5</text>
-<rect x="146.0" y="429" width="48.0" height="24" rx="4" fill="#60a5fa"/><text x="170" y="446.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">2</text>
-<rect x="196.0" y="429" width="23.0" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="207.5" y="446.0" fill="#e6edf3" font-size="14" text-anchor="middle" font-weight="700">1</text>
+<rect x="20" y="244" width="400" height="62" rx="12" fill="#161b22"/><text x="34" y="287" fill="#c084fc" font-size="36" text-anchor="start" font-weight="700">35</text><text x="92" y="271" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">papers</text><text x="92" y="291" fill="#a3acb7" font-size="13" text-anchor="start">de 1996 a 2026</text>
+<text x="20" y="342" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Módulos del curso</text>
+<text x="20" y="370" fill="#e6edf3" font-size="15" text-anchor="start">1. Provisiones y NIIF 9</text><text x="420" y="370" fill="#a3acb7" font-size="14" text-anchor="end">16 temas</text>
+<rect x="21.0" y="379" width="248.0" height="24" rx="4" fill="#4ade80"/><text x="145" y="396.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">10</text>
+<rect x="271.0" y="379" width="48.0" height="24" rx="4" fill="#60a5fa"/><text x="295" y="396.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">2</text>
+<rect x="321.0" y="379" width="98.0" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="370" y="396.0" fill="#e6edf3" font-size="14" text-anchor="middle" font-weight="700">4</text>
+<text x="20" y="432" fill="#e6edf3" font-size="15" text-anchor="start">2. Pricing</text><text x="420" y="432" fill="#a3acb7" font-size="14" text-anchor="end">8 temas</text>
+<rect x="21.0" y="441" width="123.0" height="24" rx="4" fill="#4ade80"/><text x="82.5" y="458.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">5</text>
+<rect x="146.0" y="441" width="48.0" height="24" rx="4" fill="#60a5fa"/><text x="170" y="458.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">2</text>
+<rect x="196.0" y="441" width="23.0" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="207.5" y="458.0" fill="#e6edf3" font-size="14" text-anchor="middle" font-weight="700">1</text>
+<text x="20" y="494" fill="#e6edf3" font-size="15" text-anchor="start">3. Proyecto: el modelo</text><text x="420" y="494" fill="#a3acb7" font-size="14" text-anchor="end">8 temas</text>
+<rect x="21.0" y="503" width="123.0" height="24" rx="4" fill="#4ade80"/><text x="82.5" y="520.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">5</text>
+<rect x="146.0" y="503" width="48.0" height="24" rx="4" fill="#60a5fa"/><text x="170" y="520.0" fill="#0d1117" font-size="14" text-anchor="middle" font-weight="700">2</text>
+<rect x="196.0" y="503" width="23.0" height="24" rx="4" fill="#161b22" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="4 3"/><text x="207.5" y="520.0" fill="#e6edf3" font-size="14" text-anchor="middle" font-weight="700">1</text>
 </svg>

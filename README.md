@@ -19,13 +19,14 @@
 <a href="MAS-ALLA.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
-<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 6 extra para leer aquí y 6 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 2 y 4; Pricing: 5, 2 y 1; Proyecto: el modelo: 5, 2 y 1">
+<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 6 extra para leer aquí y 6 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 2 y 4; Pricing: 5, 2 y 1; Proyecto: el modelo: 5, 2 y 1. Aparte, 35 papers de 1996 a 2026">
 </picture>
 </a>
 
 - **Del profesor (20):** lo que enseña el curso. Es lo primero.
 - **Extra, para leer aquí (6):** con explicación o casos resueltos.
 - **Extra, con enlace a su fuente (6):** aquí está la pregunta que responde y dónde estudiarla.
+- **[Papers](PAPERS.md) (35):** cada uno con su enlace y qué aportó. Van aparte: no se suman a los 32 temas.
 
 <details>
 <summary><b>Qué material extra hay en cada módulo</b></summary>
