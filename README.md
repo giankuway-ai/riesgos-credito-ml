@@ -7,7 +7,8 @@
 <p align="center">
 <a href="#módulos"><b>Módulos</b></a> ·
 <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1"><b>Todas las descargas</b></a> ·
-<a href="#la-idea-central"><b>La idea central</b></a>
+<a href="#la-idea-central"><b>La idea central</b></a> ·
+<a href="FUENTES.md"><b>Fuentes</b></a>
 </p>
 
 ## Módulos
@@ -46,6 +47,10 @@ Cada módulo es un solo archivo HTML. Puedes leerlo en línea o descargarlo y ab
 </table>
 
 En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados.
+
+## Fuentes
+
+El material parte de un curso y de lo que este cita: el libro de Bellini (2019), la NIIF 9, el reglamento de la SBS, el marco de Basilea y el artículo de Phillips (2013), entre otros. **[Ver la lista completa con enlaces](FUENTES.md)**; también está al final de cada módulo.
 
 ## Cómo se construyó
 

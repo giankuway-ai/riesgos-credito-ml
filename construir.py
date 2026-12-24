@@ -151,6 +151,7 @@ table.fichas tr{border-color:var(--li);border-radius:12px}
 table.fichas td,table.fichas th{border-top-color:#f0eee7}
 table.fichas tr>:first-child{background:#f5f3ed}
 table.fichas td[data-l]::before{color:var(--v)}}
+.fuentes li{margin:.6em 0;overflow-wrap:anywhere}
 @media print{article,header{box-shadow:none}.arriba{display:none}}
 """
 
@@ -273,11 +274,22 @@ def tarjetas(cuerpo):
     return re.sub(r"<h3([^>]*)>\s*(\d+)\.\s+", r'<h3\1 class="connum"><span class="num">\2</span> ', "".join(sal))
 
 
+def fuentes(mod):
+    """La sección del módulo en FUENTES.md, pasada a HTML. Así la lista se escribe una sola vez."""
+    nombre = {"provisiones": "Provisiones", "pricing": "Pricing", "proyecto": "Proyecto"}[mod]
+    t = H.escape(leer(AQUI, "FUENTES.md").split(f"## {nombre}\n")[1].split("\n## ")[0], quote=False)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
+    items = "".join(f"<li>{x[2:]}</li>" for x in t.strip().splitlines() if x.startswith("- "))
+    return f'<h2 id="fuentes">Fuentes<small>De dónde sale este módulo</small></h2><section><ul class="fuentes">{items}</ul></section>'
+
+
 def armar(mod):
     partes = sorted(glob.glob(os.path.join(AQUI, "contenido", mod, "*.html")))
     if not partes:
         return
-    cuerpo = "\n".join(leer(p) for p in partes)
+    cuerpo = "\n".join(leer(p) for p in partes) + "\n" + fuentes(mod)
     ids = re.findall(r'\sid="([^"]+)"', cuerpo)
     rep = sorted({i for i in ids if ids.count(i) > 1})
     if rep:
