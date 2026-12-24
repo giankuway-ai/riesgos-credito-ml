@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3039" font-family="system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3187" font-family="system-ui,sans-serif">
 <title>Cómo se construyó este repositorio, en siete etapas de diciembre de 2026: qué entró, cómo se procesó, qué salió y qué falta</title>
 <style>.sav{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}.aro{opacity:0}@keyframes sav{0%{stroke-dashoffset:7;opacity:0}1%{opacity:1}7.3%{opacity:1}8.3%,100%{stroke-dashoffset:-100;opacity:0}}@keyframes aro{0%,14.3%,100%{opacity:0}2%,10.3%{opacity:1}}@media (prefers-reduced-motion:no-preference){.sav{animation:sav 18s linear infinite}.aro{animation:aro 18s linear infinite}}</style>
-<rect width="440" height="3039" rx="14" fill="#0d1117"/>
+<rect width="440" height="3187" rx="14" fill="#0d1117"/>
 <path d="M26,126V2375" stroke="#30363d" stroke-width="5"/>
 <path d="M26,2918H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <path d="M26,2992H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
-<path d="M26,2839V2992" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
+<path d="M26,3066H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
+<path d="M26,3140H56" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
+<path d="M26,2839V3140" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <text x="16.0" y="40" fill="#e6edf3" font-size="23" font-weight="700" text-anchor="start">Siete etapas, del curso</text>
 <text x="16.0" y="68" fill="#e6edf3" font-size="23" font-weight="700" text-anchor="start">a este repositorio</text>
 <text x="16.0" y="94" fill="#a3acb7" font-size="15" text-anchor="start">Diciembre de 2026</text>
@@ -155,7 +157,7 @@
 <text x="50.0" y="2668" fill="#f87171" font-size="30" font-weight="700" text-anchor="middle">12</text>
 <text x="80.0" y="2652" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="start">temas para seguir</text>
 <text x="408.0" y="2652" fill="#f87171" font-size="13" font-weight="700" text-anchor="end">Para explorar</text>
-<text x="80.0" y="2674" fill="#a3acb7" font-size="14" text-anchor="start">Con mapa y una lectura gratuita</text>
+<text x="80.0" y="2674" fill="#a3acb7" font-size="14" text-anchor="start">Con mapa, lecturas y 35 papers</text>
 <rect x="22" y="2697" width="396" height="62" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.8"/>
 <text x="50.0" y="2738" fill="#f87171" font-size="30" font-weight="700" text-anchor="middle">6</text>
 <text x="80.0" y="2722" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="start">temas extra</text>
@@ -168,9 +170,15 @@
 <text x="80.0" y="2814" fill="#a3acb7" font-size="14" text-anchor="start">Cómo leer y cómo se construyó</text>
 <text x="56.0" y="2873" fill="#f472b6" font-size="15.5" font-weight="700" text-anchor="start">Falta: todavía sin hacer</text>
 <rect x="56" y="2887" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="2913" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Contrastar Proyecto</text>
-<text x="70.0" y="2935" fill="#a3acb7" font-size="15" text-anchor="start">Línea por línea, con sus lecturas</text>
+<text x="70.0" y="2913" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Videos</text>
+<text x="70.0" y="2935" fill="#a3acb7" font-size="15" text-anchor="start">Cada módulo, en YouTube</text>
 <rect x="56" y="2961" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="2987" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Nueva norma SBS</text>
-<text x="70.0" y="3009" fill="#a3acb7" font-size="15" text-anchor="start">Revisar las clases cuando se apruebe</text>
+<text x="70.0" y="2987" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Clips cortos</text>
+<text x="70.0" y="3009" fill="#a3acb7" font-size="15" text-anchor="start">Una idea por video, para TikTok</text>
+<rect x="56" y="3035" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="3061" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Sistema de estudio</text>
+<text x="70.0" y="3083" fill="#a3acb7" font-size="15" text-anchor="start">Todo el material para practicar</text>
+<rect x="56" y="3109" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="3135" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Más temas</text>
+<text x="70.0" y="3157" fill="#a3acb7" font-size="15" text-anchor="start">Los otros seis del mapa</text>
 </svg>

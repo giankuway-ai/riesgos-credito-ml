@@ -37,14 +37,15 @@ ETAPAS = [
     (6, 'Armar', '21 al 24 dic', '#22d3ee', [2, 3, 5], 'Armar y comprobar', 'Unir todo y probarlo', 'en PC y celular', 'Python', '3 módulos en HTML', 'En línea o para', 'descargar'),
     (7, 'Guiar', '24 dic', '#a3e635', [5, 6], 'Guiar', 'Contar los temas y', 'explicar los símbolos', 'Claude y Python', 'Guías y conteo', 'Cómo leer y cuánto', 'hay para estudiar')]
 # lo que ya se puede abrir: color, para qué, cantidad, qué es, dos líneas
+N_PAPERS = len(re.findall(r'(?m)^\| \d{4} \|', (Path(__file__).resolve().parents[1] / 'PAPERS.md').read_text(encoding='utf-8')))
 HOY = [('#2dd4bf', 'Para ver', N_ANIM, 'animaciones', 'En la portada y', 'en cada módulo'),
        ('#22d3ee', 'Para leer o descargar', 3, 'módulos en HTML', f'{N_CLASES} clases y', f'{N_PREG} preguntas'),
        ('#60a5fa', 'Para consultar', N_FUENTES, 'fuentes', 'Libros, normas y', 'guías, con enlace'),
-       ('#f87171', 'Para explorar', N_TEMAS, 'temas para seguir', 'Con mapa y una', 'lectura gratuita'),
+       ('#f87171', 'Para explorar', N_TEMAS, 'temas para seguir', 'Con mapa, lecturas', f'y {N_PAPERS} papers'),
        ('#f87171', 'Para estudiar más', N_AQUI, 'temas extra', 'Con código y', 'ejercicios resueltos'),
        ('#a3e635', 'Para ubicarte', 2, 'guías', 'Cómo leer y cómo', 'se construyó')]
-PROXIMOS = [('Contrastar Proyecto', 'Línea por línea, con', 'sus lecturas'),
-            ('Nueva norma SBS', 'Revisar las clases', 'cuando se apruebe')]
+PROXIMOS = [('Videos', 'Cada módulo,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'),
+            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Más temas', 'Los otros seis', 'del mapa')]
 CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 E = {x[0]: x for x in ETAPAS}
 

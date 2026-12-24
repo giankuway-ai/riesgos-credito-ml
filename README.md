@@ -120,7 +120,7 @@ El material parte de un curso y de lo que este cita: el libro de Bellini (2019),
 <a href="guias/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir, 6 de ellos desarrollados, y 2 guías. Al final, lo que falta">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas: ordenar, escribir, contrastar, animar, mapear, armar y guiar. Entran diapositivas, cuadernos, hojas de cálculo, normas, un libro y lecturas. Hoy hay 8 animaciones, 3 módulos con 20 clases, 22 fuentes, 12 temas para seguir, 6 de ellos desarrollados, 35 papers y 2 guías. Al final, los próximos pasos: videos, clips cortos, un sistema de estudio y más temas">
 </picture>
 </a>
 
