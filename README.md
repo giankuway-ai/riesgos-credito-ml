@@ -18,12 +18,24 @@
 <a href="MAS-ALLA.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
-<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 0 extra para leer aquí y 12 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 0 y 6; Pricing: 5, 0 y 3; Proyecto: el modelo: 5, 0 y 3">
+<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 1 extra para leer aquí y 11 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 1 y 5; Pricing: 5, 0 y 3; Proyecto: el modelo: 5, 0 y 3">
 </picture>
 </a>
 
 - **Del profesor (20):** lo que enseña el curso. Es lo primero.
-- **Extra, con enlace a su fuente (12):** aquí está la pregunta que responde y dónde estudiarla.
+- **Extra, para leer aquí (1):** con explicación o casos resueltos.
+- **Extra, con enlace a su fuente (11):** aquí está la pregunta que responde y dónde estudiarla.
+
+<details>
+<summary><b>Qué material extra hay en cada módulo</b></summary>
+
+| Módulo | Material extra para leer aquí |
+|---|---|
+| 1. Provisiones y NIIF 9 | [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html) |
+| 2. Pricing | todavía nada |
+| 3. Proyecto: el modelo | todavía nada |
+
+</details>
 <!-- /inventario -->
 
 Cada clase cuenta como un tema del profesor.
@@ -72,7 +84,9 @@ En las animaciones de los módulos cada color significa lo mismo: 🟠 probabili
 <img src="assets/mapa.svg" width="100%" alt="Mapa con las 20 clases del curso y 12 temas para seguir: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
 </picture></a>
 
-**Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir. «← 1e» dice de qué clase sale.
+**Ya puedes leer aquí:** [Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html), sobre cuándo cae cada cliente, con código en Python y ejercicios resueltos.
+
+**Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir: relleno, si ya se puede leer aquí; vacío, si lleva a su lectura. «← 1e» dice de qué clase sale.
 
 Son 12 temas que siguen al curso, la clase de la que sale cada uno y una lectura gratuita para empezar. **[Ver la lista con enlaces](MAS-ALLA.md)**; también está al final de cada módulo.
 
@@ -96,6 +110,7 @@ El material parte de un curso y de lo que este cita: el libro de Bellini (2019),
 | Carpeta | Qué tiene |
 |---|---|
 | [`contenido/`](contenido) | una página por módulo, con sus clases: [Provisiones](contenido/provisiones/README.md), [Pricing](contenido/pricing/README.md) y [Proyecto](contenido/proyecto/README.md) |
+| [`mas-alla/`](mas-alla) | los temas extra, en HTML, y su código en Python |
 | [`guias/`](guias) | [cómo leer](guias/como-leer.md) este repositorio y [cómo se construyó](guias/como-se-construyo.md) |
 | [`assets/`](assets) | los gráficos y las animaciones |
 | [`scripts/`](scripts/README.md) | los programas que arman el material |

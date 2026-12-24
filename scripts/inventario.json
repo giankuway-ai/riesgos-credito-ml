@@ -83,8 +83,8 @@
     },
     {
      "tema": "Supervivencia",
-     "estado": "enlace",
-     "enlace": "https://lifelines.readthedocs.io/en/latest/Survival%20Analysis%20intro.html",
+     "estado": "aqui",
+     "enlace": "mas-alla/supervivencia.html",
      "rama": "Cuándo cae",
      "pregunta": "¿Cuándo cae cada cliente, según sus características, si muchos aún no han caído?",
      "fuentes": [
@@ -164,6 +164,12 @@
      ],
      "corto": "Riesgo|climático"
     }
+   ],
+   "material": [
+    [
+     "Supervivencia",
+     "https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html"
+    ]
    ]
   },
   {

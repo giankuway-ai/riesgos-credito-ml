@@ -1,13 +1,13 @@
 # Más allá del curso
 
-El curso llega hasta calcular una provisión, fijar una tasa y calibrar un modelo de admisión. De ahí salen **12 temas** para seguir. Cada uno parte de una clase de este material y tiene una lectura gratuita para empezar.
+El curso llega hasta calcular una provisión, fijar una tasa y calibrar un modelo de admisión. De ahí salen **12 temas** para seguir. Cada uno parte de una clase de este material y tiene una lectura gratuita para empezar. **[Supervivencia](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html)** ya está desarrollado aquí, con código en Python y ejercicios resueltos.
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
 <img src="assets/mapa.svg" width="100%" alt="Mapa con las 20 clases del curso y 12 temas para seguir: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
 </picture>
 
-**Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir. «← 1e» dice de qué clase sale.
+**Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir: relleno, si ya se puede leer aquí; vacío, si lleva a su lectura. «← 1e» dice de qué clase sale.
 
 La selección es una propuesta de este repositorio, no del curso ni de los libros.
 
@@ -21,7 +21,7 @@ La selección es una propuesta de este repositorio, no del curso ni de los libro
 
 | Tema | Qué responde | Sale de | Empieza por (gratis) | Para profundizar |
 |---|---|---|---|---|
-| **Supervivencia** | ¿Cuándo cae cada cliente, según sus características, si muchos aún no han caído? | [clase 5](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5) | [Introducción de lifelines](https://lifelines.readthedocs.io/en/latest/Survival%20Analysis%20intro.html) (Python) | Bellini, 3.4, p. 112 |
+| **Supervivencia** | ¿Cuándo cae cada cliente, según sus características, si muchos aún no han caído? | [clase 5](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5) | **[Leer aquí](https://giankuway-ai.github.io/riesgos-credito-ml/mas-alla/supervivencia.html)** · [Introducción de lifelines](https://lifelines.readthedocs.io/en/latest/Survival%20Analysis%20intro.html) (Python) | Bellini, 3.4, p. 112 |
 | **Riesgos en competencia** | ¿Y si el cliente puede caer o cancelar, y una cosa impide la otra? | [clases 5](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5) [y 8](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c8) | [Guía de Therneau y otros](https://cran.r-project.org/web/packages/survival/vignettes/compete.pdf) (R) | Bellini, 5.4, p. 231 |
 | **Regresión para la LGD** | ¿Cómo modelo una pérdida entre 0 y 1 que se amontona en los extremos? | [clase 7](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c7) | [Regresión beta en R](https://cran.r-project.org/web/packages/betareg/vignettes/betareg.html) | Bellini, 4.4, p. 182 (Tobit, beta y mixturas) |
 | **Carteras con pocos defaults** | ¿Qué PD pongo si casi nadie ha caído? | [clase 4](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c4) | [Pluto y Tasche](https://arxiv.org/abs/cond-mat/0411699) | Bellini, 2.5, p. 66 |
@@ -48,4 +48,4 @@ La selección es una propuesta de este repositorio, no del curso ni de los libro
 
 - **Bellini** es *IFRS 9 and CECL Credit Risk Modelling and Validation* (2019), el libro base de Provisiones. Es de pago; las páginas son las impresas. La ficha está en [Fuentes](FUENTES.md).
 - Las lecturas gratuitas están en inglés. Se comprobó que abren el 24 de diciembre de 2026.
-- Esta página dice por dónde seguir; no desarrolla los temas.
+- Los temas con «Leer aquí» están desarrollados en este repositorio, con datos simulados. En los demás, esta página solo dice por dónde seguir.

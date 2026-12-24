@@ -12,6 +12,7 @@ Qué significa cada nombre, color, sigla y letra.
 | **Clase** | la explicación completa de una clase, con ejemplos y preguntas | se basa en su material |
 | **Precisiones** | lo que se corrigió o se aclaró al revisar cada clase | no |
 | [**Más allá del curso**](../MAS-ALLA.md) | temas para seguir, con una lectura para empezar | no |
+| **Tema extra** | uno de esos temas, desarrollado aquí con código y ejercicios | no |
 | [**Fuentes**](../FUENTES.md) | los libros, normas y guías, con su enlace | las que cita y otras añadidas |
 
 ## Temas
@@ -21,7 +22,7 @@ En [Cuánto hay para estudiar](../README.md#cuánto-hay-para-estudiar), cada cla
 | En el gráfico | Qué significa |
 |---|---|
 | verde | lo enseña el profesor |
-| azul | extra, para leer aquí; todavía no hay ninguno |
+| azul | extra, para leer aquí |
 | punteado | extra, con enlace a su lectura |
 
 En el [mapa](../MAS-ALLA.md):
@@ -29,6 +30,7 @@ En el [mapa](../MAS-ALLA.md):
 | Marca | Qué significa |
 |---|---|
 | placa **1e** | una clase del curso: módulo 1, quinta clase |
+| círculo relleno | un tema para seguir que ya se puede leer aquí |
 | círculo vacío | un tema para seguir, con enlace a su lectura |
 | **← 1e** | la clase de la que sale ese grupo de temas |
 

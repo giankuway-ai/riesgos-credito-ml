@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arma un HTML autocontenido por módulo con los fragmentos de contenido/<módulo>/trabajo/*.html (en orden).
 
-Uso: python3 scripts/construir.py [provisiones|pricing|proyecto]
+Uso: python3 scripts/construir.py [provisiones|pricing|proyecto|supervivencia]
 Reutiliza estilos y KaTeX de ../../estadistica-no-parametrica/html.
 """
 import base64, glob, json, os, re, subprocess, sys
@@ -12,6 +12,12 @@ BASE = os.path.join(AQUI, "../../estadistica-no-parametrica/html")
 leer = lambda *p: open(os.path.join(*p), encoding="utf8").read()
 MODULOS = {"provisiones": "Provisiones y NIIF 9", "pricing": "Pricing de créditos",
            "proyecto": "Proyecto: construcción del modelo"}
+EXTRAS = {"supervivencia": "Supervivencia: cuándo cae cada cliente"}
+EXTRA_PY = """
+pre.salida::before{content:"lo que imprime"}
+main details.codigo-py>:not(summary){margin:0}main details.codigo-py pre{border:0;border-radius:0}
+main details.codigo-py{margin:14px 0 0}main details.codigo-py+pre.salida{margin-top:8px}
+"""
 EXTRA = """
 nav.toc a.sub{display:none}nav.toc a.sub.ver{display:block}
 nav.toc a.clase{font-weight:600}nav.toc a.clase::before{content:"▸ ";font-size:.8em}nav.toc a.clase.abierta::before{content:"▾ "}
@@ -315,14 +321,32 @@ def armar(mod):
     if rep:
         print(f"  AVISO {mod}: id repetidos {rep}")
     estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA + TEMA
-    titulo = MODULOS[mod]
-    enlaces, cuerpo = indice(mapa(mod) + "\n" + diagramas(tablas(cuerpo)))
+    escribir(f"{mod}.html", MODULOS[mod], "material teórico", mapa(mod) + "\n" + diagramas(tablas(cuerpo)), estilo)
+    print(f"{mod}.html", len(partes), "fragmentos")
+
+
+def extra(tema):
+    """Un tema extra: el texto de mas-alla/trabajo/TEMA.html con el código y las cifras de TEMA.json, que escribe salidas.py."""
+    datos = json.loads(leer(AQUI, "mas-alla/trabajo", tema + ".json"))
+    def bloque(m):
+        b = datos["bloques"][m.group(1)]
+        sale = f'<pre class="salida">{H.escape(b["salida"], quote=False)}</pre>' if b["salida"] else ""
+        return f'<details class="codigo-py"><summary>Ver el código</summary><pre class="codigo">{H.escape(b["codigo"], quote=False)}</pre></details>{sale}'
+    cuerpo = re.sub(r"<!-- py:(\w+) -->", bloque, leer(AQUI, "mas-alla/trabajo", tema + ".html"))
+    cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: datos["valores"][m.group(1)], cuerpo)
+    estilo = leer(BASE, "clase1.tpl.html").split("<style>")[2].split("</style>")[0] + EXTRA + TEMA + EXTRA_PY
+    escribir(f"mas-alla/{tema}.html", EXTRAS[tema], "material extra", diagramas(tablas(cuerpo)), estilo)
+    print(f"mas-alla/{tema}.html")
+
+
+def escribir(archivo, titulo, chip, cuerpo, estilo):
+    enlaces, cuerpo = indice(cuerpo)
     cuerpo = tarjetas(cuerpo)
     html = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title><style>{katex_css()}</style><style>{estilo}</style></head>
 <body><div class="pagina"><nav class="toc" id="toc"><input type="checkbox" id="ver-toc"><label for="ver-toc">{titulo}</label>{enlaces}</nav><main>
-<header><p class="chip">ML Riesgo de Crédito · material teórico</p><h1>{titulo}</h1></header>
+<header><p class="chip">ML Riesgo de Crédito · {chip}</p><h1>{titulo}</h1></header>
 {cuerpo}
 </main></div><a class="arriba" href="#toc" aria-label="Volver arriba">↑</a>
 <script>
@@ -339,12 +363,10 @@ if(lista.length<3)return;var b=document.createElement("button");b.className="tod
 </script></body></html>"""
     p = subprocess.run(["node", os.path.join(BASE, "prerender.js")], input=html, capture_output=True, text=True, encoding="utf8")
     if p.returncode:
-        sys.exit(f"{mod}: fórmula con error\n{p.stderr[-1500:]}")
+        sys.exit(f"{archivo}: fórmula con error\n{p.stderr[-1500:]}")
     html = p.stdout
-    destino = os.path.join(AQUI, f"{mod}.html")
-    open(destino, "w", encoding="utf8").write(html)
-    print(destino, len(html) // 1024, "KB,", len(partes), "fragmentos")
+    open(os.path.join(AQUI, archivo), "w", encoding="utf8").write(html)
 
 
-for m in (sys.argv[1:] or MODULOS):
-    armar(m)
+for m in (sys.argv[1:] or [*MODULOS, *EXTRAS]):
+    (extra if m in EXTRAS else armar)(m)

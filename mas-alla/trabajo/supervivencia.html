@@ -1,0 +1,152 @@
+<h2 id="hoja">Antes de empezar</h2>
+<h3 id="h-que">Qué vas a poder hacer</h3>
+<p>En la <a href="../provisiones.html#c5">clase 5 de Provisiones</a> calculaste la PD de vida contando: cortas la cartera en buckets y todos los clientes de un bucket comparten la misma curva. Este tema responde dos preguntas que ahí quedan abiertas:</p>
+<ul>
+<li><b>¿Qué hago con los créditos que siguen vivos?</b> Todavía no han caído, pero podrían caer mañana.</li>
+<li><b>¿Cómo obtengo una curva para cada cliente</b>, según sus características, y no una por bucket?</li>
+</ul>
+<div class="caja ojo"><b class="t">Material extra</b><p>No lo enseña el curso. La cartera de los ejemplos es <b>simulada</b>, no de un banco. Así conocemos la respuesta verdadera y podemos ver si cada método acierta. No demuestra cómo le iría con una cartera real.</p></div>
+
+<h3 id="h-hoja">Hoja resumen</h3>
+<div class="scroll"><table>
+<tr><th>Idea</th><th>En una línea</th></tr>
+<tr><td><a href="#s-censura">Censura</a></td><td>De un crédito vivo sabes que duró <b>al menos</b> hasta hoy. Es información: ni se bota ni se cuenta como bueno.</td></tr>
+<tr><td><a href="#s-km">Kaplan-Meier</a></td><td>La tabla de hazard y supervivencia de la clase 5, usando a cada crédito mientras está a la vista.</td></tr>
+<tr><td><a href="#s-logit">Hazard con logística</a></td><td>El scorecard de la clase 4, con una fila por crédito y mes.</td></tr>
+<tr><td><a href="#s-cox">Cox</a></td><td>Cada variable multiplica el hazard; la forma en el tiempo no hace falta suponerla.</td></tr>
+<tr><td><a href="#s-ecl">PD y ECL por cliente</a></td><td>$PD^{marg}_t=S_{t-1}\,h_t$, ahora con el $h_t$ de cada uno.</td></tr>
+</table></div>
+<p><b>Para ejecutar el código:</b> <a href="https://github.com/giankuway-ai/riesgos-credito-ml/blob/main/mas-alla/supervivencia.py">supervivencia.py</a> lo tiene completo, en el mismo orden. Usa numpy, pandas, statsmodels y lifelines.</p>
+
+<h2 id="contar">Contar bien<small>Qué hacer con los créditos que todavía no caen</small></h2>
+<h3 id="s-censura">1. Censura: lo que no terminaste de ver</h3>
+<p>Diez créditos, observados hasta el mes 8. Cuatro cayeron. Los otros seis dejaron de verse sin caer: cancelaron, o llegó la fecha de hoy.</p>
+{{fig_diez}}
+<p>Un crédito <b>censurado</b> es ese segundo caso. Del crédito 2 no sabes si iba a caer en el mes 9, pero sí que <b>sobrevivió 3 meses</b>. ¿Qué PD a 8 meses tiene esta cartera? Hay dos respuestas fáciles, y las dos están mal:</p>
+<ul>
+<li><b>Contarlos como buenos:</b> $4/10=40\%$. Supone que ninguno de los que dejaste de ver habría caído. <b>Se queda corta.</b></li>
+<li><b>Botarlos:</b> quedan los 4 que cayeron y los 3 que llegaron al mes 8, $4/7=57\%$. Botas a créditos que sobrevivieron varios meses, y a ninguno de los que cayeron. <b>Se pasa.</b></li>
+</ul>
+
+<h3 id="s-km">2. Kaplan-Meier: cada crédito cuenta mientras se ve</h3>
+<p>La idea es de la clase 5: en vez de calcular la PD de golpe, calcula el hazard de cada mes, solo entre los que <b>llegaron vivos y a la vista</b> a ese mes.</p>
+<div class="formula">$$\hat h_t=\frac{d_t}{n_t}\qquad\hat S_t=\prod_{k\le t}\left(1-\frac{d_k}{n_k}\right)$$</div>
+<p>$d_t$: créditos que caen en el mes $t$. $n_t$: créditos <b>en riesgo</b>, los que siguen vivos y a la vista al llegar al mes $t$. El crédito 2 está en $n_1$, $n_2$ y $n_3$, y después sale sin contar como caída.</p>
+<div class="ejemplo"><b class="t">A mano, con los diez créditos</b>
+<div class="scroll"><table>
+<tr><th class="n">Mes</th><th class="n">En riesgo</th><th class="n">Caen</th><th class="n">Hazard</th><th class="n">$S_t$</th></tr>
+<tr><td class="n">2</td><td class="n">10</td><td class="n">1</td><td class="n">1/10</td><td class="n">0.9000</td></tr>
+<tr><td class="n">4</td><td class="n">8</td><td class="n">1</td><td class="n">1/8</td><td class="n">0.9000 × 7/8 = 0.7875</td></tr>
+<tr><td class="n">5</td><td class="n">6</td><td class="n">1</td><td class="n">1/6</td><td class="n">0.7875 × 5/6 = 0.6562</td></tr>
+<tr><td class="n">7</td><td class="n">4</td><td class="n">1</td><td class="n">1/4</td><td class="n">0.6562 × 3/4 = 0.4922</td></tr>
+</table></div>
+<p>PD a 8 meses: $1-0.4922=50.8\%$, entre el 40% y el 57% de las respuestas fáciles. En los meses sin caídas, $S_t$ no cambia.</p></div>
+<p>Si un crédito cae y otro se censura en el mismo mes, como en el mes 4, la convención es que ambos estaban en riesgo.</p>
+<!-- py:km -->
+
+<h3 id="s-c5">3. Comprobación: es la tabla de la clase 5</h3>
+<p>En la clase 5, de cada 100 clientes de B12 caían 12.52 el primer mes y cancelaban 0.90. Los cancelados salían de los vivos sin contar como caída: ya los tratabas como <b>censurados</b>. Con los mismos números, Kaplan-Meier da la misma tabla:</p>
+<!-- py:clase5 -->
+<p>Las tres supervivencias, 0.8748, 0.7823 y 0.7134, son las de la clase. No hay fórmula nueva: lo nuevo es usarla con créditos observados distinto tiempo.</p>
+
+<h3 id="s-datos">4. Una cartera donde sabemos la verdad</h3>
+<p>Son {{n}} créditos a 36 meses, desembolsados en momentos distintos: unos llevan 1 mes y otros 36. El riesgo mensual sube hasta el mes 12 y luego baja, y depende de tres variables. También se puede cancelar, con 1.2% de probabilidad cada mes.</p>
+<!-- py:datos -->
+<p>Se vieron {{vistos}} defaults; el {{censura}} de los créditos está censurado. Es lo normal en una cartera viva. Ahora, la PD a 24 meses de cuatro maneras:</p>
+<!-- py:ingenuos -->
+{{fig_curvas}}
+<p>Contar a los vivos como buenos da {{todos}}; botar los que no llegaron, {{cerr}}. La verdad es {{real}} y Kaplan-Meier dice {{km}}. En una provisión, el primer error guarda de menos y el segundo, de más.</p>
+
+<h2 id="cliente">Una curva por cliente<small>De contar a modelar</small></h2>
+<h3 id="s-largo">5. Cambiar la forma de la tabla</h3>
+<p>Kaplan-Meier da una curva para un grupo. Para tener una por cliente, modelamos el hazard. El truco es repetir cada crédito <b>una vez por cada mes en que estuvo a la vista</b>, con una marca que dice si cayó <b>ese mes</b>.</p>
+<!-- py:persona_mes -->
+<p>El crédito 1 cayó en el mes 4: aporta tres filas con 0 y una con 1. Un crédito censurado en el mes 14 aportaría 14 filas con 0, y nada sobre el mes 15. Así entra la censura en el modelo, sin ningún ajuste especial.</p>
+<p>Se deja aparte el 30% de los créditos para la prueba. Se separa por <b>crédito</b>, no por fila: si no, un mismo crédito estaría en los dos lados.</p>
+
+<h3 id="s-logit">6. Regresión logística sobre esa tabla</h3>
+<p>Es la herramienta de la <a href="../provisiones.html#c4">clase 4</a>, pero lo que predice es el hazard:</p>
+<div class="formula">$$\ln\frac{h_{it}}{1-h_{it}}=\alpha_{t}+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}$$</div>
+<p>$h_{it}$: probabilidad de que el crédito $i$ caiga en el mes $t$ si llegó vivo. $\alpha_t$: nivel de riesgo según la antigüedad; aquí, uno por trimestre. $\beta_j$: efecto de cada variable.</p>
+<!-- py:logistica -->
+<ul>
+<li><b>Atraso previo:</b> multiplica por {{or_atraso}} los odds de caer en cada mes.</li>
+<li><b>Cuota entre ingreso:</b> su odds ratio es enorme porque «subir 1» sería pasar de 0% a 100% del ingreso. Léelo por cada 10 puntos: $e^{ {{b_cuota}}\times 0.10}={{or_10}}$.</li>
+</ul>
+<div class="caja"><b class="t">¿Por qué {{b_cuota}} si la verdad es 4.0?</b><p>Por el azar de esta muestra: está a {{lejos}} errores estándar. Al repetir la simulación con 20 semillas distintas, los promedios fueron 4.1, 1.0 y 0.5, casi los verdaderos. El método no está sesgado, pero <b>una sola muestra nunca da el valor exacto</b>. Con una cartera real solo tienes una.</p></div>
+
+<h3 id="s-cox">7. El modelo de Cox</h3>
+<p>Es el modelo de supervivencia más citado, y el que usa Bellini. Dice que cada cliente tiene la misma forma de riesgo en el tiempo, multiplicada por un número propio:</p>
+<div class="formula">$$h_i(t)=h_0(t)\,e^{\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}}$$</div>
+<p>$h_0(t)$ es el <b>hazard base</b>, el de un cliente con las variables en cero. Lo ingenioso es que los $\beta$ se estiman <b>sin conocer</b> $h_0(t)$. En cada mes con una caída, el modelo pregunta: de todos los que podían caer, ¿por qué cayó justo este? La probabilidad de que fuera él es</p>
+<div class="formula">$$\frac{h_0(t)\,e^{\beta x_i}}{\sum_{j\,\text{en riesgo}}h_0(t)\,e^{\beta x_j}}=\frac{e^{\beta x_i}}{\sum_{j\,\text{en riesgo}}e^{\beta x_j}}$$</div>
+<p>y $h_0(t)$ se cancela. Los $\beta$ son los que hacen más probables las caídas que ocurrieron. Eso es la <b>verosimilitud parcial</b>.</p>
+<!-- py:cox -->
+<p>Los coeficientes son casi los de la logística. No es casualidad: con hazards mensuales pequeños, $h/(1-h)\approx h$, y los dos modelos dicen casi lo mismo. <code class="i">exp(coef)</code> es el <b>hazard ratio</b>.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Logística por mes</th><th>Cox</th></tr>
+<tr><td>Cuándo conviene</td><td>Datos mensuales, plazos cortos, equipo que ya usa scorecards</td><td>Interesa sobre todo el efecto de las variables</td></tr>
+<tr><td>Forma en el tiempo</td><td>La eliges tú: trimestres, curva suave</td><td>No hay que suponerla; se estima después</td></tr>
+<tr><td>Costo</td><td>La tabla crece: de {{entrena}} créditos a {{filas}} filas</td><td>Una fila por crédito, si las variables no cambian</td></tr>
+<tr><td>Variables que cambian (mora, desempleo)</td><td>Se agregan como otra columna del mes</td><td>Se puede, con tramos de inicio y fin</td></tr>
+</table></div>
+
+<h3 id="s-ph">8. El supuesto que hay que revisar</h3>
+<p>Cox supone <b>hazards proporcionales</b>: si el atraso multiplica el riesgo por 2.5 en el mes 1, lo hace también en el mes 30. En la práctica puede fallar: un dato tomado al desembolso suele informar menos con los años.</p>
+<!-- py:proporcional -->
+<p>Con p-values altos no hay señal de que el supuesto falle. Aquí era de esperar: la cartera se simuló con efectos constantes. Con muestras muy grandes, esta prueba marca como significativas diferencias sin importancia; mira también <b>cuánto</b> cambia el efecto. Si cambia de verdad, deja que dependa del tiempo: en la logística basta agregar la variable multiplicada por la antigüedad.</p>
+
+<h2 id="usar">Usarlo<small>De la curva a la provisión</small></h2>
+<h3 id="s-curvas">9. La curva de dos clientes</h3>
+<p><b>A</b> destina 22% de su ingreso a la cuota, sin atrasos y con historial. <b>B</b> destina 42%, tuvo atrasos y es nuevo. El modelo da su hazard mes a mes, y desde ahí todo es la clase 5:</p>
+<!-- py:curvas -->
+{{fig_marginal}}
+<p>La marginal de B sube al inicio y después cae rápido por dos razones: el hazard baja desde el mes 12 y, sobre todo, quedan pocos por caer. Lo segundo es el efecto de $S_{t-1}$ que viste con el bucket B12.</p>
+
+<h3 id="s-ecl">10. La provisión de cada uno</h3>
+<p>Un crédito de S/ 10 000 a 36 meses, con tasa de 2% mensual y cuota de S/ {{cuota}}. La LGD es 45%, un valor supuesto.</p>
+<div class="formula">$$ECL=\sum_{t}\frac{PD^{marg}_t\cdot LGD\cdot EAD_t}{(1+i)^t}$$</div>
+<!-- py:ecl -->
+<p>$EAD_t$ es aquí el saldo al empezar el mes $t$, sin intereses atrasados ni prepago: es más simple que el cálculo de la <a href="../provisiones.html#c9">clase 9</a>. Pasar de stage 1 a stage 2 multiplica la provisión de A por {{rA}} y la de B por {{rB}}. La de B crece menos porque gran parte de su riesgo ya está en los primeros 12 meses.</p>
+<div class="caja ojo"><b class="t">Falta la economía</b><p>Esta curva es un promedio de la historia. Para NIIF 9 hay que ajustarla a los escenarios, como en la <a href="../provisiones.html#c6">clase 6</a>.</p></div>
+
+<h3 id="s-validar">11. ¿Acierta con créditos que no vio?</h3>
+<p>Son las dos preguntas de la clase 4, adaptadas a la censura:</p>
+<ul>
+<li><b>¿Ordena bien?</b> La <b>C de Harrell</b> mira pares de créditos en los que se sabe cuál cayó antes, y cuenta en cuántos el modelo le daba más riesgo a ese. 0.5 es adivinar y 1 es perfecto. Se lee como un AUC.</li>
+<li><b>¿Acierta el nivel?</b> Se compara la PD del modelo con lo observado, grupo por grupo. Lo observado se calcula con <b>Kaplan-Meier</b>, no con la proporción simple, por lo que viste en la sección 4.</li>
+</ul>
+<!-- py:validar -->
+<p>Una C de {{c}} es modesta: con tres variables, mucho de lo que pasa es azar. El orden de los grupos es correcto, pero el modelo se queda por debajo de lo observado en los cinco. Como aquí conocemos la verdad, podemos separar las causas: está algo por debajo de la verdad, y además en esta muestra de prueba cayeron más créditos de lo esperado. Con datos reales no verías la última columna. Una diferencia así, siempre del mismo lado, te haría revisar la calibración.</p>
+
+<h2 id="cuidado">Cuándo falla</h2>
+<h3 id="s-compiten">12. Cancelar no es solo dejar de ver</h3>
+<p>Kaplan-Meier responde: ¿cuántos caerían <b>si nadie cancelara</b>? Pero quien cancela ya no puede caer.</p>
+<!-- py:competencia -->
+<p>Los dos números son correctos y responden preguntas distintas. {{pura}} es la curva de default puro, la de la clase 5; {{llega}} es la parte de los créditos que termina cayendo. Si usas la primera, el prepago se descuenta aparte en el ECL, como en la <a href="../provisiones.html#c9">clase 9</a>. Si usas la segunda y además lo descuentas aparte, lo cuentas dos veces. El tema siguiente es <b>riesgos en competencia</b>.</p>
+<h3 id="s-limites">13. Otros límites</h3>
+<ul>
+<li><b>Censura que informa.</b> El método supone que quien deja de verse tenía el mismo riesgo que quien se queda, a igualdad de variables. Si cancelan sobre todo los buenos, los que quedan son peores y la curva exagera. Si se venden los créditos malos antes de que caigan, se queda corta.</li>
+<li><b>No hay curva más allá de lo observado.</b> Con 36 meses de historia no sabes el hazard del mes 48. Para un crédito a 60 meses hace falta un supuesto, y hay que declararlo.</li>
+<li><b>Al final hay pocos créditos.</b> En los últimos meses quedan pocos en riesgo, y cada caída mueve mucho la curva.</li>
+<li><b>Fechas mezcladas.</b> La antigüedad no es la fecha. Si hubo una crisis, afecta a cada cosecha en un mes distinto de su vida.</li>
+</ul>
+
+<h2 id="ejercicios">Ejercicios<small>Inténtalos antes de abrir la solución</small></h2>
+<h3 id="e-lista">Con solución</h3>
+<details class="ejemplo"><summary>1. Cinco créditos: caen en los meses 1 y 3; se censuran en los meses 2, 3 y 5. ¿PD a 3 meses?</summary><p>Mes 1: 5 en riesgo, cae 1, $S=0.8$. Mes 2: nadie cae. Mes 3: quedan 3 en riesgo (el que cae, el que se censura ese mes y el del mes 5), cae 1: $S=0.8\times 2/3=0.533$. La PD es <b>46.7%</b>. Contar a los censurados como buenos daría $2/5=40\%$.</p></details>
+<details class="ejemplo"><summary>2. El hazard es 1% todos los meses. ¿La PD a 12 meses es 12%?</summary><p>No: $1-0.99^{12}=11.36\%$. Cada mes cae el 1% de los que <b>quedan</b>, no de los iniciales.</p></details>
+<details class="ejemplo"><summary>3. Bellini, ejemplo 3.4.1 (p. 113): doce créditos con meses 3, 3, 6, 5, 1, 7, 3, 4, 2, 6, 8, 8; caen el 2.º, 5.º, 8.º, 9.º y 10.º. Calcula la supervivencia.</summary><p>Ordena por mes y cuenta cuántos siguen en riesgo: 12, 11, 10, 7 y 5 en los meses con caída.</p><!-- py:bellini --><p>Coincide con su tabla 3.10. En el mes 6 hay 5 en riesgo: ya salieron cuatro caídas, dos censurados en el mes 3 y uno en el mes 5.</p></details>
+<details class="ejemplo"><summary>4. El coeficiente de cuota entre ingreso es {{b_cuota}}. ¿Cuánto cambian los odds mensuales de caer si la cuota sube de 30% a 35% del ingreso?</summary><p>$e^{ {{b_cuota}}\times 0.05}={{or_5}}$: se multiplican por {{or_5}}. Con hazards pequeños, el riesgo mensual sube casi lo mismo.</p></details>
+<details class="ejemplo"><summary>5. Un analista calcula la PD a 24 meses solo con los créditos desembolsados hace 24 meses o más. ¿Comete el error de botar censurados?</summary><p>No necesariamente. Elegir por <b>fecha de desembolso</b> no mira si el crédito cayó, así que no sesga, siempre que mantenga a los que cancelaron antes y los trate como censurados. El error es elegir por <b>resultado</b>: quedarse con todos los que cayeron y botar a los vivos recientes. Su costo es otro: usa solo cosechas viejas.</p></details>
+<details class="ejemplo"><summary>6. En la cartera simulada, la cancelación sube de 1.2% a 3% al mes. ¿Qué pasa con la curva de default puro y con los que llegan a caer?</summary><p>El default puro casi no cambia: {{pura3}} a 36 meses, frente a {{pura}}. Los que llegan a caer bajan de {{llega}} a <b>{{llega3}}</b>, porque más créditos se van antes. El riesgo de cada cliente es el mismo; cambia cuántos siguen ahí.</p></details>
+<details class="ejemplo"><summary>7. Tu tabla por mes tiene {{filas}} filas. ¿Tienes {{filas}} clientes independientes?</summary><p>No: son {{entrena}} créditos. Con un solo default posible por crédito y variables fijas, los errores estándar de la logística son razonables, porque cada fila aporta una probabilidad condicional. Pero la información viene de los <b>defaults</b>, no de las filas: con 50 caídas no se sostienen 20 variables.</p></details>
+
+<h2 id="lecturas">Lecturas</h2>
+<h3 id="l-lista">De dónde sale y por dónde seguir</h3>
+<ul>
+<li><b>Bellini (2019)</b>, sección 3.4, p. 112 a 125: Kaplan-Meier, Cox, tiempos acelerados y validación. Es el libro base del módulo; es de pago. En su tabla 3.12 (p. 118), las columnas de Kaplan-Meier para los productos RE e IO parecen intercambiadas: la salida de R de la p. 117 da 0.667, 0.333 y 0 para IO.</li>
+<li><b>Documentación de lifelines</b>: <a href="https://lifelines.readthedocs.io/en/latest/Survival%20Analysis%20intro.html" target="_blank" rel="noopener">introducción a la supervivencia</a>. Gratuita, en inglés, con código en Python.</li>
+<li><b>Riesgos en competencia</b>: <a href="https://cran.r-project.org/web/packages/survival/vignettes/compete.pdf" target="_blank" rel="noopener">guía de Therneau y otros</a>. Gratuita, en inglés, con código en R.</li>
+</ul>
+<p>La sección 3 usa las cifras de la clase 5. La cartera simulada, los clientes A y B y los ejercicios, salvo el 3, son de este repositorio.</p>

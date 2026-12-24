@@ -16,6 +16,7 @@ N_CLASES = len(CLASES)
 N_PREG = sum(p.read_text(encoding='utf-8').count('<summary') for p in CLASES)
 N_FUENTES = len(re.findall(r'(?m)^- \*\*(?!Nota)', leer('FUENTES.md')))
 N_TEMAS = sum(x['estado'] != 'profesor' for u in json.loads(leer('scripts/inventario.json'))['unidades'] for x in u['temas'])
+N_AQUI = sum(x['estado'] == 'aqui' for u in json.loads(leer('scripts/inventario.json'))['unidades'] for x in u['temas'])
 N_ANIM = len([p for p in (RAIZ / 'assets').glob('*.svg') if re.fullmatch(r'banner|ecl|(provisiones|pricing|proyecto)-\d', p.stem)])
 
 # lo que vino de fuera: color, nombre, dos líneas, texto corto para el celular
@@ -32,16 +33,16 @@ ETAPAS = [
     (2, 'Escribir', '21 al 23 dic', '#facc15', [1], 'Escribir', 'Explicar cada concepto y', 'calcular sus ejemplos', 'Claude y Python', f'{N_CLASES} clases', 'Teoría, ejemplos', 'y preguntas'),
     (3, 'Contrastar', '23 dic', '#60a5fa', [2, 'nor', 'bel', 'lec'], 'Contrastar', 'Comparar con el texto', 'original y corregir', 'Claude', 'Fuentes', f'{N_FUENTES}, con enlace,', 'y precisiones'),
     (4, 'Animar', '23 dic', '#2dd4bf', [2], 'Animar', 'Dibujar ejemplos con', 'las cifras de las clases', 'Python', f'{N_ANIM} animaciones', 'La portada, la idea', 'central y los módulos'),
-    (5, 'Mapear', '24 dic', '#f87171', [3, 'bel', 'lec'], 'Mapear', 'Buscar qué sigue a cada', 'clase y por dónde ir', 'Claude y Python', f'{N_TEMAS} temas', 'Más allá del curso,', 'con su lectura'),
+    (5, 'Mapear', '24 dic', '#f87171', [3, 'bel', 'lec'], 'Mapear', 'Buscar qué sigue a cada', 'clase y por dónde ir', 'Claude y Python', f'{N_TEMAS} temas', 'Más allá del curso;', f'{N_AQUI} para leer aquí'),
     (6, 'Armar', '21 al 24 dic', '#22d3ee', [2, 3, 5], 'Armar y comprobar', 'Unir todo y probarlo', 'en PC y celular', 'Python', '3 módulos en HTML', 'En línea o para', 'descargar'),
     (7, 'Guiar', '24 dic', '#a3e635', [5, 6], 'Guiar', 'Contar los temas y', 'explicar los símbolos', 'Claude y Python', 'Guías y conteo', 'Cómo leer y cuánto', 'hay para estudiar')]
 # lo que ya se puede abrir: color, para qué, cantidad, qué es, dos líneas
 HOY = [('#2dd4bf', 'Para ver', N_ANIM, 'animaciones', 'En la portada y', 'en cada módulo'),
        ('#22d3ee', 'Para leer o descargar', 3, 'módulos en HTML', f'{N_CLASES} clases y', f'{N_PREG} preguntas'),
        ('#60a5fa', 'Para consultar', N_FUENTES, 'fuentes', 'Libros, normas y', 'guías, con enlace'),
-       ('#f87171', 'Para explorar', N_TEMAS, 'temas para seguir', 'Con mapa y una', 'lectura gratuita'),
+       ('#f87171', 'Para explorar', N_TEMAS, 'temas para seguir', 'Con su lectura;', f'{N_AQUI} para leer aquí'),
        ('#a3e635', 'Para ubicarte', 2, 'guías', 'Cómo leer y cómo', 'se construyó')]
-PROXIMOS = [('Un tema extra', 'Desarrollar aquí uno', f'de los {N_TEMAS} del mapa'), ('Contrastar Proyecto', 'Línea por línea, con', 'sus lecturas'),
+PROXIMOS = [('Más temas extra', 'Llegar a dos', 'por módulo'), ('Contrastar Proyecto', 'Línea por línea, con', 'sus lecturas'),
             ('Nueva norma SBS', 'Revisar las clases', 'cuando se apruebe'), ('Decimales iguales', 'Pricing usa coma;', 'el resto, punto')]
 CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 E = {x[0]: x for x in ETAPAS}
