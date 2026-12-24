@@ -1,9 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 688" font-family="system-ui,sans-serif">
-<title>Doce temas más allá del curso y la clase de la que sale cada uno</title>
-<style>@keyframes n0{0%,4%{opacity:.25}11%,95%{opacity:1}100%{opacity:.25}}@keyframes n1{0%,19%{opacity:.25}26%,95%{opacity:1}100%{opacity:.25}}@keyframes n2{0%,34%{opacity:.25}41%,95%{opacity:1}100%{opacity:.25}}@media (prefers-reduced-motion:no-preference){.n0{animation:n0 12s ease-in-out infinite}.n1{animation:n1 12s ease-in-out infinite}.n2{animation:n2 12s ease-in-out infinite}}</style>
-<rect width="960" height="688" rx="14" fill="#0d1117"/>
-<text x="28" y="40" fill="#e6edf3" font-size="22" font-weight="700">¿Y después del curso?</text>
-<g class="n0"><text x="28" y="78" fill="#fb923c" font-size="16.5" font-weight="700">Desde Provisiones</text><rect x="28" y="92" width="288" height="108" rx="11" fill="#161b22" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.5"/><text x="42" y="119" fill="#e6edf3" font-size="17" font-weight="700">Supervivencia</text><text x="42" y="142" fill="#a3acb7" font-size="14.5">¿Cuándo cae cada cliente,</text><text x="42" y="162" fill="#a3acb7" font-size="14.5">según sus características?</text><text x="42" y="186" fill="#fb923c" font-size="14.5" font-weight="600">Sale de: clase 5</text><rect x="336" y="92" width="288" height="108" rx="11" fill="#161b22" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.5"/><text x="350" y="119" fill="#e6edf3" font-size="17" font-weight="700">Riesgos en competencia</text><text x="350" y="142" fill="#a3acb7" font-size="14.5">¿Y si puede caer o cancelar,</text><text x="350" y="162" fill="#a3acb7" font-size="14.5">pero no las dos cosas?</text><text x="350" y="186" fill="#fb923c" font-size="14.5" font-weight="600">Sale de: clases 5 y 8</text><rect x="644" y="92" width="288" height="108" rx="11" fill="#161b22" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.5"/><text x="658" y="119" fill="#e6edf3" font-size="17" font-weight="700">Regresión para la LGD</text><text x="658" y="142" fill="#a3acb7" font-size="14.5">Pérdidas entre 0 y 1 que</text><text x="658" y="162" fill="#a3acb7" font-size="14.5">se amontonan en los extremos</text><text x="658" y="186" fill="#fb923c" font-size="14.5" font-weight="600">Sale de: clase 7</text><rect x="28" y="214" width="288" height="108" rx="11" fill="#161b22" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.5"/><text x="42" y="241" fill="#e6edf3" font-size="17" font-weight="700">Pocos defaults</text><text x="42" y="264" fill="#a3acb7" font-size="14.5">¿Qué PD pongo si casi</text><text x="42" y="284" fill="#a3acb7" font-size="14.5">nadie ha caído?</text><text x="42" y="308" fill="#fb923c" font-size="14.5" font-weight="600">Sale de: clase 4</text><rect x="336" y="214" width="288" height="108" rx="11" fill="#161b22" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.5"/><text x="350" y="241" fill="#e6edf3" font-size="17" font-weight="700">Escenarios macro</text><text x="350" y="264" fill="#a3acb7" font-size="14.5">Variables que comparten</text><text x="350" y="284" fill="#a3acb7" font-size="14.5">una tendencia de largo plazo</text><text x="350" y="308" fill="#fb923c" font-size="14.5" font-weight="600">Sale de: clase 6</text><rect x="644" y="214" width="288" height="108" rx="11" fill="#161b22" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.5"/><text x="658" y="241" fill="#e6edf3" font-size="17" font-weight="700">Riesgo climático</text><text x="658" y="264" fill="#a3acb7" font-size="14.5">De un ajuste puntual a</text><text x="658" y="284" fill="#a3acb7" font-size="14.5">una gestión permanente</text><text x="658" y="308" fill="#fb923c" font-size="14.5" font-weight="600">Sale de: clase 10</text></g>
-<g class="n1"><text x="28" y="368" fill="#22d3ee" font-size="16.5" font-weight="700">Desde Pricing</text><rect x="28" y="382" width="288" height="108" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="42" y="409" fill="#e6edf3" font-size="17" font-weight="700">Efecto causal del precio</text><text x="42" y="432" fill="#a3acb7" font-size="14.5">¿Cuántos se van por la tasa</text><text x="42" y="452" fill="#a3acb7" font-size="14.5">y no por otra cosa?</text><text x="42" y="476" fill="#22d3ee" font-size="14.5" font-weight="600">Sale de: clase 4</text><rect x="336" y="382" width="288" height="108" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="350" y="409" fill="#e6edf3" font-size="17" font-weight="700">Precios que aprenden</text><text x="350" y="432" fill="#a3acb7" font-size="14.5">Probar tasas sin perder</text><text x="350" y="452" fill="#a3acb7" font-size="14.5">tanto mientras aprendo</text><text x="350" y="476" fill="#22d3ee" font-size="14.5" font-weight="600">Sale de: clases 4 y 5</text><rect x="644" y="382" width="288" height="108" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="658" y="409" fill="#e6edf3" font-size="17" font-weight="700">Capital de cartera</text><text x="658" y="432" fill="#a3acb7" font-size="14.5">¿De dónde sale la fórmula</text><text x="658" y="452" fill="#a3acb7" font-size="14.5">de Basilea y qué supone?</text><text x="658" y="476" fill="#22d3ee" font-size="14.5" font-weight="600">Sale de: clase 2</text></g>
-<g class="n2"><text x="28" y="536" fill="#4ade80" font-size="16.5" font-weight="700">Desde Proyecto</text><rect x="28" y="550" width="288" height="108" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="42" y="577" fill="#e6edf3" font-size="17" font-weight="700">Rechazados</text><text x="42" y="600" fill="#a3acb7" font-size="14.5">¿Cómo corrijo que solo vi</text><text x="42" y="620" fill="#a3acb7" font-size="14.5">pagar a los aprobados?</text><text x="42" y="644" fill="#4ade80" font-size="14.5" font-weight="600">Sale de: clase 1</text><rect x="336" y="550" width="288" height="108" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="350" y="577" fill="#e6edf3" font-size="17" font-weight="700">Equidad del modelo</text><text x="350" y="600" fill="#a3acb7" font-size="14.5">¿Trata peor a algún grupo</text><text x="350" y="620" fill="#a3acb7" font-size="14.5">sin usar esa variable?</text><text x="350" y="644" fill="#4ade80" font-size="14.5" font-weight="600">Sale de: clase 3</text><rect x="644" y="550" width="288" height="108" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="658" y="577" fill="#e6edf3" font-size="17" font-weight="700">Contrafactuales</text><text x="658" y="600" fill="#a3acb7" font-size="14.5">¿Qué debe cambiar el cliente</text><text x="658" y="620" fill="#a3acb7" font-size="14.5">para que lo aprueben?</text><text x="658" y="644" fill="#4ade80" font-size="14.5" font-weight="600">Sale de: clases 4 y 5</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 960" font-family="system-ui,sans-serif">
+<title>20 temas vistos en el curso y 12 para seguir: Provisiones y NIIF 9, Cuándo cae, Datos difíciles, Economía y clima; Pricing, Efecto del precio, Capital; Proyecto: el modelo, A quién no viste, Justo y explicable</title>
+<rect width="1000" height="960" rx="14" fill="#0d1117"/>
+<text x="28" y="42" fill="#e6edf3" font-size="24" text-anchor="start" font-weight="700">Del curso a todo lo que sigue</text>
+<text x="28" y="70" fill="#a3acb7" font-size="15" text-anchor="start">20 temas que enseña el profesor y 12 para seguir</text>
+<rect x="25" y="89" width="36" height="24" rx="6" fill="#e6edf3"/><text x="43" y="106" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2a</text><text x="66" y="106" fill="#a3acb7" font-size="14" text-anchor="start">lo enseña el profesor</text><circle cx="237" cy="101" r="8" fill="#a3acb7"/><text x="253" y="106" fill="#a3acb7" font-size="14" text-anchor="start">extra, para leer aquí</text><circle cx="417" cy="101" r="8" fill="#0d1117" stroke="#a3acb7" stroke-width="2"/><text x="433" y="106" fill="#a3acb7" font-size="14" text-anchor="start">extra, con enlace a su fuente</text><text x="643" y="106" fill="#a3acb7" font-size="14" text-anchor="start"><tspan fill="#e6edf3" font-weight="700">← 2a</tspan>  sale de ese tema</text>
+<rect x="16" y="136" width="968" height="322" rx="14" fill="#161b22" stroke="#fb923c" stroke-opacity=".45"/>
+<text x="32" y="162" fill="#fb923c" font-size="18" text-anchor="start" font-weight="700">1. Provisiones y NIIF 9</text>
+<rect x="24" y="173" width="952" height="88" rx="10" fill="#fb923c" fill-opacity=".1"/>
+<text x="35" y="189" fill="#fb923c" font-size="13.5" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M87,212H913" stroke="#fb923c" stroke-width="4"/>
+<rect x="69" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="87" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1a</text>
+<text x="87" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">Pérdida</text>
+<text x="87" y="257" fill="#e6edf3" font-size="13" text-anchor="middle">esperada</text>
+<rect x="187" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="205" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1b</text>
+<text x="205" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">Staging y</text>
+<text x="205" y="257" fill="#e6edf3" font-size="13" text-anchor="middle">SICR</text>
+<rect x="305" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="323" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1c</text>
+<text x="323" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">Base de la</text>
+<text x="323" y="257" fill="#e6edf3" font-size="13" text-anchor="middle">PD</text>
+<rect x="423" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="441" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1d</text>
+<text x="441" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">Scorecard</text>
+<text x="441" y="257" fill="#e6edf3" font-size="13" text-anchor="middle">de PD</text>
+<rect x="541" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="559" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1e</text>
+<text x="559" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">PD de vida</text>
+<rect x="659" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="677" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1f</text>
+<text x="677" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">Forward</text>
+<text x="677" y="257" fill="#e6edf3" font-size="13" text-anchor="middle">looking</text>
+<rect x="777" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="795" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1g</text>
+<text x="795" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">LGD</text>
+<rect x="895" y="200" width="36" height="24" rx="6" fill="#fb923c"/><text x="913" y="217" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1h</text>
+<text x="913" y="241" fill="#e6edf3" font-size="13" text-anchor="middle">EAD</text>
+<rect x="24" y="269" width="952" height="88" rx="10" fill="#fb923c" fill-opacity=".1"/>
+
+<path d="M87,308H205" stroke="#fb923c" stroke-width="4"/>
+<rect x="69" y="296" width="36" height="24" rx="6" fill="#fb923c"/><text x="87" y="313" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1i</text>
+<text x="87" y="337" fill="#e6edf3" font-size="13" text-anchor="middle">Cálculo</text>
+<text x="87" y="353" fill="#e6edf3" font-size="13" text-anchor="middle">de la ECL</text>
+<rect x="187" y="296" width="36" height="24" rx="6" fill="#fb923c"/><text x="205" y="313" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1j</text>
+<text x="205" y="337" fill="#e6edf3" font-size="13" text-anchor="middle">Backtesting</text>
+<text x="205" y="353" fill="#e6edf3" font-size="13" text-anchor="middle">y overlays</text>
+<text x="35" y="381" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Cuándo cae <tspan fill="#e6edf3">←</tspan> <tspan fill="#fb923c">1e</tspan> <tspan fill="#fb923c">1h</tspan></text>
+<path d="M87,404H205" stroke="#fb923c" stroke-width="4" opacity=".7"/>
+<circle cx="87" cy="404" r="12" fill="#0d1117" stroke="#fb923c" stroke-width="2.5"/><text x="87" y="408.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="87" y="433" fill="#e6edf3" font-size="13" text-anchor="middle">Supervivencia</text>
+<circle cx="205" cy="404" r="12" fill="#0d1117" stroke="#fb923c" stroke-width="2.5"/><text x="205" y="408.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="205" y="433" fill="#e6edf3" font-size="13" text-anchor="middle">Riesgos en</text>
+<text x="205" y="449" fill="#e6edf3" font-size="13" text-anchor="middle">competencia</text>
+<text x="271" y="381" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Datos difíciles <tspan fill="#e6edf3">←</tspan> <tspan fill="#fb923c">1d</tspan> <tspan fill="#fb923c">1g</tspan></text>
+<path d="M323,404H441" stroke="#fb923c" stroke-width="4" opacity=".7"/>
+<circle cx="323" cy="404" r="12" fill="#0d1117" stroke="#fb923c" stroke-width="2.5"/><text x="323" y="408.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="323" y="433" fill="#e6edf3" font-size="13" text-anchor="middle">Regresión</text>
+<text x="323" y="449" fill="#e6edf3" font-size="13" text-anchor="middle">para la LGD</text>
+<circle cx="441" cy="404" r="12" fill="#0d1117" stroke="#fb923c" stroke-width="2.5"/><text x="441" y="408.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">4</text>
+<text x="441" y="433" fill="#e6edf3" font-size="13" text-anchor="middle">Pocos</text>
+<text x="441" y="449" fill="#e6edf3" font-size="13" text-anchor="middle">defaults</text>
+<text x="507" y="381" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Economía y clima <tspan fill="#e6edf3">←</tspan> <tspan fill="#fb923c">1f</tspan> <tspan fill="#fb923c">1j</tspan></text>
+<path d="M559,404H677" stroke="#fb923c" stroke-width="4" opacity=".7"/>
+<circle cx="559" cy="404" r="12" fill="#0d1117" stroke="#fb923c" stroke-width="2.5"/><text x="559" y="408.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">5</text>
+<text x="559" y="433" fill="#e6edf3" font-size="13" text-anchor="middle">Escenarios</text>
+<text x="559" y="449" fill="#e6edf3" font-size="13" text-anchor="middle">macro</text>
+<circle cx="677" cy="404" r="12" fill="#0d1117" stroke="#fb923c" stroke-width="2.5"/><text x="677" y="408.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">6</text>
+<text x="677" y="433" fill="#e6edf3" font-size="13" text-anchor="middle">Riesgo</text>
+<text x="677" y="449" fill="#e6edf3" font-size="13" text-anchor="middle">climático</text>
+<rect x="16" y="472" width="968" height="226" rx="14" fill="#161b22" stroke="#facc15" stroke-opacity=".45"/>
+<text x="32" y="498" fill="#facc15" font-size="18" text-anchor="start" font-weight="700">2. Pricing</text>
+<rect x="24" y="509" width="952" height="88" rx="10" fill="#facc15" fill-opacity=".1"/>
+<text x="35" y="525" fill="#facc15" font-size="13.5" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M87,548H559" stroke="#facc15" stroke-width="4"/>
+<rect x="69" y="536" width="36" height="24" rx="6" fill="#facc15"/><text x="87" y="553" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2a</text>
+<text x="87" y="577" fill="#e6edf3" font-size="13" text-anchor="middle">Estructura</text>
+<text x="87" y="593" fill="#e6edf3" font-size="13" text-anchor="middle">del precio</text>
+<rect x="187" y="536" width="36" height="24" rx="6" fill="#facc15"/><text x="205" y="553" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2b</text>
+<text x="205" y="577" fill="#e6edf3" font-size="13" text-anchor="middle">PLV y</text>
+<text x="205" y="593" fill="#e6edf3" font-size="13" text-anchor="middle">capital</text>
+<rect x="305" y="536" width="36" height="24" rx="6" fill="#facc15"/><text x="323" y="553" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2c</text>
+<text x="323" y="577" fill="#e6edf3" font-size="13" text-anchor="middle">Usos del</text>
+<text x="323" y="593" fill="#e6edf3" font-size="13" text-anchor="middle">PLV</text>
+<rect x="423" y="536" width="36" height="24" rx="6" fill="#facc15"/><text x="441" y="553" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2d</text>
+<text x="441" y="577" fill="#e6edf3" font-size="13" text-anchor="middle">Elasticidad</text>
+<text x="441" y="593" fill="#e6edf3" font-size="13" text-anchor="middle">(WTP)</text>
+<rect x="541" y="536" width="36" height="24" rx="6" fill="#facc15"/><text x="559" y="553" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2e</text>
+<text x="559" y="577" fill="#e6edf3" font-size="13" text-anchor="middle">Optimizar</text>
+<text x="559" y="593" fill="#e6edf3" font-size="13" text-anchor="middle">la tasa</text>
+<text x="35" y="621" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Efecto del precio <tspan fill="#e6edf3">←</tspan> <tspan fill="#facc15">2d</tspan> <tspan fill="#facc15">2e</tspan></text>
+<path d="M87,644H205" stroke="#facc15" stroke-width="4" opacity=".7"/>
+<circle cx="87" cy="644" r="12" fill="#0d1117" stroke="#facc15" stroke-width="2.5"/><text x="87" y="648.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="87" y="673" fill="#e6edf3" font-size="13" text-anchor="middle">Efecto causal</text>
+<text x="87" y="689" fill="#e6edf3" font-size="13" text-anchor="middle">del precio</text>
+<circle cx="205" cy="644" r="12" fill="#0d1117" stroke="#facc15" stroke-width="2.5"/><text x="205" y="648.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="205" y="673" fill="#e6edf3" font-size="13" text-anchor="middle">Precios que</text>
+<text x="205" y="689" fill="#e6edf3" font-size="13" text-anchor="middle">aprenden</text>
+<text x="271" y="621" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Capital <tspan fill="#e6edf3">←</tspan> <tspan fill="#facc15">2b</tspan></text>
+<path d="M323,644H323" stroke="#facc15" stroke-width="4" opacity=".7"/>
+<circle cx="323" cy="644" r="12" fill="#0d1117" stroke="#facc15" stroke-width="2.5"/><text x="323" y="648.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="323" y="673" fill="#e6edf3" font-size="13" text-anchor="middle">Capital y</text>
+<text x="323" y="689" fill="#e6edf3" font-size="13" text-anchor="middle">cartera</text>
+<rect x="16" y="712" width="968" height="226" rx="14" fill="#161b22" stroke="#4ade80" stroke-opacity=".45"/>
+<text x="32" y="738" fill="#4ade80" font-size="18" text-anchor="start" font-weight="700">3. Proyecto: el modelo</text>
+<rect x="24" y="749" width="952" height="88" rx="10" fill="#4ade80" fill-opacity=".1"/>
+<text x="35" y="765" fill="#4ade80" font-size="13.5" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M87,788H559" stroke="#4ade80" stroke-width="4"/>
+<rect x="69" y="776" width="36" height="24" rx="6" fill="#4ade80"/><text x="87" y="793" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3a</text>
+<text x="87" y="817" fill="#e6edf3" font-size="13" text-anchor="middle">Target y</text>
+<text x="87" y="833" fill="#e6edf3" font-size="13" text-anchor="middle">ventanas</text>
+<rect x="187" y="776" width="36" height="24" rx="6" fill="#4ade80"/><text x="205" y="793" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3b</text>
+<text x="205" y="817" fill="#e6edf3" font-size="13" text-anchor="middle">Exploración</text>
+<text x="205" y="833" fill="#e6edf3" font-size="13" text-anchor="middle">y WOE</text>
+<rect x="305" y="776" width="36" height="24" rx="6" fill="#4ade80"/><text x="323" y="793" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3c</text>
+<text x="323" y="817" fill="#e6edf3" font-size="13" text-anchor="middle">Regresión</text>
+<text x="323" y="833" fill="#e6edf3" font-size="13" text-anchor="middle">logística</text>
+<rect x="423" y="776" width="36" height="24" rx="6" fill="#4ade80"/><text x="441" y="793" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3d</text>
+<text x="441" y="817" fill="#e6edf3" font-size="13" text-anchor="middle">LightGBM</text>
+<text x="441" y="833" fill="#e6edf3" font-size="13" text-anchor="middle">y SHAP</text>
+<rect x="541" y="776" width="36" height="24" rx="6" fill="#4ade80"/><text x="559" y="793" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3e</text>
+<text x="559" y="817" fill="#e6edf3" font-size="13" text-anchor="middle">Comparar y</text>
+<text x="559" y="833" fill="#e6edf3" font-size="13" text-anchor="middle">calibrar</text>
+<text x="35" y="861" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">A quién no viste <tspan fill="#e6edf3">←</tspan> <tspan fill="#4ade80">3a</tspan></text>
+<path d="M87,884H87" stroke="#4ade80" stroke-width="4" opacity=".7"/>
+<circle cx="87" cy="884" r="12" fill="#0d1117" stroke="#4ade80" stroke-width="2.5"/><text x="87" y="888.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="87" y="913" fill="#e6edf3" font-size="13" text-anchor="middle">Rechazados</text>
+<text x="271" y="861" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Justo y explicable <tspan fill="#e6edf3">←</tspan> <tspan fill="#4ade80">3c</tspan> <tspan fill="#4ade80">3d</tspan> <tspan fill="#4ade80">3e</tspan></text>
+<path d="M323,884H441" stroke="#4ade80" stroke-width="4" opacity=".7"/>
+<circle cx="323" cy="884" r="12" fill="#0d1117" stroke="#4ade80" stroke-width="2.5"/><text x="323" y="888.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="323" y="913" fill="#e6edf3" font-size="13" text-anchor="middle">Equidad</text>
+<circle cx="441" cy="884" r="12" fill="#0d1117" stroke="#4ade80" stroke-width="2.5"/><text x="441" y="888.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="441" y="913" fill="#e6edf3" font-size="13" text-anchor="middle">Contra-</text>
+<text x="441" y="929" fill="#e6edf3" font-size="13" text-anchor="middle">factuales</text>
 </svg>

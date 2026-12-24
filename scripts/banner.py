@@ -1,4 +1,4 @@
-"""Genera banner.svg: créditos migrando entre etapas NIIF 9 (ilustrativo). Uso: python3 banner.py"""
+"""Genera banner.svg: créditos migrando entre etapas NIIF 9 (ilustrativo). Uso: python3 scripts/banner.py"""
 from pathlib import Path
 
 CAJAS = [(40, "Etapa 1", "pérdida esperada a 12 meses", "#3fb950"),
@@ -33,4 +33,4 @@ for i, ruta in rutas.items():
         for attr, vals in (("cx", ";".join(str(p[0]) for p in pos)),
                            ("cy", ";".join(str(p[1]) for p in pos)), ("fill", colores))) + "</circle>")
 s.append('<text x="860" y="290" fill="#6e7681" font-size="11" text-anchor="end">ilustrativo</text></svg>')
-Path(__file__).with_name("banner.svg").write_text("\n".join(s), encoding="utf-8")
+(Path(__file__).parents[1] / 'assets/banner.svg').write_text("\n".join(s), encoding="utf-8")

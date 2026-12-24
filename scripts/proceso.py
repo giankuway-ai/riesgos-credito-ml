@@ -1,4 +1,4 @@
-"""Genera proceso.svg y proceso-celular.svg: cómo se construyó el repositorio. Uso: python3 assets/proceso.py"""
+"""Genera proceso.svg y proceso-celular.svg: cómo se construyó el repositorio. Uso: python3 scripts/proceso.py"""
 from pathlib import Path
 
 N, V, M = '#fb923c', '#4ade80', '#c084fc'     # fuentes, contenido, publicación
@@ -12,6 +12,8 @@ PASOS = [
     (M, 'Ajustar a celular', 'Índice plegable, tablas en', 'tarjetas y fórmulas listas'),
     (M, 'Publicar', 'GitHub, con un botón de', 'descarga por módulo'),
     (M, 'Animar', '8 animaciones; 7 con', 'ejemplos del material'),
+    (N, 'Contrastar', 'Normas y libro en su texto', 'original, con enlaces'),
+    (V, 'Ampliar', '12 temas más allá del', 'curso, con su lectura'),
 ]
 
 # icono animado de cada paso, en 36 x 30; {c} es el color. Sin animación queda dibujado completo
@@ -33,6 +35,11 @@ ICONOS = [
     '<path d="M4,20V28H32V20"/><path class="vuela" d="M18,21V3M11,10L18,3L25,10"/>',
     # curva que se dibuja
     '<path d="M2,1V28H34"/><path class="raya a" pathLength="1" d="M4,25C12,25 13,6 19,6S27,20 34,21"/>',
+    # lupa con visto bueno
+    '<circle cx="14" cy="13" r="11"/><path d="M22,21L31,29"/><path class="raya a" pathLength="1" stroke-width="2.6" d="M9,13l4,4l7,-8"/>',
+    # un tema que se abre en tres
+    '<circle cx="5" cy="15" r="4" fill="{c}"/><path class="raya a" pathLength="1" d="M9,15H27"/><path class="raya b" pathLength="1" d="M9,15C18,15 17,4 27,4"/>'
+    '<path class="raya d" pathLength="1" d="M9,15C18,15 17,26 27,26"/><circle cx="31" cy="4" r="3.5"/><circle cx="31" cy="15" r="3.5"/><circle cx="31" cy="26" r="3.5"/>',
 ]
 RITMO = {'vuela': 2.4}                                 # segundos; el resto, 4.2
 MINI = {
@@ -56,7 +63,7 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
     for i, (col, titulo, a, b) in enumerate(PASOS):
         x, y = xy[i]
         an = cols * cw + (cols - 1) * gx if i == len(PASOS) - 1 and i % cols == 0 else cw   # sola en su fila: a todo el ancho
-        t = 3 + 8 * i
+        t = 3 + 7 * i
         css.append(f'@keyframes p{i}{{0%,{t}%{{opacity:0}}{t+3}%,96%{{opacity:1}}99%,100%{{opacity:0}}}}')
         cajas.append(
             f'<rect x="{x}" y="{y}" width="{an}" height="{ch}" rx="12" fill="{CAJA}" stroke="{EJE}"/>'
@@ -86,9 +93,9 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
     usos += ''.join(f'.{n}{{animation:{n} {RITMO.get(n, 4.2)}s ease-in-out infinite}}' for n in MINI)
     usos += '.a{animation-delay:0s}.b{animation-delay:.35s;--x:-4px}.d{animation-delay:.7s}'
     fijo = '.raya{stroke-dasharray:1}.sube{transform-box:fill-box;transform-origin:bottom;fill-opacity:.35}.cae{fill:#161b22}'
-    Path(__file__).with_name(archivo).write_text(
+    (Path(__file__).parents[1] / 'assets' / archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Cómo se construyó este repositorio, en siete pasos</title>\n'
+        f'<title>Cómo se construyó este repositorio, en nueve pasos</title>\n'
         f'<style>{fijo}{"".join(css)}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
         f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">Del curso a este repositorio</text>\n'

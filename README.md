@@ -7,10 +7,26 @@
 <p align="center">
 <a href="#módulos"><b>Módulos</b></a> ·
 <a href="https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1"><b>Todas las descargas</b></a> ·
-<a href="#la-idea-central"><b>La idea central</b></a> ·
+<a href="guias/como-leer.md"><b>Cómo leer</b></a> ·
 <a href="#más-allá-del-curso"><b>Más allá del curso</b></a> ·
 <a href="FUENTES.md"><b>Fuentes</b></a>
 </p>
+
+## Cuánto hay para estudiar
+
+<!-- inventario -->
+<a href="MAS-ALLA.md">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
+<img src="assets/inventario.svg" width="100%" alt="32 temas en 3 módulos: 20 del profesor, 0 extra para leer aquí y 12 extra con enlace a su fuente. Provisiones y NIIF 9: 10, 0 y 6; Pricing: 5, 0 y 3; Proyecto: el modelo: 5, 0 y 3">
+</picture>
+</a>
+
+- **Del profesor (20):** lo que enseña el curso. Es lo primero.
+- **Extra, con enlace a su fuente (12):** aquí está la pregunta que responde y dónde estudiarla.
+<!-- /inventario -->
+
+Cada clase cuenta como un tema del profesor.
 
 ## Módulos
 
@@ -47,16 +63,18 @@ Cada módulo es un solo archivo HTML. Puedes leerlo en línea o descargarlo y ab
 </tr>
 </table>
 
-En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados.
+En las animaciones de los módulos cada color significa lo mismo: 🟠 probabilidad · 🔵 lo prestado o ganado · 🟣 fracción que se pierde · 🟢 resultado. El celeste marca los datos observados. Siglas, colores y letras: **[Cómo leer este repositorio](guias/como-leer.md)**.
 
 ## Más allá del curso
 
 <a href="MAS-ALLA.md"><picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 12 temas: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
+<img src="assets/mapa.svg" width="100%" alt="Mapa con las 20 clases del curso y 12 temas para seguir: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
 </picture></a>
 
-12 temas que siguen al curso, la clase de la que sale cada uno y una lectura gratuita para empezar. **[Ver la lista con enlaces](MAS-ALLA.md)**; también está al final de cada módulo.
+**Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir. «← 1e» dice de qué clase sale.
+
+Son 12 temas que siguen al curso, la clase de la que sale cada uno y una lectura gratuita para empezar. **[Ver la lista con enlaces](MAS-ALLA.md)**; también está al final de cada módulo.
 
 ## Fuentes
 
@@ -64,22 +82,22 @@ El material parte de un curso y de lo que este cita: el libro de Bellini (2019),
 
 ## Cómo se construyó
 
+<a href="guias/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Siete pasos: reunir, escribir, calcular, armar, ajustar a celular, publicar y animar">
+<img src="assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, escribir, calcular, armar, ajustar a celular, publicar, animar, contrastar y ampliar">
 </picture>
+</a>
 
-<details>
-<summary><b>Cada paso y su script</b></summary>
+[Las fuentes y cada paso, en detalle](guias/como-se-construyo.md)
 
-| Paso | Qué se hizo | Con qué |
-|---|---|---|
-| 1. Reunir | el material del curso, ordenado por clase; no se publica aquí | en la PC |
-| 2. Escribir | 20 clases a partir de ese material | Claude, con las reglas de [`GUIA.md`](GUIA.md); el texto está en [`contenido/`](contenido) |
-| 3. Calcular | los números de los ejemplos, antes de escribirlos | Python, sin script publicado |
-| 4. Armar | un HTML por módulo, con estilos y fórmulas dentro del archivo | [`construir.py`](construir.py); usa estilos y KaTeX de `../../estadistica-no-parametrica/html`, no incluidos aquí |
-| 5. Ajustar a celular | índice plegable, tablas en tarjetas, diagramas deslizables y fórmulas ya armadas | [`construir.py`](construir.py) |
-| 6. Publicar | los tres HTML para descargar | [descargas en GitHub](https://github.com/giankuway-ai/riesgos-credito-ml/releases/tag/v1) |
-| 7. Animar | la cabecera, la idea central y dos animaciones por módulo; este diagrama va aparte | [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py), [`proceso.py`](assets/proceso.py) |
+## Qué hay en cada carpeta
 
-</details>
+| Carpeta | Qué tiene |
+|---|---|
+| [`contenido/`](contenido) | una página por módulo, con sus clases: [Provisiones](contenido/provisiones/README.md), [Pricing](contenido/pricing/README.md) y [Proyecto](contenido/proyecto/README.md) |
+| [`guias/`](guias) | [cómo leer](guias/como-leer.md) este repositorio y [cómo se construyó](guias/como-se-construyo.md) |
+| [`assets/`](assets) | los gráficos y las animaciones |
+| [`scripts/`](scripts/README.md) | los programas que arman el material |
+
+En la raíz están los tres módulos en HTML, [Más allá del curso](MAS-ALLA.md) y [Fuentes](FUENTES.md).

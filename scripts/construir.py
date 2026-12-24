@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Arma un HTML autocontenido por módulo con los fragmentos de contenido/<módulo>/*.html (en orden).
+"""Arma un HTML autocontenido por módulo con los fragmentos de contenido/<módulo>/trabajo/*.html (en orden).
 
-Uso: python3 material/construir.py [provisiones|pricing|proyecto]
+Uso: python3 scripts/construir.py [provisiones|pricing|proyecto]
 Reutiliza estilos y KaTeX de ../../estadistica-no-parametrica/html.
 """
-import base64, glob, os, re, subprocess, sys
+import base64, glob, json, os, re, subprocess, sys
 import html as H
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
+AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
 BASE = os.path.join(AQUI, "../../estadistica-no-parametrica/html")
 leer = lambda *p: open(os.path.join(*p), encoding="utf8").read()
 MODULOS = {"provisiones": "Provisiones y NIIF 9", "pricing": "Pricing de créditos",
@@ -295,6 +295,9 @@ def fuentes(mod):
 
 def mas_alla(mod):
     filas = [[c.strip() for c in x.strip("|").split("|")] for x in seccion("MAS-ALLA.md", mod) if x.startswith("|") and not x.startswith("|---")]
+    unidad = json.loads(leer(AQUI, "scripts/inventario.json"))["unidades"][list(MODULOS).index(mod)]
+    if [re.sub("<[^>]+>", "", f[0]) for f in filas[1:]] != [x["tema"] for x in unidad["temas"] if x["estado"] != "profesor"]:
+        print(f"  AVISO {mod}: MAS-ALLA.md y scripts/inventario.json no tienen los mismos temas")
     tabla = "".join("<tr>" + "".join(f"<{e}>{c}</{e}>" for c in f) + "</tr>" for e, f in zip(["th"] + ["td"] * len(filas), filas))
     nota = " Bellini es el libro de pago que figura en Fuentes." if any("Bellini" in c for f in filas for c in f) else ""
     return ('<h2 id="mas-alla">Más allá del curso<small>Temas que siguen a estas clases</small></h2><section>'
@@ -303,7 +306,7 @@ def mas_alla(mod):
 
 
 def armar(mod):
-    partes = sorted(glob.glob(os.path.join(AQUI, "contenido", mod, "*.html")))
+    partes = sorted(glob.glob(os.path.join(AQUI, "contenido", mod, "trabajo", "*.html")))
     if not partes:
         return
     cuerpo = "\n".join(leer(p) for p in partes) + "\n" + mas_alla(mod) + "\n" + fuentes(mod)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera ecl.svg y las animaciones de cada módulo. Uso: python3 assets/animaciones.py
+"""Genera ecl.svg y las animaciones de cada módulo. Uso: python3 scripts/animaciones.py
 
 El banner de la portada sale de banner.py.
 
@@ -55,7 +55,7 @@ class Lienzo:
 
     def guarda(self, archivo):
         usos = ''.join(f'.{n}{{animation:{n} {DUR}s linear infinite}}' for n in self.css)
-        Path(__file__).with_name(archivo).write_text(
+        (Path(__file__).parents[1] / 'assets' / archivo).write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" font-family="system-ui,-apple-system,\'Segoe UI\',Roboto,sans-serif">\n'
             f'<title>{self.titulo}</title>\n<style>[class^=sy]{{transform-box:fill-box;transform-origin:bottom}}'
             f'{"".join(self.css.values())}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
@@ -113,7 +113,7 @@ def provisiones_1():
 def provisiones_2():
     """Clase 6, tabla «Por bucket»."""
     filas = [('B1', .18, 4.60, 11.89), ('B6', .78, 6.85, 20.30), ('B9', 4.20, 14.96, 31.67), ('B12', 48.62, 55.86, 61.56)]
-    fuente = (Path(__file__).parents[1] / 'contenido/provisiones/06.html').read_text(encoding='utf-8')
+    fuente = (Path(__file__).parents[1] / 'contenido/provisiones/trabajo/06.html').read_text(encoding='utf-8')
     for f in filas:
         assert f'<td>{f[0]}</td>' + ''.join(f'<td class="n">{v:.2f}%</td>' for v in f[1:]) in fuente, f
     L = Lienzo('Mirar 12 meses o toda la vida', 'La misma cuenta, tres horizontes: cambia lo que se provisiona')
@@ -237,7 +237,7 @@ def proyecto_2():
     """Clase 5, «Calibración por ventiles» (LightGBM en train)."""
     pd = [3.31, 3.47, 3.57, 3.65, 3.74, 3.82, 3.91, 3.99, 4.07, 4.16, 4.25, 4.35, 4.46, 4.59, 4.76, 5.01, 5.59, 6.76, 7.99, 11.27]
     obs = [1.17, 1.34, 1.17, 1.84, 1.68, 2.01, 1.34, 2.17, 2.84, 4.84, 3.51, 3.85, 5.85, 4.85, 5.69, 6.19, 5.35, 7.02, 10.70, 24.37]
-    fuente = (Path(__file__).parents[1] / 'contenido/proyecto/05.html').read_text(encoding='utf-8')
+    fuente = (Path(__file__).parents[1] / 'contenido/proyecto/trabajo/05.html').read_text(encoding='utf-8')
     for j, (a, b) in enumerate(zip(pd, obs)):
         assert f'<td class="n">{j+1}</td><td class="n">{a:.2f}%</td><td class="n">{b:.2f}%</td>' in fuente, j + 1
     L = Lienzo('Ordenar bien no es acertar', 'LightGBM en train: 20 grupos, del menos al más riesgoso')

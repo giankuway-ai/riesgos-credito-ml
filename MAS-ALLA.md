@@ -4,8 +4,10 @@ El curso llega hasta calcular una provisión, fijar una tasa y calibrar un model
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 12 temas: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
+<img src="assets/mapa.svg" width="100%" alt="Mapa con las 20 clases del curso y 12 temas para seguir: seis salen de Provisiones, tres de Pricing y tres de Proyecto">
 </picture>
+
+**Cómo leerlo:** la placa cuadrada (1e) es una clase del curso: módulo 1, quinta clase. El círculo es un tema para seguir. «← 1e» dice de qué clase sale.
 
 La selección es una propuesta de este repositorio, no del curso ni de los libros.
 

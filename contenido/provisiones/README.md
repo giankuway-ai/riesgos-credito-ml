@@ -4,11 +4,11 @@ Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EA
 
 **[📖 Leer en línea](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html)** · **[⬇️ Descargar el módulo completo](https://github.com/giankuway-ai/riesgos-credito-ml/releases/download/v1/provisiones.html)** (HTML, funciona sin internet)
 
-<p align="center"><img src="../../assets/provisiones-1.svg" width="640" alt="Barras: de los clientes más riesgosos, 28.7 % cae en default en tres meses"></p>
+<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5"><img src="../../assets/provisiones-1.svg" width="640" alt="Barras: de los clientes más riesgosos, 28.7 % cae en default en tres meses"></a></p>
 
 <p align="center"><sub>Clase 5: de los clientes del bucket más riesgoso (B12), en qué mes cae cada parte. Esa curva entra al ECL.</sub></p>
 
-<p align="center"><img src="../../assets/provisiones-2.svg" width="640" alt="Barras: la PD a 12 meses, a 5 años y de toda la vida"></p>
+<p align="center"><a href="https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c6"><img src="../../assets/provisiones-2.svg" width="640" alt="Barras: la PD a 12 meses, a 5 años y de toda la vida"></a></p>
 
 <p align="center"><sub>Clase 6: la PD crece con el horizonte. Por eso pasar de stage 1 a stage 2 sube la provisión.</sub></p>
 
@@ -27,6 +27,6 @@ Cuánto debe guardar el banco por los créditos que quizá no cobre: PD, LGD, EA
 | 9 | [Staging (SICR) y cálculo del ECL](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c9) | ¿Cómo se junta todo? |
 | 10 | [Backtesting, gasto y overlays](https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c10) | ¿Acertamos? ¿Por qué subió el gasto? |
 
-Cada enlace abre la clase en el navegador, con formato y fórmulas. Los archivos `.html` de esta carpeta son el texto fuente: GitHub los muestra como código.
+Cada enlace abre la clase en el navegador, con formato y fórmulas. La carpeta `trabajo/` guarda los textos de los que sale el módulo: para estudiar no hace falta abrirla.
 
-[Inicio](../../README.md) · [2. Pricing →](../pricing/README.md)
+[Inicio](../../README.md) · [Cómo leer](../../guias/como-leer.md) · [2. Pricing →](../pricing/README.md)

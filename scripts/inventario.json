@@ -1,0 +1,340 @@
+{
+ "unidad": [
+  "módulo",
+  "módulos"
+ ],
+ "paginas": {
+  "README.md": "MAS-ALLA.md"
+ },
+ "unidades": [
+  {
+   "nombre": "Provisiones y NIIF 9",
+   "ramas": {
+    "Cuándo cae": {
+     "sale": "1e 1h"
+    },
+    "Datos difíciles": {
+     "sale": "1d 1g"
+    },
+    "Economía y clima": {
+     "sale": "1f 1j"
+    }
+   },
+   "temas": [
+    {
+     "tema": "Fundamentos de NIIF 9 y pérdida esperada",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c1",
+     "corto": "Pérdida|esperada"
+    },
+    {
+     "tema": "Staging, SICR y cálculo de la provisión",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c2",
+     "corto": "Staging y|SICR"
+    },
+    {
+     "tema": "Construir la base de la PD a 12 meses",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c3",
+     "corto": "Base de la|PD"
+    },
+    {
+     "tema": "Scorecard: WOE, logística, calibración y validación",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c4",
+     "corto": "Scorecard|de PD"
+    },
+    {
+     "tema": "PD de vida: buckets, matriz y PD marginal",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c5",
+     "corto": "PD de vida"
+    },
+    {
+     "tema": "Forward looking: θ, macro y escenarios",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c6",
+     "corto": "Forward|looking"
+    },
+    {
+     "tema": "LGD: workout, cura, severidad y ELBE",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c7",
+     "corto": "LGD"
+    },
+    {
+     "tema": "EAD: cronograma, mora, prepago y líneas",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c8",
+     "corto": "EAD"
+    },
+    {
+     "tema": "Staging (SICR) y cálculo del ECL",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c9",
+     "corto": "Cálculo|de la ECL"
+    },
+    {
+     "tema": "Backtesting, gasto y overlays",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/provisiones.html#c10",
+     "corto": "Backtesting|y overlays"
+    },
+    {
+     "tema": "Supervivencia",
+     "estado": "enlace",
+     "enlace": "https://lifelines.readthedocs.io/en/latest/Survival%20Analysis%20intro.html",
+     "rama": "Cuándo cae",
+     "pregunta": "¿Cuándo cae cada cliente, según sus características, si muchos aún no han caído?",
+     "fuentes": [
+      [
+       "Introducción de lifelines",
+       "https://lifelines.readthedocs.io/en/latest/Survival%20Analysis%20intro.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Riesgos en competencia",
+     "estado": "enlace",
+     "enlace": "https://cran.r-project.org/web/packages/survival/vignettes/compete.pdf",
+     "rama": "Cuándo cae",
+     "pregunta": "¿Y si el cliente puede caer o cancelar, y una cosa impide la otra?",
+     "fuentes": [
+      [
+       "Guía de Therneau y otros",
+       "https://cran.r-project.org/web/packages/survival/vignettes/compete.pdf"
+      ]
+     ],
+     "corto": "Riesgos en|competencia"
+    },
+    {
+     "tema": "Regresión para la LGD",
+     "estado": "enlace",
+     "enlace": "https://cran.r-project.org/web/packages/betareg/vignettes/betareg.html",
+     "rama": "Datos difíciles",
+     "pregunta": "¿Cómo modelo una pérdida entre 0 y 1 que se amontona en los extremos?",
+     "fuentes": [
+      [
+       "Regresión beta en R",
+       "https://cran.r-project.org/web/packages/betareg/vignettes/betareg.html"
+      ]
+     ],
+     "corto": "Regresión|para la LGD"
+    },
+    {
+     "tema": "Carteras con pocos defaults",
+     "estado": "enlace",
+     "enlace": "https://arxiv.org/abs/cond-mat/0411699",
+     "rama": "Datos difíciles",
+     "pregunta": "¿Qué PD pongo si casi nadie ha caído?",
+     "fuentes": [
+      [
+       "Pluto y Tasche",
+       "https://arxiv.org/abs/cond-mat/0411699"
+      ]
+     ],
+     "corto": "Pocos|defaults"
+    },
+    {
+     "tema": "Escenarios macro",
+     "estado": "enlace",
+     "enlace": "https://otexts.com/fpp3/VAR.html",
+     "rama": "Economía y clima",
+     "pregunta": "¿Qué cambia si las variables macro comparten una tendencia de largo plazo?",
+     "fuentes": [
+      [
+       "Hyndman y Athanasopoulos, VAR",
+       "https://otexts.com/fpp3/VAR.html"
+      ]
+     ],
+     "corto": "Escenarios|macro"
+    },
+    {
+     "tema": "Riesgo climático",
+     "estado": "enlace",
+     "enlace": "https://www.bis.org/bcbs/publ/d532.pdf",
+     "rama": "Economía y clima",
+     "pregunta": "¿Cómo paso de un ajuste puntual por un evento a una gestión permanente?",
+     "fuentes": [
+      [
+       "Principios del Comité de Basilea",
+       "https://www.bis.org/bcbs/publ/d532.pdf"
+      ]
+     ],
+     "corto": "Riesgo|climático"
+    }
+   ]
+  },
+  {
+   "nombre": "Pricing",
+   "ramas": {
+    "Efecto del precio": {
+     "sale": "2d 2e"
+    },
+    "Capital": {
+     "sale": "2b"
+    }
+   },
+   "temas": [
+    {
+     "tema": "Fundamentos y estructura económica del precio",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c1",
+     "corto": "Estructura|del precio"
+    },
+    {
+     "tema": "PLV, riesgo, capital y rentabilidad",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c2",
+     "corto": "PLV y|capital"
+    },
+    {
+     "tema": "Casos de uso del PLV",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c3",
+     "corto": "Usos del|PLV"
+    },
+    {
+     "tema": "Elasticidad y aceptación (WTP)",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c4",
+     "corto": "Elasticidad|(WTP)"
+    },
+    {
+     "tema": "Optimización de tasas y monitoreo",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/pricing.html#c5",
+     "corto": "Optimizar|la tasa"
+    },
+    {
+     "tema": "Efecto causal del precio",
+     "estado": "enlace",
+     "enlace": "https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html",
+     "rama": "Efecto del precio",
+     "pregunta": "Si subo la tasa un punto, ¿cuántos dejan de aceptar por eso y no por otra cosa?",
+     "fuentes": [
+      [
+       "Facure, cap. 2: experimentos",
+       "https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html"
+      ]
+     ],
+     "corto": "Efecto causal|del precio"
+    },
+    {
+     "tema": "Precios que aprenden",
+     "estado": "enlace",
+     "enlace": "https://arxiv.org/abs/1904.07272",
+     "rama": "Efecto del precio",
+     "pregunta": "¿Cómo pruebo tasas sin perder tanto mientras aprendo?",
+     "fuentes": [
+      [
+       "Slivkins, Introduction to Multi-Armed Bandits",
+       "https://arxiv.org/abs/1904.07272"
+      ]
+     ],
+     "corto": "Precios que|aprenden"
+    },
+    {
+     "tema": "Capital y riesgo de cartera",
+     "estado": "enlace",
+     "enlace": "https://www.bis.org/publications/explanatory-note-basel-ii-irb-risk-weight-functions.pdf",
+     "rama": "Capital",
+     "pregunta": "¿De dónde sale la fórmula de Basilea y qué supone de la cartera?",
+     "fuentes": [
+      [
+       "Nota explicativa del Comité de Basilea",
+       "https://www.bis.org/publications/explanatory-note-basel-ii-irb-risk-weight-functions.pdf"
+      ]
+     ],
+     "corto": "Capital y|cartera"
+    }
+   ]
+  },
+  {
+   "nombre": "Proyecto: el modelo",
+   "ramas": {
+    "A quién no viste": {
+     "sale": "3a"
+    },
+    "Justo y explicable": {
+     "sale": "3c 3d 3e"
+    }
+   },
+   "temas": [
+    {
+     "tema": "Problema y diseño: target, ventanas y exclusiones",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c1",
+     "corto": "Target y|ventanas"
+    },
+    {
+     "tema": "Exploración, default y transformación de variables",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c2",
+     "corto": "Exploración|y WOE"
+    },
+    {
+     "tema": "Familias de variables y regresión logística",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c3",
+     "corto": "Regresión|logística"
+    },
+    {
+     "tema": "LightGBM, hiperparámetros y SHAP",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c4",
+     "corto": "LightGBM|y SHAP"
+    },
+    {
+     "tema": "Comparación de modelos, LIME y calibración",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/riesgos-credito-ml/proyecto.html#c5",
+     "corto": "Comparar y|calibrar"
+    },
+    {
+     "tema": "Inferencia de rechazados",
+     "estado": "enlace",
+     "enlace": "https://cer.business-school.ed.ac.uk/wp-content/uploads/sites/55/2017/03/chen-astebro.pdf",
+     "rama": "A quién no viste",
+     "pregunta": "¿Cómo corrijo que solo vi pagar a quienes aprobé?",
+     "fuentes": [
+      [
+       "Chen y Åstebro",
+       "https://cer.business-school.ed.ac.uk/wp-content/uploads/sites/55/2017/03/chen-astebro.pdf"
+      ]
+     ],
+     "corto": "Rechazados"
+    },
+    {
+     "tema": "Equidad del modelo",
+     "estado": "enlace",
+     "enlace": "https://fairmlbook.org/classification.html",
+     "rama": "Justo y explicable",
+     "pregunta": "¿Trata peor a algún grupo, aunque esa variable no entre? La zona puede delatarla.",
+     "fuentes": [
+      [
+       "Barocas, Hardt y Narayanan",
+       "https://fairmlbook.org/classification.html"
+      ]
+     ],
+     "corto": "Equidad"
+    },
+    {
+     "tema": "Explicaciones contrafactuales",
+     "estado": "enlace",
+     "enlace": "https://christophm.github.io/interpretable-ml-book/counterfactual.html",
+     "rama": "Justo y explicable",
+     "pregunta": "¿Qué tendría que cambiar este cliente para que lo aprueben?",
+     "fuentes": [
+      [
+       "Molnar, cap. 15",
+       "https://christophm.github.io/interpretable-ml-book/counterfactual.html"
+      ]
+     ],
+     "corto": "Contra-|factuales"
+    }
+   ]
+  }
+ ]
+}

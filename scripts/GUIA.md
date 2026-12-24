@@ -1,6 +1,6 @@
 # Cómo escribir un fragmento
 
-Modelo de estilo y profundidad: `contenido/provisiones/01.html` (léelo primero).
+Modelo de estilo y profundidad: `contenido/provisiones/trabajo/01.html` (léelo primero).
 
 - Solo cuerpo HTML (sin html/head/body/header). UTF-8, español neutro.
 - Un `<h2 id="...">Clase N — tema</h2>` por clase; `<h3>` por apartado; `<h4>` dentro. Ids únicos con prefijo de la clase (`c3-psi`).
@@ -15,7 +15,7 @@ Cada clase cierra con "Precisiones" (si las hay) y 4-6 preguntas con respuesta o
 
 ## Rigor
 
-- Fuentes: el material del curso. Cubre TODO lo que se vio. Los libros y normas van en `FUENTES.md`; `construir.py` pone cada sección al final de su módulo.
+- Fuentes: el material del curso. Cubre TODO lo que se vio. Los libros y normas van en `FUENTES.md`, y los temas para seguir, en `MAS-ALLA.md` y `scripts/inventario.json`; `scripts/construir.py` pone cada sección al final de su módulo.
 - Todo número de un ejemplo se calcula con Python antes de escribirlo. Los números de la cartera del curso salen de las fuentes, no se inventan.
 - Las fuentes pueden equivocarse: verifica y marca en "Precisiones" lo que no sea correcto. Lo que agregas tú o no puedes confirmar, dilo.
 - No incluyas nombres de personas (profesor, alumnos), bancos donde trabajan, ni anécdotas personales o logística de la clase.
